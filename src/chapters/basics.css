@@ -161,6 +161,10 @@
   background: var(--ink);
   color: var(--paper);
 }
+.dial {
+  user-select: none;
+  -webkit-user-select: none;
+}
 .knob {
   width: 88px;
   height: 88px;

@@ -314,6 +314,8 @@ function Knob({ value, onChange, label }: { value: number; onChange: (v: number)
       aria-valuemax={4}
       aria-valuenow={+value.toFixed(2)}
       onPointerDown={(e) => {
+        e.preventDefault() // no text selection while dragging
+        e.currentTarget.focus()
         e.currentTarget.setPointerCapture(e.pointerId)
         drag.current = { y: e.clientY, v: value }
       }}
