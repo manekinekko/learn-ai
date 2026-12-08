@@ -157,6 +157,7 @@ export default function App() {
           </div>
           <div className="foot-bottom">
             <span>{t.app.footMeta}</span>
+            <span>{t.app.footPrivacy}</span>
             <span>
               {t.app.footBuild}{' '}
               <a

@@ -11,7 +11,8 @@
     "pretrain": "tsx scripts/pretrain.ts",
     "test": "vitest run",
     "deploy": "npm run build && wrangler deploy",
-    "cf:setup": "./scripts/cloudflare-setup.sh"
+    "cf:setup": "./scripts/cloudflare-setup.sh",
+    "mau": "./scripts/mau.sh"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible-mono": "^5.3.0",

@@ -47,12 +47,20 @@ The build is fully static (no server, no API keys) and works from any sub-path, 
 
 ## Deploy (Cloudflare Workers Static Assets)
 
-The live site is **https://learn-ai.wassim.dev**, served as a Cloudflare Worker with static assets (`wrangler.toml`: `[assets] directory = "./dist"` plus the `learn-ai.wassim.dev` custom-domain route).
+The live site is **https://learn-ai.wassim.dev**, served as a Cloudflare Worker with static assets (`wrangler.toml`: `[assets] directory = "./dist"`, the `learn-ai.wassim.dev` custom-domain route, and a tiny Worker script, `worker/index.ts`, that only handles the `/api/mau` analytics ping).
 
 - **Deploys:** Cloudflare's Git integration watches this repository. Every push to `main` runs `npm run build` then `npx wrangler deploy` on Cloudflare's side. The footer shows the deployed commit hash, injected at build time by `vite.config.ts`.
 - **CI:** `.github/workflows/ci.yml` runs tests and the build on every push and pull request. On `main`, a `production` job records a GitHub deployment pointing at the live URL. It doesn't call the site itself, because Cloudflare's bot protection on `wassim.dev` challenges datacenter IPs.
 - **Manual deploy** from your machine: `npx wrangler login && npm run deploy`.
 - Cache and security headers live in `public/_headers`.
+
+## Privacy and analytics (monthly active users)
+
+No cookies, no third-party trackers. To count **monthly active users (MAU)**, each browser sends one tiny ping per calendar month (`src/analytics.ts`); the browser only remembers *which month it last pinged*, not an ID. The Worker (`worker/index.ts`) writes one data point (month, UI language, country) to **Workers Analytics Engine**, with no IP address, user agent or identifier stored. Pings are skipped in development and when Do Not Track or Global Privacy Control is on.
+
+Everything stays on Cloudflare's free tier: static assets are served without invoking the Worker (free and unlimited), and only `/api/mau` runs it, about once per visitor per month. Analytics Engine's free allowance is 100,000 writes and 10,000 queries per day. If a limit is ever hit, only the ping fails; the site keeps working.
+
+Read the numbers with `npm run mau` (MAU per month), `npm run mau -- lang` or `npm run mau -- country`. It needs `CLOUDFLARE_ACCOUNT_ID` and a `CLOUDFLARE_API_TOKEN` with **Account Analytics: Read**. Analytics Engine keeps data for 3 months.
 
 ## Project layout
 
@@ -63,6 +71,8 @@ src/components/       glossary terms (Term) and shared visualisations (viz)
 src/glossary.ts       the list of glossary term ids
 src/i18n/             every UI string, per language (en.tsx is the source; fr, es, de mirror it)
 scripts/pretrain.ts   builds src/model/pretrained/*.json
+scripts/mau.sh        queries monthly active users from Workers Analytics Engine
+worker/index.ts       the Worker: serves the static build, records the anonymous MAU ping
 ```
 
 ## Contributing
