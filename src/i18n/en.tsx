@@ -359,7 +359,7 @@ export const en = {
         18 million times bigger.
       </>
     ),
-    footMeta: 'Made by Opus 5.5, Neon and Wassim Chegham · MIT',
+    footMeta: 'Made by Opus 5.5, Gemini Neon and Wassim Chegham · MIT',
     sourceCode: 'Source code on GitHub',
   },
 

@@ -349,7 +349,7 @@ export const es: Messages = {
         es unas 18 millones de veces más grande.
       </>
     ),
-    footMeta: 'Hecho por Opus 5.5, Neon y Wassim Chegham · MIT',
+    footMeta: 'Hecho por Opus 5.5, Gemini Neon y Wassim Chegham · MIT',
     sourceCode: 'Código fuente en GitHub',
   },
 
