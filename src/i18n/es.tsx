@@ -330,7 +330,7 @@ export const es: Messages = {
   app: {
     skip: 'Saltar al contenido',
     brandAria: 'Learn AI with Wassim, inicio',
-    brandName: 'Learn AI w/ Wassim',
+    brandName: 'Learn AI',
     chaptersAria: 'Capítulos',
     chapters: {
       basics: { label: 'Lo básico', hint: 'empieza aquí' },
