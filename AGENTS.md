@@ -1,10 +1,10 @@
-# AGENTS.md — Learn AI
+# AGENTS.md — Learn AI with Wassim
 
 Guidelines and lessons learned for anyone (human or AI) working on this repository.
 
 ## Project overview
 
-**Learn AI** (`https://learn-ai.wassim.dev`) is a static React + Vite + TypeScript playground that teaches how LLMs work using a real 9,552-parameter Llama-style transformer running client-side in the browser.
+**Learn AI with Wassim** (`https://learn-ai.wassim.dev`) is a static React + Vite + TypeScript playground that teaches how LLMs work using a real 9,552-parameter Llama-style transformer running client-side in the browser.
 
 - Product context: `PRODUCT.md`
 - Design system: `DESIGN.md` and `.impeccable/design.json`

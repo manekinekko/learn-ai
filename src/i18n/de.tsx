@@ -328,8 +328,8 @@ export const de: Messages = {
 
   app: {
     skip: 'Zum Inhalt springen',
-    brandAria: 'Learn AI, Startseite',
-    brandName: 'Learn AI',
+    brandAria: 'Learn AI with Wassim, Startseite',
+    brandName: 'Learn AI with Wassim',
     chaptersAria: 'Kapitel',
     chapters: {
       basics: { label: 'Grundlagen', hint: 'hier anfangen' },
@@ -339,7 +339,7 @@ export const de: Messages = {
       inside: { label: 'Blick ins Innere', hint: 'jeder Regler' },
       glossary: { label: 'Glossar', hint: 'alle Begriffe' },
     },
-    docTitle: (chapter: string) => `${chapter} · Learn AI`,
+    docTitle: (chapter: string) => `${chapter} · Learn AI with Wassim`,
     langAria: 'Sprache',
     footer: (params: string) => (
       <>

@@ -329,8 +329,8 @@ export const es: Messages = {
 
   app: {
     skip: 'Saltar al contenido',
-    brandAria: 'Learn AI, inicio',
-    brandName: 'Learn AI',
+    brandAria: 'Learn AI with Wassim, inicio',
+    brandName: 'Learn AI with Wassim',
     chaptersAria: 'Capítulos',
     chapters: {
       basics: { label: 'Lo básico', hint: 'empieza aquí' },
@@ -340,7 +340,7 @@ export const es: Messages = {
       inside: { label: 'Dentro de la caja', hint: 'cada perilla' },
       glossary: { label: 'Glosario', hint: 'todas las palabras' },
     },
-    docTitle: (chapter: string) => `${chapter} · Learn AI`,
+    docTitle: (chapter: string) => `${chapter} · Learn AI with Wassim`,
     langAria: 'Idioma',
     footer: (params: string) => (
       <>

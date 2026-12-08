@@ -337,8 +337,8 @@ export const en = {
 
   app: {
     skip: 'Skip to content',
-    brandAria: 'Learn AI, home',
-    brandName: 'Learn AI',
+    brandAria: 'Learn AI with Wassim, home',
+    brandName: 'Learn AI with Wassim',
     chaptersAria: 'Chapters',
     chapters: {
       basics: { label: 'Basics', hint: 'start here' },
@@ -349,7 +349,7 @@ export const en = {
       glossary: { label: 'Glossary', hint: 'all the words' },
     },
     /** `chapter` is the chapter label above. */
-    docTitle: (chapter: string) => `${chapter} · Learn AI`,
+    docTitle: (chapter: string) => `${chapter} · Learn AI with Wassim`,
     langAria: 'Language',
     /** `params` is the formatted parameter count, e.g. “9,552”. */
     footer: (params: string) => (
