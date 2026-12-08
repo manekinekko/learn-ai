@@ -132,6 +132,26 @@
 .code-txt {
   white-space: pre;
 }
+.tok-cm {
+  color: #8aa396;
+  font-style: italic;
+}
+.tok-str {
+  color: #8ee6a8;
+}
+.tok-kw {
+  color: #c9a6ff;
+  font-weight: 600;
+}
+.tok-ty {
+  color: #8cc2ff;
+}
+.tok-num {
+  color: #ffd466;
+}
+.tok-fn {
+  color: #ffb169;
+}
 
 @media (max-width: 1080px) {
   .arch-flow {

@@ -25,12 +25,62 @@ const FILES: { id: FileId; filename: string; source: string }[] = [
   { id: 'labs', filename: 'labs.ts', source: labsSrc },
 ]
 
+const KEYWORDS = new Set([
+  'import', 'export', 'from', 'const', 'let', 'var', 'function', 'return',
+  'if', 'else', 'for', 'of', 'in', 'while', 'new', 'class', 'interface',
+  'type', 'readonly', 'private', 'public', 'static', 'get', 'as', 'typeof',
+  'keyof', 'void', 'continue', 'break', 'try', 'catch', 'throw', 'this',
+  'satisfies', 'extends', 'null', 'undefined', 'true', 'false',
+])
+
+const TYPES = new Set([
+  'number', 'string', 'boolean', 'unknown', 'never', 'any',
+  'Tensor', 'Params', 'Config', 'KVCache', 'Trace', 'LayerTrace', 'LayerKey',
+  'Tokenizer', 'Merge', 'Token', 'SampleSettings', 'Example', 'Stage',
+  'TrainerOptions', 'AdamW', 'Trainer', 'PreferenceTrainer', 'Generator',
+  'Precision', 'Rng', 'Float64Array', 'ArrayLike', 'Record', 'Map', 'Set',
+  'Array', 'Math', 'Object', 'Number', 'Infinity',
+])
+
+type TokKind = 'plain' | 'cm' | 'str' | 'kw' | 'ty' | 'num' | 'fn'
+
+/** Lightweight TypeScript highlighter: splits source into per-line colored spans. */
+function highlightTS(source: string): { kind: TokKind; text: string }[][] {
+  const re =
+    /(\/\*[\s\S]*?\*\/|\/\/[^\n]*|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b|\b[A-Za-z_$][\w$]*\b)/g
+  const lines: { kind: TokKind; text: string }[][] = [[]]
+  const push = (kind: TokKind, text: string) => {
+    const parts = text.split('\n')
+    parts.forEach((p, idx) => {
+      if (idx > 0) lines.push([])
+      if (p) lines[lines.length - 1].push({ kind, text: p })
+    })
+  }
+  let last = 0
+  for (const m of source.matchAll(re)) {
+    const i = m.index ?? 0
+    if (i > last) push('plain', source.slice(last, i))
+    const tok = m[0]
+    let kind: TokKind = 'plain'
+    if (tok.startsWith('//') || tok.startsWith('/*')) kind = 'cm'
+    else if (tok[0] === "'" || tok[0] === '"' || tok[0] === '`') kind = 'str'
+    else if (/^\d/.test(tok)) kind = 'num'
+    else if (KEYWORDS.has(tok)) kind = 'kw'
+    else if (TYPES.has(tok)) kind = 'ty'
+    else if (source[i + tok.length] === '(') kind = 'fn'
+    push(kind, tok)
+    last = i + tok.length
+  }
+  if (last < source.length) push('plain', source.slice(last))
+  return lines
+}
+
 export function CodeChapter() {
   const { lang, t } = useI18n()
   const tc = t.codePage
   const [fileId, setFileId] = useState<FileId>('model')
   const file = FILES.find((f) => f.id === fileId)!
-  const lines = file.source.replace(/\n$/, '').split('\n')
+  const lines = highlightTS(file.source.replace(/\n$/, ''))
 
   return (
     <div className="page code-page">
@@ -164,7 +214,19 @@ export function CodeChapter() {
                   <span className="code-ln num" aria-hidden>
                     {idx + 1}
                   </span>
-                  <span className="code-txt">{line || ' '}</span>
+                  <span className="code-txt">
+                    {line.length === 0
+                      ? ' '
+                      : line.map((seg, j) =>
+                          seg.kind === 'plain' ? (
+                            seg.text
+                          ) : (
+                            <span key={j} className={`tok-${seg.kind}`}>
+                              {seg.text}
+                            </span>
+                          ),
+                        )}
+                  </span>
                 </span>
               ))}
             </code>
