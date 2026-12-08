@@ -335,7 +335,7 @@ export const de: Messages = {
   basics: {
     heroTitle: () => (
       <>
-        LLMs <span className="hl-word">visuell</span> erklärt.
+        KI <span className="hl-word">visuell</span> erklärt.
       </>
     ),
     heroLede: () => (
