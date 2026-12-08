@@ -1,11 +1,17 @@
 .b-hero {
   display: grid;
-  gap: var(--s4);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: var(--s5) var(--s6);
   padding: var(--s6) 0 var(--s7);
 }
+.b-hero-copy {
+  display: grid;
+  gap: var(--s4);
+}
 .b-hero h1 {
-  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
-  max-width: 17ch;
+  font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+  max-width: 14ch;
   letter-spacing: -0.035em;
 }
 .hl-word {
@@ -21,7 +27,17 @@
   padding: var(--s5);
   display: grid;
   gap: var(--s3);
-  max-width: 880px;
+}
+@media (max-width: 1040px) {
+  .b-hero {
+    grid-template-columns: 1fr;
+  }
+  .b-hero h1 {
+    max-width: 17ch;
+  }
+  .autocomplete {
+    max-width: 880px;
+  }
 }
 .autocomplete input {
   font-family: var(--display);

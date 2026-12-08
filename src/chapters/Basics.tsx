@@ -16,8 +16,10 @@ export function Basics() {
   return (
     <div className="page basics">
       <section className="b-hero">
-        <h1>{t.basics.heroTitle()}</h1>
-        <p className="lede">{t.basics.heroLede()}</p>
+        <div className="b-hero-copy">
+          <h1>{t.basics.heroTitle()}</h1>
+          <p className="lede">{t.basics.heroLede()}</p>
+        </div>
         <Autocomplete />
       </section>
 
