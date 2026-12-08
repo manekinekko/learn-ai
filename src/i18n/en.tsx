@@ -346,7 +346,7 @@ export const en = {
   basics: {
     heroTitle: () => (
       <>
-        Under the hood, AI predicts the <span className="hl-word">next word</span>.
+        How AI <span className="hl-word">writes</span>.
       </>
     ),
     heroLede: () => (
