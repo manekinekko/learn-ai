@@ -316,8 +316,8 @@ export const en = {
 
   app: {
     skip: 'Skip to content',
-    brandAria: 'LLM Explainer, home',
-    brandName: 'LLM Explainer',
+    brandAria: 'Learn AI, home',
+    brandName: 'Learn AI',
     brandSub: 'how LLMs work, one lap at a time',
     chaptersAria: 'Chapters',
     chapters: {
@@ -329,7 +329,7 @@ export const en = {
       glossary: { label: 'Glossary', hint: 'all the words' },
     },
     /** `chapter` is the chapter label above. */
-    docTitle: (chapter: string) => `${chapter} · LLM Explainer`,
+    docTitle: (chapter: string) => `${chapter} · Learn AI`,
     langAria: 'Language',
     /** `params` is the formatted parameter count, e.g. “9,552”. */
     footer: (params: string) => (

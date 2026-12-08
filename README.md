@@ -1,4 +1,4 @@
-# LLM Explainer — how LLMs work, one lap at a time
+# Learn AI — how LLMs work, one lap at a time
 
 An open-source, interactive playground that shows **what a large language model (LLM) does, step by step**, using a real (tiny) model that runs entirely in your browser. Every number on screen is computed live.
 
@@ -40,9 +40,9 @@ The build is fully static (no server, no API keys) and works from any sub-path, 
 
 ## Deploy (Cloudflare Pages, free)
 
-The live site is **https://llm-explainer.wassim.dev**. `.github/workflows/deploy.yml` deploys it automatically:
+The live site is **https://learn-ai.wassim.dev**. `.github/workflows/deploy.yml` deploys it automatically:
 
-- **push to `main`** → tests, build, production deploy to Cloudflare Pages, and (idempotently) creates the Pages project, attaches `llm-explainer.wassim.dev` and points its DNS record at the project (`scripts/cloudflare-setup.sh`);
+- **push to `main`** → tests, build, production deploy to Cloudflare Pages, and (idempotently) creates the Pages project, attaches `learn-ai.wassim.dev` and points its DNS record at the project (`scripts/cloudflare-setup.sh`);
 - **pull request** → tests, build and a preview deploy; the preview URL is posted on the PR (skipped for forks, which have no secrets).
 
 One-time setup, in the GitHub repository's **Settings → Secrets and variables → Actions**:

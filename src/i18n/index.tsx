@@ -17,7 +17,7 @@ export const LANGS = [
 export type Lang = (typeof LANGS)[number]['id']
 
 const DICTS: Record<Lang, Messages> = { en, fr, es, de }
-const STORAGE_KEY = 'llm-explainer-lang'
+const STORAGE_KEY = 'learn-ai-lang'
 
 const isLang = (x: unknown): x is Lang => LANGS.some((l) => l.id === x)
 

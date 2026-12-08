@@ -5,11 +5,11 @@
 #   3. point the domain's DNS record (CNAME) at <project>.pages.dev
 #
 # Needs: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
-# Optional: PROJECT_NAME (default llm-explainer), CUSTOM_DOMAIN (default llm-explainer.wassim.dev)
+# Optional: PROJECT_NAME (default learn-ai), CUSTOM_DOMAIN (default learn-ai.wassim.dev)
 set -euo pipefail
 
-PROJECT_NAME="${PROJECT_NAME:-llm-explainer}"
-CUSTOM_DOMAIN="${CUSTOM_DOMAIN:-llm-explainer.wassim.dev}"
+PROJECT_NAME="${PROJECT_NAME:-learn-ai}"
+CUSTOM_DOMAIN="${CUSTOM_DOMAIN:-learn-ai.wassim.dev}"
 ZONE_NAME="${ZONE_NAME:-${CUSTOM_DOMAIN#*.}}"
 API="https://api.cloudflare.com/client/v4"
 AUTH=(-H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" -H "Content-Type: application/json")

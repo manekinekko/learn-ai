@@ -16,8 +16,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PROJECT_NAME: llm-explainer
-  CUSTOM_DOMAIN: llm-explainer.wassim.dev
+  PROJECT_NAME: learn-ai
+  CUSTOM_DOMAIN: learn-ai.wassim.dev
 
 jobs:
   test-and-build:

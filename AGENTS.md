@@ -1,10 +1,10 @@
-# AGENTS.md — LLM Explainer
+# AGENTS.md — Learn AI
 
 Guidelines and lessons learned for anyone (human or AI) working on this repository.
 
 ## Project overview
 
-**LLM Explainer** (`https://llm-explainer.wassim.dev`) is a static React + Vite + TypeScript playground that teaches how LLMs work using a real 9,552-parameter Llama-style transformer running client-side in the browser.
+**Learn AI** (`https://learn-ai.wassim.dev`) is a static React + Vite + TypeScript playground that teaches how LLMs work using a real 9,552-parameter Llama-style transformer running client-side in the browser.
 
 - Product context: `PRODUCT.md`
 - Design system: `DESIGN.md` and `.impeccable/design.json`
@@ -62,5 +62,5 @@ npm run deploy    # build + wrangler pages deploy
 ## Deployment
 
 - Automated via `.github/workflows/deploy.yml` (Cloudflare Pages, `wrangler.toml`, `public/_headers`).
-- `main` deploys to `https://llm-explainer.wassim.dev` after running `scripts/cloudflare-setup.sh` (idempotently creates the Pages project, custom domain, and CNAME).
+- `main` deploys to `https://learn-ai.wassim.dev` after running `scripts/cloudflare-setup.sh` (idempotently creates the Pages project, custom domain, and CNAME).
 - Pull requests get preview deployments (skipped for forks without secrets).
