@@ -308,8 +308,8 @@ export const es: Messages = {
 
   app: {
     skip: 'Saltar al contenido',
-    brandAria: 'Learn AI, inicio',
-    brandName: 'Learn AI',
+    brandAria: 'Learn AI Visually, inicio',
+    brandName: 'Learn AI Visually',
     brandSub: 'cómo funcionan los LLM, vuelta a vuelta',
     chaptersAria: 'Capítulos',
     chapters: {
@@ -320,7 +320,7 @@ export const es: Messages = {
       inside: { label: 'Dentro de la caja', hint: 'cada perilla' },
       glossary: { label: 'Glosario', hint: 'todas las palabras' },
     },
-    docTitle: (chapter: string) => `${chapter} · Learn AI`,
+    docTitle: (chapter: string) => `${chapter} · Learn AI Visually`,
     langAria: 'Idioma',
     footer: (params: string) => (
       <>

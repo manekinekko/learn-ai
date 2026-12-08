@@ -1,4 +1,4 @@
-# Learn AI — how LLMs work, one lap at a time
+# Learn AI Visually — how LLMs work, one lap at a time
 
 An open-source, interactive playground that shows **what a large language model (LLM) does, step by step**, using a real (tiny) model that runs entirely in your browser. Every number on screen is computed live.
 
