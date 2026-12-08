@@ -346,7 +346,7 @@ export const en = {
   basics: {
     heroTitle: () => (
       <>
-        Learn AI <span className="hl-word">visually</span>.
+        LLMs explained <span className="hl-word">visually</span>.
       </>
     ),
     heroLede: () => (
