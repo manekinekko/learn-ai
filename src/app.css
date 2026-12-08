@@ -146,6 +146,7 @@
   .brand-sub {
     max-width: 22ch;
     white-space: normal;
+    text-wrap: balance;
   }
   .site-head {
     gap: var(--s3);

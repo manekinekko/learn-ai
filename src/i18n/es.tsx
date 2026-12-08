@@ -329,7 +329,7 @@ export const es: Messages = {
   basics: {
     heroTitle: () => (
       <>
-        Un LLM es un <span className="hl-word">adivinador</span> muy leído.
+        La IA escribe <span className="hl-word">adivinando</span> palabra a palabra.
       </>
     ),
     heroLede: () => (

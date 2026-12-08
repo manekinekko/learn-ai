@@ -328,7 +328,7 @@ export const fr: Messages = {
   basics: {
     heroTitle: () => (
       <>
-        Un LLM est un <span className="hl-word">devineur</span> très cultivé.
+        Chaque réponse d’IA s’écrit une <span className="hl-word">devinette</span> à la fois.
       </>
     ),
     heroLede: () => (

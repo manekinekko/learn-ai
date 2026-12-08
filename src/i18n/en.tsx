@@ -339,7 +339,7 @@ export const en = {
   basics: {
     heroTitle: () => (
       <>
-        An LLM is a very well-read <span className="hl-word">guesser</span>.
+        Every AI reply is written one <span className="hl-word">guess</span> at a time.
       </>
     ),
     heroLede: () => (

@@ -328,7 +328,7 @@ export const de: Messages = {
   basics: {
     heroTitle: () => (
       <>
-        Ein LLM ist ein sehr belesener <span className="hl-word">Rater</span>.
+        Jede KI-Antwort entsteht <span className="hl-word">Tipp</span> für Tipp.
       </>
     ),
     heroLede: () => (
