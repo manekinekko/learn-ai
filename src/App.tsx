@@ -56,9 +56,14 @@ export default function App() {
       </a>
       <header className="site-head" ref={head}>
         <a href="#basics" className="brand" aria-label={t.app.brandAria}>
-          <svg viewBox="0 0 32 40" className="brand-pawn" aria-hidden>
-            <circle cx="16" cy="10" r="7" />
-            <path d="M6 37c0-9 4-15 10-15s10 6 10 15z" />
+          {/* Logo: “AI” as two letter tiles — the text so far (paper) and the token just placed (yellow). */}
+          <svg viewBox="0 0 44 36" className="brand-mark" aria-hidden>
+            <rect className="bm-tile" x="2" y="6" width="20" height="26" rx="4.5" />
+            <path className="bm-glyph" d="M7 26.5 12 11l5 15.5M9.2 21h5.6" />
+            <g className="bm-new">
+              <rect className="bm-tile bm-tile-new" x="21" y="3" width="20" height="26" rx="4.5" />
+              <path className="bm-glyph" d="M31 9.5v14M27.5 9.5h7M27.5 23.5h7" />
+            </g>
           </svg>
           <span className="brand-name">{t.app.brandName}</span>
         </a>

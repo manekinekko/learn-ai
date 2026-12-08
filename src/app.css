@@ -31,13 +31,38 @@
   color: var(--ink);
   flex: none;
 }
-.brand-pawn {
-  width: 26px;
+.brand-mark {
+  width: 42px;
   height: 34px;
-  fill: var(--choose);
+  flex: none;
+  overflow: visible;
+}
+.bm-tile {
+  fill: var(--paper);
   stroke: var(--ink);
   stroke-width: 2.5;
+}
+.bm-tile-new {
+  fill: var(--choose);
+}
+.bm-glyph {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
   stroke-linejoin: round;
+}
+/* The new tile sits tilted and lifted, like a piece just dropped on the board; it hops on hover. */
+.bm-new {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: rotate(8deg);
+  filter: drop-shadow(0 2px 0 rgba(20, 32, 27, 0.18));
+  transition: transform 220ms var(--ease-out);
+}
+.brand:hover .bm-new,
+.brand:focus-visible .bm-new {
+  transform: translateY(-2px) rotate(12deg);
 }
 .brand-name {
   font-family: var(--display);

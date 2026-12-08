@@ -176,6 +176,18 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.square}"
     padding: "6px 12px 6px 6px"
+  hero-cta:
+    backgroundColor: "{colors.choose-soft}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tile}"
+    padding: "1px 8px"
+  hero-cta-hover:
+    backgroundColor: "{colors.choose}"
+  code-panel:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.square}"
+    padding: "12px 0"
 ---
 
 # Design System: Learn AI
@@ -186,7 +198,7 @@ components:
 
 Learn AI explains a language model as a family board game played one lap per token. Everything on screen is a printed game piece lying on a pale mint board: white cards with near-black keylines, squares topped by saturated phase bands, letter tiles for tokens, a yellow pawn, a weighted spinner, a lap counter. The surface is cheerful, flat-printed and tactile; pieces sit slightly lifted off the board and hop when they move.
 
-Density is high but sorted: the board is a fixed track of ten numbered squares around a central play area, and each square's live visual sits inside that center. Explanation pages (Basics, Chat models, Training lab, Inside the box, Glossary) use the same pieces laid out as a printed rules sheet rather than a dashboard. Plain words lead; the technical term always travels beside them as a small outlined chip that opens an explanation card.
+Density is high but sorted: the board is a fixed track of ten numbered squares around a central play area, and each square's live visual sits inside that center. Explanation pages (Basics, Chat models, Training lab, Inside the box, Glossary, and the Code page) use the same pieces laid out as a printed rules sheet rather than a dashboard. Plain words lead; the technical term always travels beside them as a small outlined chip that opens an explanation card.
 
 The world refuses the category default for "AI": no dark neural glow, no gradient brains, no node-and-edge nebulae. Depth comes from keylines and a short printed lift, never from glow.
 
@@ -259,7 +271,9 @@ Pages sit in a 1320px max container with 24px gutters (16/12px under 720px) and 
 
 The board is the signature layout: a five-column grid with squares 1–5 across the top, 10–6 reversed along the bottom, and the play area spanning the middle row, joined by printed arrows between squares and curved track arrows closing the loop on each side. The prompt bar and lap counter sit on the board's rim above it. On desktop (≥1100px wide and ≥720px tall) the board fits one screen, with the stage scrolling inside the center and a "More below" cue. The stage itself is a two-column grid: the chance card (260–340px) beside the live visual.
 
-Chapter pages are single-column rules-sheet flows: section heads, 66–68ch prose, then full-width labs in cards, with dashed board-line rules between sections. Repeated groups use auto-fill grids (glossary at minmax(300px, 1fr)) or three-up stage rows joined by ink arrowheads.
+Chapter pages are single-column rules-sheet flows: section heads, 66–68ch prose, then full-width labs in cards, with dashed board-line rules between sections. Repeated groups use auto-fill grids (glossary at minmax(300px, 1fr)) or three-up stage rows joined by ink arrowheads. The Basics hero is the one two-column exception: title and lede on the left, the live autocomplete card on the right, stacking under 1040px.
+
+Single-column and mobile grids use `minmax(0, 1fr)` tracks, never bare `1fr`, so a long French or German word or button label wraps instead of widening the page.
 
 Breakpoints step at 1180px (nav hints hide), 1100/1000/980px (board and lab grids collapse), 860px (header stacks; chapter nav becomes a 3-column grid and stops sticking), 720px (base size 16px), and 600px.
 
@@ -308,7 +322,16 @@ Printed game pieces you press.
 - **Disclosure:** native details with a rotating keyline chevron.
 
 ### Navigation
-Sticky paper header with an ink bottom keyline: yellow pawn mark, "Learn AI" at 24px display 800, then chapter tabs at the right. Each tab is a numbered keyline badge plus label and small hint; hover takes paper-wash with a board-line border, the current page takes board mint with an ink border and an ink-filled number. Under 860px the header stacks and tabs become a 3-column grid; hints hide under 1180px.
+Sticky paper header with an ink bottom keyline: the logo mark, "Learn AI" at 24px display 800 (19px on phones), then chapter tabs, then the EN/FR/ES/DE language switcher (a small segmented pill, 13px) at the right. The logo mark spells "AI" as two letter tiles: a paper **A** tile (the text so far) and a yellow **I** tile tilted 8° and lifted (the token just placed), both with 2.5px ink keylines. On hover or keyboard focus the yellow tile hops 2px and tilts to 12°. The favicon is the same pair on a board-mint rounded square. Each tab is a numbered keyline badge plus label and small hint; hover takes paper-wash with a board-line border, the current page takes board mint with an ink border and an ink-filled number. Under 860px the header stacks and tabs become a 3-column grid; hints hide under 1180px. The Code page (`#code`) is not a tab; it is reached from the Basics hero and has its own "Back to Basics" button.
+
+### Hero highlight and call-to-action
+The Basics title highlights one word ("visually") as a yellow, keylined, slightly rotated (−1.5°) sticker with the Lift shadow. The lede ends on its own line with "Try it." followed by a link styled as a choose-soft tile (ink keyline, 7px radius, bold ink text) that turns full yellow on hover; it opens the Code page.
+
+### Code panel
+The Code page's source viewer is the one dark surface: an ink panel with a 2px keyline and 12px radius, 13.5px mono at 1.55 line height, line numbers in a 48px gutter, and a faint white row hover. Its syntax colours are a code-only palette, deliberately outside the phase hues so code never reads as a pipeline step: comments #8aa396 (italic), strings #8ee6a8, keywords #c9a6ff, types #8cc2ff, numbers #ffd466, function names #ffb169. File tabs use the segmented control. Below it, a paper card lists what the demo is and isn't, and the primary sources as plain links.
+
+### Footer
+A paper strip with an ink top keyline and centered 14px ink-2 copy (max 80ch): one sentence stating what is computed live, then a meta line with the credits, the MIT license and the deployed commit hash, which links to that commit on GitHub.
 
 ### Board Square (signature)
 A paper card with a 14px phase band across the top (ink rule beneath), a 38px numeral, a bold plain name and a small technical name. Visited squares turn paper-wash with an ink-3 numeral and a stamped tick; the current square takes its phase's soft tint, rises 3px to Lift High and gets a 3px ink outline. Square 1 carries the board's own small "START" print in its band. Printed ink arrows connect neighbours.
@@ -338,3 +361,4 @@ Vector strips (keyline strip of value cells), signed bars with a centre zero lin
 - **Don't** use a phase hue as a generic accent; cobalt is the only colour that also means "interactive".
 - **Don't** set prose or UI labels in mono, or labels in uppercase; the "START" printed on square 1 is the board's only uppercase.
 - **Don't** let information depend on colour alone.
+- **Don't** use bare `1fr` grid tracks for single-column or mobile layouts; use `minmax(0, 1fr)`.
