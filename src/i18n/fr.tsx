@@ -70,7 +70,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
   position: {
     plain: 'Signal d’ordre des mots',
     tech: 'Positional encoding (RoPE)',
-    short: 'L’attention seule ne sait pas distinguer « le chien mord l’homme » de « l’homme mord le chien ». RoPE fait tourner les nombres de chaque token d’un angle qui dépend de sa position, pour que l’ordre compte.',
+    short: 'L’attention seule ne sait pas distinguer « le chien mord l’homme » de « l’homme mord le chien ». RoPE fait tourner les nombres de question et d’étiquette (query et key) de chaque token d’un angle qui dépend de sa position, pour que l’ordre compte.',
     analogy: 'Comme les aiguilles d’une horloge : chaque position fait tourner l’aiguille un peu plus.',
     real: 'RoPE (Rotary Position Embedding) est utilisé par Llama, Gemma, Mistral, Qwen et bien d’autres.',
   },
@@ -113,6 +113,13 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'Feed-forward network (SwiGLU MLP)',
     short: 'Après avoir regardé autour de lui, chaque token passe seul dans un petit réseau de « neurones ». Une grande partie du savoir stocké par le modèle se trouve ici.',
     real: 'SwiGLU (une version avec porte) est utilisé par Llama, Gemma, Mistral et PaLM. Dans les grands modèles, cette partie contient environ les deux tiers de tous les paramètres.',
+  },
+  moe: {
+    plain: 'Équipe de spécialistes',
+    tech: 'Mixture of Experts (MoE)',
+    short: 'Au lieu d’une seule étape de réflexion géante, le modèle garde plusieurs petits sous-réseaux « experts » et un aiguilleur qui ne réveille que les quelques spécialistes utiles pour chaque token.',
+    analogy: 'Un hôpital plein de spécialistes : chaque patient ne voit que les deux médecins dont il a besoin, pas tout le bâtiment.',
+    real: 'Utilisé par de nombreux modèles de pointe pour rester rapides tout en contenant des centaines de milliards à des milliers de milliards de paramètres.',
   },
   neuron: {
     plain: 'Détecteur de motifs',
@@ -891,6 +898,16 @@ export const fr: Messages = {
           </>
         ),
       },
+      moe: {
+        title: 'Ne réveiller que les spécialistes utiles',
+        body: () => (
+          <>
+            Beaucoup de modèles de pointe utilisent une <Term id="moe">équipe de spécialistes</Term> : un petit
+            aiguilleur envoie chaque morceau vers quelques sous-réseaux seulement au lieu d’activer toutes les molettes,
+            ce qui garde les modèles géants rapides.
+          </>
+        ),
+      },
       reasoning: {
         title: 'Réfléchir avant de répondre',
         body: () => (
@@ -1018,6 +1035,8 @@ export const fr: Messages = {
       bBefore: 'B avant',
       bNow: 'B maintenant',
       askNow: 'Posez-lui la question maintenant et il répond :',
+      realNote:
+        'Dans les vrais modèles, l’ajustement par préférences s’appuie sur des milliers de comparaisons pour façonner le style, l’utilité et la sécurité — pas pour modifier des faits.',
     },
   },
 

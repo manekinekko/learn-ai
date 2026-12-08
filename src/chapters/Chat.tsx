@@ -97,6 +97,10 @@ export function ChatChapter() {
             <p>{t.chat.extras.scale.body(STORIES.length)}</p>
           </li>
           <li>
+            <h3>{t.chat.extras.moe.title}</h3>
+            <p>{t.chat.extras.moe.body()}</p>
+          </li>
+          <li>
             <h3>{t.chat.extras.reasoning.title}</h3>
             <p>{t.chat.extras.reasoning.body()}</p>
           </li>
@@ -407,6 +411,7 @@ function PreferenceLab() {
           </span>
           <p className="pref-answer">{nowAnswer}</p>
         </div>
+        <p className="muted small">{tp.realNote}</p>
       </div>
     </div>
   )

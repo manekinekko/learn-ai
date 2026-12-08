@@ -77,7 +77,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
   position: {
     plain: 'Word-order signal',
     tech: 'Positional encoding (RoPE)',
-    short: 'Attention on its own cannot tell “dog bites man” from “man bites dog”. RoPE rotates each token’s numbers by an angle based on its position, so order matters.',
+    short: 'Attention on its own cannot tell “dog bites man” from “man bites dog”. RoPE rotates each token’s query and key numbers by an angle based on its position, so order matters.',
     analogy: 'Like the hands of a clock: each position turns the hand a bit more.',
     real: 'RoPE (Rotary Position Embedding) is used by Llama, Gemma, Mistral, Qwen and many others.',
   },
@@ -120,6 +120,13 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'Feed-forward network (SwiGLU MLP)',
     short: 'After looking around, each token goes through a small network of “neurons” on its own. Much of the model’s stored knowledge lives here.',
     real: 'SwiGLU (a gated version) is used by Llama, Gemma, Mistral and PaLM. In big models this part holds about two thirds of all parameters.',
+  },
+  moe: {
+    plain: 'Team of specialists',
+    tech: 'Mixture of Experts (MoE)',
+    short: 'Instead of one giant thinking step, the model keeps many smaller “expert” sub-networks and a router that wakes up only the few relevant ones for each token.',
+    analogy: 'A hospital with many specialists: each patient only sees the two doctors they need, not the whole building.',
+    real: 'Used by many modern frontier models to stay fast while holding hundreds of billions to trillions of total parameters.',
   },
   neuron: {
     plain: 'Feature detector',
@@ -908,6 +915,15 @@ export const en = {
           </>
         ),
       },
+      moe: {
+        title: 'Only waking up the specialists needed',
+        body: () => (
+          <>
+            Many frontier models use a <Term id="moe">team of specialists</Term>: a small router sends each piece to
+            just a few sub-networks instead of running every dial, keeping huge models fast.
+          </>
+        ),
+      },
       reasoning: {
         title: 'Thinking before answering',
         body: () => (
@@ -1036,6 +1052,8 @@ export const en = {
       bBefore: 'B before',
       bNow: 'B now',
       askNow: 'Ask it now and it answers:',
+      realNote:
+        'In real models, preference tuning runs over thousands of comparisons to shape style, helpfulness and safety—not to edit facts.',
     },
   },
 

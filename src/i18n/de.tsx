@@ -70,7 +70,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
   position: {
     plain: 'Wortreihenfolge-Signal',
     tech: 'Positional encoding (RoPE)',
-    short: 'Attention allein kann „Hund beißt Mann“ nicht von „Mann beißt Hund“ unterscheiden. RoPE dreht die Zahlen jedes Tokens um einen Winkel, der von seiner Position abhängt, damit die Reihenfolge zählt.',
+    short: 'Attention allein kann „Hund beißt Mann“ nicht von „Mann beißt Hund“ unterscheiden. RoPE dreht die Frage- und Etikett-Zahlen (Query und Key) jedes Tokens um einen Winkel, der von seiner Position abhängt, damit die Reihenfolge zählt.',
     analogy: 'Wie die Zeiger einer Uhr: Jede Position dreht den Zeiger ein Stück weiter.',
     real: 'RoPE (Rotary Position Embedding) wird von Llama, Gemma, Mistral, Qwen und vielen anderen genutzt.',
   },
@@ -113,6 +113,13 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'Feed-forward network (SwiGLU MLP)',
     short: 'Nach dem Umschauen läuft jedes Token für sich durch ein kleines Netz aus „Neuronen“. Ein großer Teil des gespeicherten Wissens des Modells steckt hier.',
     real: 'SwiGLU (eine Version mit Tor) wird von Llama, Gemma, Mistral und PaLM genutzt. In großen Modellen steckt in diesem Teil etwa zwei Drittel aller Parameter.',
+  },
+  moe: {
+    plain: 'Team aus Spezialisten',
+    tech: 'Mixture of Experts (MoE)',
+    short: 'Statt eines riesigen Denkschritts hält das Modell viele kleinere „Experten“-Teilnetze bereit, und ein Router weckt pro Token nur die wenigen passenden auf.',
+    analogy: 'Ein Krankenhaus voller Spezialisten: Jeder Patient sieht nur die zwei Ärztinnen, die er braucht, nicht das ganze Haus.',
+    real: 'Viele moderne Spitzenmodelle nutzen MoE, um trotz Hunderten Milliarden bis Billionen Parametern schnell zu bleiben.',
   },
   neuron: {
     plain: 'Mustererkenner',
@@ -884,6 +891,15 @@ export const de: Messages = {
           </>
         ),
       },
+      moe: {
+        title: 'Nur die nötigen Spezialisten wecken',
+        body: () => (
+          <>
+            Viele Spitzenmodelle nutzen ein <Term id="moe">Team aus Spezialisten</Term>: Ein kleiner Router schickt jedes
+            Stück nur an wenige Teilnetze statt durch alle Regler, sodass selbst riesige Modelle schnell bleiben.
+          </>
+        ),
+      },
       reasoning: {
         title: 'Denken vor dem Antworten',
         body: () => (
@@ -1008,6 +1024,8 @@ export const de: Messages = {
       bBefore: 'B vorher',
       bNow: 'B jetzt',
       askNow: 'Frag es jetzt, und es antwortet:',
+      realNote:
+        'Bei echten Modellen läuft Preference Tuning über Tausende Vergleiche, um Stil, Hilfsbereitschaft und Sicherheit zu formen – nicht um Fakten umzuschreiben.',
     },
   },
 

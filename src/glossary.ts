@@ -29,6 +29,7 @@ export const TERM_IDS = [
   'norm',
   'residual',
   'ffn',
+  'moe',
   'neuron',
   'layer',
   'logits',

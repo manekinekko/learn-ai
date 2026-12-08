@@ -71,7 +71,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
   position: {
     plain: 'Señal del orden de las palabras',
     tech: 'Positional encoding (RoPE)',
-    short: 'La atención por sí sola no distingue “el perro muerde al hombre” de “el hombre muerde al perro”. RoPE gira los números de cada token un ángulo que depende de su posición, así el orden cuenta.',
+    short: 'La atención por sí sola no distingue “el perro muerde al hombre” de “el hombre muerde al perro”. RoPE gira los números de pregunta y etiqueta (query y key) de cada token un ángulo que depende de su posición, así el orden cuenta.',
     analogy: 'Como las agujas de un reloj: cada posición gira la aguja un poco más.',
     real: 'RoPE (Rotary Position Embedding) lo usan Llama, Gemma, Mistral, Qwen y muchos otros.',
   },
@@ -114,6 +114,13 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'Feed-forward network (SwiGLU MLP)',
     short: 'Después de mirar alrededor, cada token pasa por su cuenta por una pequeña red de “neuronas”. Gran parte del conocimiento guardado en el modelo vive aquí.',
     real: 'SwiGLU (una versión con compuerta) lo usan Llama, Gemma, Mistral y PaLM. En los modelos grandes esta parte contiene cerca de dos tercios de todos los parámetros.',
+  },
+  moe: {
+    plain: 'Equipo de especialistas',
+    tech: 'Mixture of Experts (MoE)',
+    short: 'En lugar de un solo paso de pensar gigante, el modelo tiene varias subredes “expertas” más pequeñas y un enrutador que despierta solo a las pocas relevantes para cada token.',
+    analogy: 'Un hospital con muchos especialistas: cada paciente solo ve a los dos médicos que necesita, no a todo el edificio.',
+    real: 'Lo usan muchos modelos punteros para seguir siendo rápidos aun teniendo cientos de miles de millones o billones de parámetros.',
   },
   neuron: {
     plain: 'Detector de rasgos',
@@ -889,6 +896,16 @@ export const es: Messages = {
           </>
         ),
       },
+      moe: {
+        title: 'Despertar solo a los especialistas necesarios',
+        body: () => (
+          <>
+            Muchos modelos punteros usan un <Term id="moe">equipo de especialistas</Term>: un pequeño enrutador envía
+            cada trozo solo a unas pocas subredes en vez de activar todas las perillas, manteniendo rápidos a los modelos
+            gigantes.
+          </>
+        ),
+      },
       reasoning: {
         title: 'Pensar antes de responder',
         body: () => (
@@ -1013,6 +1030,8 @@ export const es: Messages = {
       bBefore: 'B antes',
       bNow: 'B ahora',
       askNow: 'Pregúntale ahora y responde:',
+      realNote:
+        'En los modelos reales, el ajuste por preferencias usa miles de comparaciones para moldear el estilo, la utilidad y la seguridad, no para cambiar hechos.',
     },
   },
 
