@@ -335,7 +335,7 @@ export const fr: Messages = {
   basics: {
     heroTitle: () => (
       <>
-        Comment l’IA <span className="hl-word">écrit</span>.
+        Apprenez l’IA <span className="hl-word">visuellement</span>.
       </>
     ),
     heroLede: () => (
