@@ -1,4 +1,4 @@
-# Next Token — how LLMs work, one lap at a time
+# LLM Explainer — how LLMs work, one lap at a time
 
 An open-source, interactive playground that shows **what a large language model (LLM) does, step by step**, using a real (tiny) model that runs entirely in your browser. Every number on screen is computed live.
 
@@ -36,7 +36,23 @@ npm run pretrain   # re-train the two shipped models (≈20 s) after changing th
 npm run build      # static build in dist/
 ```
 
-The build is fully static (no server, no API keys) and works from any sub-path, so it can be hosted on GitHub Pages, Netlify, Vercel or any static host. A GitHub Pages workflow is included in `.github/workflows/deploy.yml`.
+The build is fully static (no server, no API keys) and works from any sub-path, so any static host works.
+
+## Deploy (Cloudflare Pages, free)
+
+The live site is **https://llm-explainer.wassim.dev**. `.github/workflows/deploy.yml` deploys it automatically:
+
+- **push to `main`** → tests, build, production deploy to Cloudflare Pages, and (idempotently) creates the Pages project, attaches `llm-explainer.wassim.dev` and points its DNS record at the project (`scripts/cloudflare-setup.sh`);
+- **pull request** → tests, build and a preview deploy; the preview URL is posted on the PR (skipped for forks, which have no secrets).
+
+One-time setup, in the GitHub repository's **Settings → Secrets and variables → Actions**:
+
+| Secret | Value |
+|---|---|
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → any zone → right sidebar “Account ID” |
+| `CLOUDFLARE_API_TOKEN` | My Profile → API Tokens → Create custom token with: **Account · Cloudflare Pages · Edit**, **Zone · DNS · Edit** and **Zone · Zone · Read** (zone: `wassim.dev`) |
+
+Manual deploy from your machine: `npx wrangler login && npm run deploy`. Project settings live in `wrangler.toml`; cache and security headers in `public/_headers`.
 
 ## Project layout
 
@@ -55,6 +71,10 @@ Ideas, translations and corrections are welcome. Two rules keep the app honest:
 1. Every number shown must be computed by the real model, never faked.
 2. Every technical term must have a plain-language explanation in `src/glossary.ts`.
 
+## Author
+
+Created by **Wassim Chegham**.
+
 ## License
 
-MIT (see `LICENSE`).
+[MIT](LICENSE) © 2026 Wassim Chegham

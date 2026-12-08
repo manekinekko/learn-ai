@@ -1,5 +1,5 @@
 {
-  "name": "next-token",
+  "name": "llm-explainer",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,7 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "pretrain": "tsx scripts/pretrain.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy": "npm run build && wrangler pages deploy",
+    "cf:setup": "./scripts/cloudflare-setup.sh"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible-mono": "^5.3.0",
@@ -28,8 +30,10 @@
     "tsx": "^4.23.15",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
   },
   "description": "Interactive playground showing how LLMs work, step by step, with a real tiny transformer running in the browser",
-  "license": "MIT"
+  "license": "MIT",
+  "author": "Wassim Chegham"
 }
