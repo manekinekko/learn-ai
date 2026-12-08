@@ -26,6 +26,3 @@ dist-ssr
 # design review captures
 .impeccable/review/
 .impeccable/hook.cache.json
-
-# wrangler local dev state
-.wrangler/

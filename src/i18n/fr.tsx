@@ -349,7 +349,6 @@ export const fr: Messages = {
     footLicense: 'Licence MIT',
     footBuild: 'Build',
     footMeta: 'Réalisé par Opus 5.5, Gemini Neon et Wassim Chegham',
-    footPrivacy: 'Aucun cookie. Nous comptons seulement les visiteurs mensuels, de façon anonyme.',
     sourceCode: 'Code source sur GitHub',
   },
 

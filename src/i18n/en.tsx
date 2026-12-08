@@ -360,7 +360,6 @@ export const en = {
     footLicense: 'MIT license',
     footBuild: 'Build',
     footMeta: 'Made by Opus 5.5, Gemini Neon and Wassim Chegham',
-    footPrivacy: 'No cookies. We only count monthly visitors, anonymously.',
     sourceCode: 'Source code on GitHub',
   },
 
