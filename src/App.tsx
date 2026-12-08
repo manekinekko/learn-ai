@@ -89,8 +89,15 @@ export default function App() {
       <footer className="site-foot">
         <p>{t.app.footer(fmtNum(PARAM_COUNT, lang))}</p>
         <p className="foot-meta">
-          {t.app.footMeta}{' '}
-          {REPO_URL && <a href={REPO_URL}>{t.app.sourceCode}</a>}
+          {t.app.footMeta} ·{' '}
+          <a
+            href={__BUILD_HASH__ === 'dev' ? REPO_URL : `${REPO_URL}/commit/${__BUILD_HASH__}`}
+            className="num"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {__BUILD_HASH__}
+          </a>
         </p>
       </footer>
     </>

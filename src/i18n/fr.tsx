@@ -348,7 +348,7 @@ export const fr: Messages = {
         Gemini ; GPT-3 à lui seul est environ 18 millions de fois plus grand.
       </>
     ),
-    footMeta: 'Créé par Wassim Chegham · open source sous licence MIT.',
+    footMeta: 'Créé par Opus 5.5, Neon et Wassim Chegham · MIT',
     sourceCode: 'Code source sur GitHub',
   },
 
