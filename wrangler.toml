@@ -1,10 +1,9 @@
 # Cloudflare Workers (Static Assets) configuration.
 name = "learn-ai"
 compatibility_date = "2026-12-01"
-
-[assets]
-directory = "./dist"
-
 routes = [
   { pattern = "learn-ai.wassim.dev", custom_domain = true }
 ]
+
+[assets]
+directory = "./dist"
