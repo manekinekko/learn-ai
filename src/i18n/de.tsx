@@ -330,7 +330,6 @@ export const de: Messages = {
     skip: 'Zum Inhalt springen',
     brandAria: 'Learn AI, Startseite',
     brandName: 'Learn AI',
-    brandSub: 'wie LLMs funktionieren, Runde für Runde',
     chaptersAria: 'Kapitel',
     chapters: {
       basics: { label: 'Grundlagen', hint: 'hier anfangen' },

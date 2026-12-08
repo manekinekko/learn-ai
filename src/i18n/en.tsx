@@ -339,7 +339,6 @@ export const en = {
     skip: 'Skip to content',
     brandAria: 'Learn AI, home',
     brandName: 'Learn AI',
-    brandSub: 'how LLMs work, one lap at a time',
     chaptersAria: 'Chapters',
     chapters: {
       basics: { label: 'Basics', hint: 'start here' },

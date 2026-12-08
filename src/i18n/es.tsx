@@ -331,7 +331,6 @@ export const es: Messages = {
     skip: 'Saltar al contenido',
     brandAria: 'Learn AI, inicio',
     brandName: 'Learn AI',
-    brandSub: 'cómo funcionan los LLM, vuelta a vuelta',
     chaptersAria: 'Capítulos',
     chapters: {
       basics: { label: 'Lo básico', hint: 'empieza aquí' },

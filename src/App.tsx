@@ -58,7 +58,6 @@ export default function App() {
             <path d="M6 37c0-9 4-15 10-15s10 6 10 15z" />
           </svg>
           <span className="brand-name">{t.app.brandName}</span>
-          <span className="brand-sub">{t.app.brandSub}</span>
         </a>
         <nav className="chapters" aria-label={t.app.chaptersAria}>
           {CHAPTERS.map((c, i) => (
