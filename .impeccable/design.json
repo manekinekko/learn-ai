@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:27:56+01:00",
+  "title": "Design System: Next Token",
+  "extensions": {
+    "colorMeta": {
+      "board": { "role": "neutral", "displayName": "Board Mint", "canonical": "oklch(91.8% 0.031 150)", "tonalRamp": ["#060d07", "#1d271e", "#374439", "#536255", "#748676", "#99aa9c", "#c0cfc2", "#e5f3e7"] },
+      "board-deep": { "role": "neutral", "displayName": "Board Deep", "canonical": "oklch(86.4% 0.049 151)", "tonalRamp": ["#030f05", "#17291b", "#314635", "#4c6551", "#6b8971", "#92ad97", "#b9d2be", "#dff5e3"] },
+      "board-line": { "role": "neutral", "displayName": "Board Line", "canonical": "oklch(78.7% 0.064 151)", "tonalRamp": ["#000f04", "#122a19", "#2b4832", "#45674d", "#648c6d", "#8baf93", "#b3d4ba", "#daf8e0"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "oklch(100% 0 0)", "tonalRamp": ["#0b0b0b", "#242424", "#404040", "#5d5d5d", "#808080", "#a4a4a4", "#cacaca", "#eeeeee"] },
+      "paper-2": { "role": "neutral", "displayName": "Paper Wash", "canonical": "oklch(97.4% 0.007 152)", "tonalRamp": ["#0a0c0a", "#222523", "#3d413e", "#5b5f5c", "#7d817e", "#a2a6a2", "#c8ccc9", "#ecefed"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(23% 0.020 167)", "tonalRamp": ["#070d0a", "#1e2623", "#38423e", "#55615b", "#76847e", "#9ba8a2", "#c2cec8", "#e7f1ec"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "oklch(39.4% 0.022 165)", "tonalRamp": ["#060d0a", "#1d2722", "#37433d", "#54615b", "#74857d", "#9aa9a1", "#c1cec8", "#e6f2ec"] },
+      "ink-3": { "role": "neutral", "displayName": "Ink 3", "canonical": "oklch(50.9% 0.021 166)", "tonalRamp": ["#060d0a", "#1d2622", "#38433e", "#54615b", "#75847d", "#9aa9a2", "#c1cec8", "#e6f2ec"] },
+      "read": { "role": "primary", "displayName": "Cobalt Read", "canonical": "oklch(50.3% 0.204 264)", "tonalRamp": ["#000330", "#081e55", "#1e3b7e", "#3659a8", "#517cd9", "#7aa2f8", "#a4caff", "#cceeff"] },
+      "read-soft": { "role": "primary", "displayName": "Cobalt Read Soft", "canonical": "oklch(92.1% 0.032 266)", "tonalRamp": ["#080b13", "#1f242f", "#39404d", "#565e6e", "#778094", "#9ca5b7", "#c3cbdb", "#e8effe"] },
+      "attend": { "role": "secondary", "displayName": "Violet Attend", "canonical": "oklch(52.2% 0.211 297)", "tonalRamp": ["#11002b", "#2b134f", "#482d76", "#67499f", "#8b69ce", "#ae92ee", "#d2baff", "#f5e1ff"] },
+      "attend-soft": { "role": "secondary", "displayName": "Violet Attend Soft", "canonical": "oklch(92.3% 0.037 305)", "tonalRamp": ["#0d0913", "#27212e", "#433c4c", "#62596d", "#857b92", "#a9a0b6", "#cfc6da", "#f2ebfd"] },
+      "think": { "role": "secondary", "displayName": "Orange Think", "canonical": "oklch(68.7% 0.169 54)", "tonalRamp": ["#240000", "#470c00", "#6d2700", "#954300", "#c36204", "#e58b4d", "#ffb580", "#ffdcad"] },
+      "think-soft": { "role": "secondary", "displayName": "Orange Think Soft", "canonical": "oklch(93.8% 0.040 67)", "tonalRamp": ["#120902", "#2d2215", "#4b3d2e", "#6b5a48", "#917c67", "#b4a18e", "#d9c7b6", "#fbecdc"] },
+      "choose": { "role": "tertiary", "displayName": "Yellow Choose", "canonical": "oklch(83.9% 0.160 88)", "tonalRamp": ["#1a0500", "#381d00", "#593900", "#7d5600", "#a57800", "#c79f2c", "#eac66b", "#ffeb9d"] },
+      "choose-soft": { "role": "tertiary", "displayName": "Yellow Choose Soft", "canonical": "oklch(95.7% 0.056 94)", "tonalRamp": ["#100b00", "#2a240c", "#473f24", "#675d3d", "#8b805a", "#afa581", "#d4cbab", "#f7efd2"] },
+      "neg": { "role": "tertiary", "displayName": "Value Teal", "canonical": "oklch(57.2% 0.097 188)", "tonalRamp": ["#001210", "#002e2a", "#004c48", "#006d67", "#20928b", "#5eb6af", "#8fdbd4", "#bcfef7"] },
+      "pos": { "role": "tertiary", "displayName": "Value Magenta", "canonical": "oklch(56.1% 0.187 355)", "tonalRamp": ["#23000d", "#460226", "#6c1c43", "#943761", "#c25485", "#e57fa9", "#ffaace", "#ffd2f2"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Chapter titles; tighter clamp(1.9rem, 3vw, 2.6rem) on the board page." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads within a chapter." },
+      "numeral": { "displayName": "Numeral", "purpose": "Square, stage and lap numbers; 38px squares, 52px chance card, 64px rules sheet. The loudest element on any surface." },
+      "title": { "displayName": "Title", "purpose": "Chance-card heads, glossary words, popover heads (19–22px)." },
+      "tile": { "displayName": "Tile", "purpose": "Every token, always inside a letter tile." },
+      "prompt": { "displayName": "Prompt", "purpose": "The learner's own words in the prompt field." },
+      "body": { "displayName": "Body", "purpose": "Explanation copy, 66–70ch; 16px under 720px." },
+      "lede": { "displayName": "Lede", "purpose": "Chapter intro paragraph in ink-2." },
+      "label": { "displayName": "Label", "purpose": "Field labels, captions, chip text; sentence case." },
+      "mono": { "displayName": "Mono", "purpose": "Only real computed numbers: probabilities, values, token ids, counts." }
+    },
+    "shadows": [
+      { "name": "lift", "value": "0 2px 0 rgba(20, 32, 27, 0.08), 0 6px 16px -6px rgba(20, 32, 27, 0.28)", "purpose": "Every resting card, square, tile, button." },
+      { "name": "lift-high", "value": "0 3px 0 rgba(20, 32, 27, 0.1), 0 14px 30px -10px rgba(20, 32, 27, 0.4)", "purpose": "Hover, current square, focus tiles, the board, popovers." },
+      { "name": "piece-drop", "value": "drop-shadow(0 4px 4px rgba(20, 32, 27, 0.35))", "purpose": "Filter shadow under the moving pawn." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default easing for every lift, hop, drop and stage entrance." },
+      { "name": "press", "value": "160ms", "purpose": "Button and chip hover/press transitions." },
+      { "name": "square", "value": "220ms", "purpose": "Square hover and current-square rise." },
+      { "name": "hop", "value": "520ms", "purpose": "Pawn moving square to square; new tile drop." },
+      { "name": "spin", "value": "2.4s cubic-bezier(0.12, 0.8, 0.12, 1)", "purpose": "Sampler wheel deceleration." },
+      { "name": "reduced-motion", "value": "1ms", "purpose": "All animation and transition durations under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "nav-hints", "value": "1180px" },
+      { "name": "board-fit", "value": "min-width 1100px and min-height 720px" },
+      { "name": "lab-collapse", "value": "1000px" },
+      { "name": "header-stack", "value": "860px" },
+      { "name": "compact", "value": "720px" },
+      { "name": "narrow", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default printed game-piece button: paper pill with ink keyline that lifts on hover and presses down on click.",
+      "html": "<button class=\"ds-btn\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 18-6-6 6-6\"/></svg>Back</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 2px solid var(--ink, #14201b); border-radius: 999px; background: var(--paper, #fff); color: var(--ink, #14201b); font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 2px 0 rgba(20,32,27,0.08), 0 6px 16px -6px rgba(20,32,27,0.28); transition: transform 160ms cubic-bezier(0.16,1,0.3,1), box-shadow 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn svg { width: 18px; height: 18px; } .ds-btn:hover { transform: translateY(-2px); box-shadow: 0 3px 0 rgba(20,32,27,0.1), 0 14px 30px -10px rgba(20,32,27,0.4); } .ds-btn:active { transform: translateY(1px); box-shadow: none; } .ds-btn:focus-visible { outline: 3px solid var(--read, #2456d6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Read Button",
+      "kind": "button",
+      "refersTo": "button-read",
+      "description": "The main step-forward action in cobalt.",
+      "html": "<button class=\"ds-btn-read\">Next square<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 18 6-6-6-6\"/></svg></button>",
+      "css": ".ds-btn-read { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 2px solid var(--ink, #14201b); border-radius: 999px; background: var(--read, #2456d6); color: #fff; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 2px 0 rgba(20,32,27,0.08), 0 6px 16px -6px rgba(20,32,27,0.28); transition: transform 160ms cubic-bezier(0.16,1,0.3,1), box-shadow 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-read svg { width: 18px; height: 18px; } .ds-btn-read:hover { transform: translateY(-2px); box-shadow: 0 3px 0 rgba(20,32,27,0.1), 0 14px 30px -10px rgba(20,32,27,0.4); } .ds-btn-read:active { transform: translateY(1px); box-shadow: none; } .ds-btn-read:focus-visible { outline: 3px solid var(--read, #2456d6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled pill for Start and chapter-end calls to action.",
+      "html": "<button class=\"ds-btn-primary\">Start</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 2px solid var(--ink, #14201b); border-radius: 999px; background: var(--ink, #14201b); color: var(--paper, #fff); font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 2px 0 rgba(20,32,27,0.08), 0 6px 16px -6px rgba(20,32,27,0.28); transition: transform 160ms cubic-bezier(0.16,1,0.3,1), box-shadow 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 3px 0 rgba(20,32,27,0.1), 0 14px 30px -10px rgba(20,32,27,0.4); } .ds-btn-primary:active { transform: translateY(1px); box-shadow: none; } .ds-btn-primary:focus-visible { outline: 3px solid var(--read, #2456d6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Prompt Field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Keyline text field; the prompt variant sets the learner's words in the display face.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your text</span><input class=\"ds-input\" type=\"text\" value=\"the dog\"></label>",
+      "css": ".ds-field { display: grid; gap: 4px; max-width: 420px; } .ds-field-label { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 13px; font-weight: 700; color: var(--ink-2, #3b4a43); } .ds-input { border: 2px solid var(--ink, #14201b); border-radius: 10px; background: var(--paper, #fff); color: var(--ink, #14201b); padding: 6px 12px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 500; font-size: 19px; } .ds-input:focus-visible { outline: 3px solid var(--read, #2456d6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Chapter Nav",
+      "kind": "nav",
+      "refersTo": "nav-tab-active",
+      "description": "Numbered chapter tabs; the current tab takes board mint, an ink border and an ink-filled number.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\"><span class=\"ds-nav-num\">1</span><span class=\"ds-nav-text\"><b>Basics</b><small>start here</small></span></a><a href=\"#\" aria-current=\"page\"><span class=\"ds-nav-num\">2</span><span class=\"ds-nav-text\"><b>The board</b><small>one lap per token</small></span></a><a href=\"#\"><span class=\"ds-nav-num\">3</span><span class=\"ds-nav-text\"><b>Chat models</b><small>like ChatGPT, Claude</small></span></a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; padding: 10px 24px; background: var(--paper, #fff); border-bottom: 2px solid var(--ink, #14201b); font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-nav a { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 2px solid transparent; border-radius: 12px; color: var(--ink, #14201b); text-decoration: none; transition: background 160ms; } .ds-nav a:hover { background: var(--paper-2, #f3f8f4); border-color: var(--board-line, #9cc6a5); } .ds-nav a:focus-visible { outline: 3px solid var(--read, #2456d6); outline-offset: 2px; } .ds-nav a[aria-current='page'] { background: var(--board, #d6ead9); border-color: var(--ink, #14201b); } .ds-nav-num { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--ink, #14201b); border-radius: 7px; background: var(--paper, #fff); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14px; } .ds-nav a[aria-current='page'] .ds-nav-num { background: var(--ink, #14201b); color: var(--paper, #fff); } .ds-nav-text { display: grid; line-height: 1.1; } .ds-nav-text b { font-size: 15px; } .ds-nav-text small { font-size: 12px; color: var(--ink-2, #3b4a43); }"
+    },
+    {
+      "name": "Term Chip",
+      "kind": "chip",
+      "refersTo": "term-chip",
+      "description": "Plain word with dotted underline followed by an outlined technical-term chip; opening it fills the chip ink.",
+      "html": "<p class=\"ds-term-p\">Each lap writes one new <button class=\"ds-term\" aria-expanded=\"false\"><span class=\"ds-term-plain\">text piece</span><span class=\"ds-term-tech\">Token</span></button>, and <button class=\"ds-term\" aria-expanded=\"true\"><span class=\"ds-term-plain\">looks back</span><span class=\"ds-term-tech\">Self-attention</span></button>.</p>",
+      "css": ".ds-term-p { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 17px; line-height: 1.5; color: var(--ink, #14201b); } .ds-term { display: inline; border: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: help; } .ds-term-plain { text-decoration: underline dotted var(--ink-3, #5b6a63); text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-term:hover .ds-term-plain { text-decoration-color: var(--read, #2456d6); } .ds-term:focus-visible { outline: 3px solid var(--read, #2456d6); outline-offset: 2px; border-radius: 4px; } .ds-term-tech { display: inline-block; margin-left: 5px; font-size: 0.74em; font-weight: 700; line-height: 1.2; padding: 1px 6px; border: 1.5px solid currentColor; border-radius: 5px; opacity: 0.85; transform: translateY(-0.08em); } .ds-term[aria-expanded='true'] .ds-term-tech { background: var(--ink, #14201b); color: var(--paper, #fff); border-color: var(--ink, #14201b); opacity: 1; }"
+    },
+    {
+      "name": "Letter Tiles",
+      "kind": "custom",
+      "refersTo": "tile",
+      "description": "Tokens as board-game letter tiles: default, ghost (earlier), focus/new (yellow), special (ink), unknown (dashed).",
+      "html": "<div class=\"ds-tiles\"><span class=\"ds-tile ds-ghost\">·the<small>12</small></span><span class=\"ds-tile\">·dog<small>40</small></span><span class=\"ds-tile ds-focus\">·ate<small>57</small></span><span class=\"ds-tile ds-special\">&lt;end&gt;<small>3</small></span><span class=\"ds-tile ds-unknown\">·zebra</span></div>",
+      "css": ".ds-tiles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-tile { display: inline-flex; flex-direction: column; align-items: center; min-width: 44px; padding: 6px 9px 4px; background: var(--paper, #fff); border: 2px solid var(--ink, #14201b); border-radius: 7px; box-shadow: 0 2px 0 rgba(20,32,27,0.08), 0 6px 16px -6px rgba(20,32,27,0.28); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; line-height: 1.1; color: var(--ink, #14201b); transition: transform 260ms cubic-bezier(0.16,1,0.3,1); } .ds-tile small { font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; color: var(--ink-3, #5b6a63); margin-top: 2px; } .ds-tile:hover { transform: translateY(-2px); } .ds-ghost { opacity: 0.45; box-shadow: none; } .ds-focus { background: var(--choose, #f5c330); transform: translateY(-3px); box-shadow: 0 3px 0 rgba(20,32,27,0.1), 0 14px 30px -10px rgba(20,32,27,0.4); } .ds-special { background: var(--ink, #14201b); color: var(--paper, #fff); } .ds-special small { color: #b7c6bf; } .ds-unknown { text-decoration: line-through; opacity: 0.6; border-style: dashed; }"
+    },
+    {
+      "name": "Board Square",
+      "kind": "custom",
+      "refersTo": "square",
+      "description": "Numbered track square with a phase band; visited squares get a stamped tick, the current square rises with its phase tint.",
+      "html": "<div class=\"ds-squares\"><button class=\"ds-square ds-done\" style=\"--phase:#2456d6;--phase-soft:#dbe5fb\"><span class=\"ds-band\"></span><span class=\"ds-num\">3</span><b>Pieces → numbers</b><small>embedding</small></button><button class=\"ds-square ds-here\" style=\"--phase:#7a3fd1;--phase-soft:#ebe0fa\"><span class=\"ds-band\"></span><span class=\"ds-num\">4</span><b>Look back</b><small>attention</small></button><button class=\"ds-square\" style=\"--phase:#e8770e;--phase-soft:#fde6cf\"><span class=\"ds-band\"></span><span class=\"ds-num\">5</span><b>Think</b><small>feed-forward</small></button></div>",
+      "css": ".ds-squares { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); gap: 22px; padding: 16px; background: var(--board-deep, #bcdcc2); border: 3px solid var(--ink, #14201b); border-radius: 22px; } .ds-square { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: end; text-align: left; min-height: 76px; padding: 22px 12px 8px; background: var(--paper, #fff); border: 2px solid var(--ink, #14201b); border-radius: 12px; overflow: hidden; cursor: pointer; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: var(--ink, #14201b); box-shadow: 0 2px 0 rgba(20,32,27,0.08), 0 6px 16px -6px rgba(20,32,27,0.28); transition: transform 220ms cubic-bezier(0.16,1,0.3,1), box-shadow 220ms cubic-bezier(0.16,1,0.3,1); } .ds-square:hover { transform: translateY(-2px); box-shadow: 0 3px 0 rgba(20,32,27,0.1), 0 14px 30px -10px rgba(20,32,27,0.4); } .ds-square:focus-visible { outline: 3px solid var(--read, #2456d6); outline-offset: 2px; } .ds-band { position: absolute; inset: 0 0 auto 0; height: 14px; border-bottom: 2px solid var(--ink, #14201b); background: var(--phase); } .ds-num { grid-row: 1 / 3; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 38px; line-height: 0.85; letter-spacing: -0.04em; } .ds-square b { font-size: 15px; line-height: 1.15; } .ds-square small { font-size: 12.5px; color: var(--ink-2, #3b4a43); } .ds-done { background: var(--paper-2, #f3f8f4); } .ds-done .ds-num { color: var(--ink-3, #5b6a63); } .ds-done::after { content: ''; position: absolute; right: 10px; bottom: 10px; width: 9px; height: 15px; border: solid var(--ink-3, #5b6a63); border-width: 0 3px 3px 0; transform: rotate(45deg); } .ds-here { background: var(--phase-soft); transform: translateY(-3px); box-shadow: 0 3px 0 rgba(20,32,27,0.1), 0 14px 30px -10px rgba(20,32,27,0.4); outline: 3px solid var(--ink, #14201b); outline-offset: 2px; }"
+    },
+    {
+      "name": "Chance Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The current square's explanation as a playing card with a phase-coloured head and big numeral.",
+      "html": "<article class=\"ds-chance\"><header class=\"ds-chance-head\"><span class=\"ds-chance-num\">9</span><h3>Spin the wheel, pick one piece</h3></header><div class=\"ds-chance-body\"><p>Every piece gets a slice of the wheel as big as its chance. A random spin picks one.</p><p class=\"ds-chance-real\">Real models spin the same wheel over about 100,000 pieces.</p></div></article>",
+      "css": ".ds-chance { max-width: 340px; background: var(--paper, #fff); border: 2px solid var(--ink, #14201b); border-radius: 12px; box-shadow: 0 2px 0 rgba(20,32,27,0.08), 0 6px 16px -6px rgba(20,32,27,0.28); overflow: hidden; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: var(--ink, #14201b); } .ds-chance-head { display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: var(--choose, #f5c330); border-bottom: 2px solid var(--ink, #14201b); } .ds-chance-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px; line-height: 0.8; letter-spacing: -0.04em; } .ds-chance-head h3 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.05; letter-spacing: -0.02em; } .ds-chance-body { padding: 16px; display: grid; gap: 12px; font-size: 16px; line-height: 1.5; } .ds-chance-body p { margin: 0; } .ds-chance-real { padding-top: 12px; border-top: 2px dashed var(--board-line, #9cc6a5); font-size: 14px; color: var(--ink-2, #3b4a43); }"
+    },
+    {
+      "name": "Example Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Small keyline pill for example prompts; hover fills choose-soft.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">the dog</button><button class=\"ds-chip\">the bird ate the</button><button class=\"ds-chip\">a fish swam in the</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 6px; } .ds-chip { border: 1.5px solid var(--ink, #14201b); border-radius: 999px; background: var(--paper-2, #f3f8f4); color: var(--ink, #14201b); padding: 1px 10px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 160ms; } .ds-chip:hover { background: var(--choose-soft, #fdf1c7); } .ds-chip:focus-visible { outline: 3px solid var(--read, #2456d6); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Board Game",
+    "overview": "Next Token explains a language model as a family board game played one lap per token. Everything on screen is a printed game piece lying on a pale mint board: white cards with near-black keylines, squares topped by saturated phase bands, letter tiles for tokens, a yellow pawn, a weighted spinner, a lap counter. The surface is cheerful, flat-printed and tactile; pieces sit slightly lifted off the board and hop when they move.\n\nDensity is high but sorted: the board is a fixed track of ten numbered squares around a central play area, and each square's live visual sits inside that center. Explanation pages (Basics, Chat models, Training lab, Inside the box, Glossary) use the same pieces laid out as a printed rules sheet rather than a dashboard. Plain words lead; the technical term always travels beside them as a small outlined chip that opens an explanation card.\n\nThe world refuses the category default for \"AI\": no dark neural glow, no gradient brains, no node-and-edge nebulae. Depth comes from keylines and a short printed lift, never from glow.",
+    "keyCharacteristics": [
+      "Mint board ground with a faint printed dot grid; white paper pieces on top.",
+      "2px near-black keylines on every piece; the board itself takes a heavier 3px rim.",
+      "Four phase hues (cobalt read, violet attend, orange think, yellow choose) used as bands and heads, never as general accents.",
+      "Heavy grotesk numerals as the loudest type; hyperlegible body; tabular mono only for real numbers.",
+      "State shown as a mark as well as a hue: stamped ticks, ghosted earlier pieces, yellow new/focus tiles, dashed masked cells."
+    ],
+    "rules": [
+      { "name": "The Phase Is Not An Accent Rule", "body": "Read, attend, think and choose belong to the pipeline. A new surface uses a phase hue only to say \"this belongs to that phase\"; cobalt is the single exception, doubling as the interactive accent.", "section": "colors" },
+      { "name": "The Values Are Not Phases Rule", "body": "Numbers are coloured with the teal/magenta pair only, so a magenta cell can never be mistaken for a step of the board.", "section": "colors" },
+      { "name": "The Yellow Means This One Rule", "body": "Yellow marks the piece the learner should look at now: the pawn, the new tile, the focused row. Don't spend it on decoration.", "section": "colors" },
+      { "name": "The Numbers Are Real Rule", "body": "Mono appears only where a value was computed by the model. Never set prose, labels or UI chrome in mono.", "section": "typography" },
+      { "name": "The Plain Word Leads Rule", "body": "A concept is written in plain words first; its technical name follows as an outlined term chip, never the other way round.", "section": "typography" },
+      { "name": "The Printed Lift Rule", "body": "Shadows are short, ink-tinted and offset downward only. No glows, no coloured shadows, no blur halos.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** put every piece on paper with a 2px ink keyline and the Lift shadow; raise to Lift High only for hover, the current item, or a popover.",
+      "**Do** draw every token as a letter tile, and mark the one to look at in yellow.",
+      "**Do** show state with a mark as well as a hue: a stamped tick for visited, ghosting for earlier, dashed border for unknown or masked.",
+      "**Do** write the plain word first and attach the technical term as an outlined chip with an explanation popover.",
+      "**Do** set computed numbers in Atkinson Hyperlegible Mono with tabular numerals, and nothing else.",
+      "**Do** honour reduced motion: every animation and transition collapses to 1ms."
+    ],
+    "donts": [
+      "**Don't** use dark neural-glow nodes, gradient \"AI\" brains, glows or coloured shadows.",
+      "**Don't** colour values with phase hues, or phases with the teal/magenta value pair.",
+      "**Don't** use a phase hue as a generic accent; cobalt is the only colour that also means \"interactive\".",
+      "**Don't** set prose or UI labels in mono, or labels in uppercase; the \"START\" printed on square 1 is the board's only uppercase.",
+      "**Don't** let information depend on colour alone."
+    ]
+  }
+}
