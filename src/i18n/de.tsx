@@ -341,15 +341,14 @@ export const de: Messages = {
     },
     docTitle: (chapter: string) => `${chapter} · Learn AI with Wassim`,
     langAria: 'Sprache',
-    footer: (params: string) => (
-      <>
-        Die Live-Demos laufen auf einem echten Transformer mit {params} Parametern in deinem Browser: BPE-Tokens, RoPE,
-        Multi-Head-Attention, RMSNorm, SwiGLU, KV cache. Das Drei-Regler-Modell, die Zahlen aus der echten Welt und der
-        Tool-Calling-Rundgang sind separate Beispiele. Der Kern seiner Bauweise entspricht offenen Modellen wie Llama;
-        allein GPT-3 hat etwa 18 Millionen Mal mehr Parameter.
-      </>
-    ),
-    footMeta: 'Erstellt von Opus 5.5, Gemini Neon und Wassim Chegham · MIT',
+    footPitch: (params: string) => <>Ein echtes Sprachmodell mit {params} Parametern, das in deinem Browser läuft. Gebaut wie offene Modelle, etwa Llama, nur winzig: GPT-3 hat rund 18 Millionen Mal mehr Parameter.</>,
+    footCode: 'Was live ist, was nicht, und unsere Quellen',
+    footChapters: 'Kapitel',
+    footProject: 'Projekt',
+    footIssue: 'Fehler melden',
+    footLicense: 'MIT-Lizenz',
+    footBuild: 'Build',
+    footMeta: 'Gemacht von Opus 5.5, Gemini Neon und Wassim Chegham',
     sourceCode: 'Quellcode auf GitHub',
   },
 

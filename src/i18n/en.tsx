@@ -352,15 +352,14 @@ export const en = {
     docTitle: (chapter: string) => `${chapter} · Learn AI with Wassim`,
     langAria: 'Language',
     /** `params` is the formatted parameter count, e.g. “9,552”. */
-    footer: (params: string) => (
-      <>
-        The live demos run a real {params}-parameter transformer in your browser: BPE tokens, RoPE, multi-head attention,
-        RMSNorm, SwiGLU, KV cache. The three-dial model, real-world figures and the tool-calling walkthrough are separate
-        examples. It shares its core design with open models like Llama; GPT-3 alone has about 18 million times more
-        parameters.
-      </>
-    ),
-    footMeta: 'Made by Opus 5.5, Gemini Neon and Wassim Chegham · MIT',
+    footPitch: (params: string) => <>A real {params}-parameter language model, running in your browser. Built like open models such as Llama, just tiny: GPT-3 has about 18 million times more parameters.</>,
+    footCode: 'What’s live, what isn’t, and our sources',
+    footChapters: 'Chapters',
+    footProject: 'Project',
+    footIssue: 'Report a mistake',
+    footLicense: 'MIT license',
+    footBuild: 'Build',
+    footMeta: 'Made by Opus 5.5, Gemini Neon and Wassim Chegham',
     sourceCode: 'Source code on GitHub',
   },
 

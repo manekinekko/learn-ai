@@ -331,7 +331,11 @@ The Basics title highlights one word ("visually") as a yellow, keylined, slightl
 The Code page's source viewer is the one dark surface: an ink panel with a 2px keyline and 12px radius, 13.5px mono at 1.55 line height, line numbers in a 48px gutter, and a faint white row hover. Its syntax colours are a code-only palette, deliberately outside the phase hues so code never reads as a pipeline step: comments #8aa396 (italic), strings #8ee6a8, keywords #c9a6ff, types #8cc2ff, numbers #ffd466, function names #ffb169. File tabs use the segmented control. Below it, a paper card lists what the demo is and isn't, and the primary sources as plain links.
 
 ### Footer
-A paper strip with an ink top keyline and centered 14px ink-2 copy (max 80ch): one sentence stating what is computed live, then a meta line with the credits, the MIT license and the deployed commit hash, which links to that commit on GitHub.
+"The back of the game box": a paper strip with an ink top keyline, laid out in three columns inside the 1320px container (two under 980px with the brand spanning both, one under 560px).
+- **Brand column:** the logo mark plus "Learn AI" at 22px display 800, a one-line honest pitch (15px ink-2, max 48ch), and a choose-soft tile link, "What's live, what isn't, and our sources →", to the Code page. The link turns full yellow on hover and its arrow nudges right.
+- **Chapters column:** a 19px display heading, then every chapter with its numbered keyline badge (the current page's badge inks in) plus the Code page with a code-icon badge.
+- **Project column:** source code, "Report a mistake" (opens a new GitHub issue) and the MIT license, each with a drawn lucide icon.
+- **Bottom row:** under a dashed board-line rule, the 13px credits line and the build hash (mono) linking to that commit.
 
 ### Board Square (signature)
 A paper card with a 14px phase band across the top (ink rule beneath), a 38px numeral, a bold plain name and a small technical name. Visited squares turn paper-wash with an ink-3 numeral and a stamped tick; the current square takes its phase's soft tint, rises 3px to Lift High and gets a 3px ink outline. Square 1 carries the board's own small "START" print in its band. Printed ink arrows connect neighbours.

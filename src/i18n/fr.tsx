@@ -341,15 +341,14 @@ export const fr: Messages = {
     },
     docTitle: (chapter: string) => `${chapter} · Learn AI with Wassim`,
     langAria: 'Langue',
-    footer: (params: string) => (
-      <>
-        Les démos en direct font tourner un vrai transformer de {params} paramètres dans votre navigateur : tokens BPE,
-        RoPE, attention multi-têtes, RMSNorm, SwiGLU, KV cache. Le modèle à trois molettes, les chiffres du monde réel et
-        la démonstration d’appel d’outils sont des exemples à part. Il partage sa conception de base avec des modèles
-        ouverts comme Llama ; GPT-3 à lui seul a environ 18 millions de fois plus de paramètres.
-      </>
-    ),
-    footMeta: 'Créé par Opus 5.5, Gemini Neon et Wassim Chegham · MIT',
+    footPitch: (params: string) => <>Un vrai modèle de langage de {params} paramètres, qui tourne dans votre navigateur. Construit comme des modèles ouverts tels que Llama, en minuscule : GPT-3 a environ 18 millions de fois plus de paramètres.</>,
+    footCode: 'Ce qui est en direct, ce qui ne l’est pas, et nos sources',
+    footChapters: 'Chapitres',
+    footProject: 'Projet',
+    footIssue: 'Signaler une erreur',
+    footLicense: 'Licence MIT',
+    footBuild: 'Build',
+    footMeta: 'Réalisé par Opus 5.5, Gemini Neon et Wassim Chegham',
     sourceCode: 'Code source sur GitHub',
   },
 

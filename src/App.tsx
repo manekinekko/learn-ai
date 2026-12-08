@@ -1,3 +1,4 @@
+import { ArrowRight, Code, MessageSquareWarning, Scale } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Basics } from './chapters/Basics'
 import { ChatChapter } from './chapters/Chat'
@@ -11,6 +12,20 @@ import { fmtNum, LANGS, useI18n } from './i18n'
 import { PARAM_COUNT } from './store'
 
 const REPO_URL = 'https://github.com/manekinekko/learn-ai'
+
+/** Logo: “AI” as two letter tiles, the text so far (paper) and the token just placed (yellow). */
+function BrandMark() {
+  return (
+    <svg viewBox="0 0 44 36" className="brand-mark" aria-hidden>
+      <rect className="bm-tile" x="2" y="6" width="20" height="26" rx="4.5" />
+      <path className="bm-glyph" d="M7 26.5 12 11l5 15.5M9.2 21h5.6" />
+      <g className="bm-new">
+        <rect className="bm-tile bm-tile-new" x="21" y="3" width="20" height="26" rx="4.5" />
+        <path className="bm-glyph" d="M31 9.5v14M27.5 9.5h7M27.5 23.5h7" />
+      </g>
+    </svg>
+  )
+}
 
 const CHAPTERS = [{ id: 'basics' }, { id: 'play' }, { id: 'chat' }, { id: 'train' }, { id: 'inside' }, { id: 'glossary' }] as const
 export type ChapterId = (typeof CHAPTERS)[number]['id'] | 'code'
@@ -56,15 +71,7 @@ export default function App() {
       </a>
       <header className="site-head" ref={head}>
         <a href="#basics" className="brand" aria-label={t.app.brandAria}>
-          {/* Logo: “AI” as two letter tiles — the text so far (paper) and the token just placed (yellow). */}
-          <svg viewBox="0 0 44 36" className="brand-mark" aria-hidden>
-            <rect className="bm-tile" x="2" y="6" width="20" height="26" rx="4.5" />
-            <path className="bm-glyph" d="M7 26.5 12 11l5 15.5M9.2 21h5.6" />
-            <g className="bm-new">
-              <rect className="bm-tile bm-tile-new" x="21" y="3" width="20" height="26" rx="4.5" />
-              <path className="bm-glyph" d="M31 9.5v14M27.5 9.5h7M27.5 23.5h7" />
-            </g>
-          </svg>
+          <BrandMark />
           <span className="brand-name">{t.app.brandName}</span>
         </a>
         <nav className="chapters" aria-label={t.app.chaptersAria}>
@@ -96,18 +103,73 @@ export default function App() {
         {chapter === 'code' && <CodeChapter />}
       </main>
       <footer className="site-foot">
-        <p>{t.app.footer(fmtNum(PARAM_COUNT, lang))}</p>
-        <p className="foot-meta">
-          {t.app.footMeta} ·{' '}
-          <a
-            href={__BUILD_HASH__ === 'dev' ? REPO_URL : `${REPO_URL}/commit/${__BUILD_HASH__}`}
-            className="num"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {__BUILD_HASH__}
-          </a>
-        </p>
+        <div className="foot-inner">
+          <div className="foot-brand">
+            <a href="#basics" className="foot-logo" aria-label={t.app.brandAria} onClick={() => window.scrollTo({ top: 0 })}>
+              <BrandMark />
+              <span className="foot-name">{t.app.brandName}</span>
+            </a>
+            <p className="foot-pitch">{t.app.footPitch(fmtNum(PARAM_COUNT, lang))}</p>
+            <a href="#code" className="foot-cta" onClick={() => window.scrollTo({ top: 0 })}>
+              {t.app.footCode} <ArrowRight aria-hidden />
+            </a>
+          </div>
+          <nav className="foot-col" aria-label={t.app.footChapters}>
+            <h2>{t.app.footChapters}</h2>
+            <ol className="foot-chapters">
+              {CHAPTERS.map((c, i) => (
+                <li key={c.id}>
+                  <a href={`#${c.id}`} aria-current={chapter === c.id ? 'page' : undefined} onClick={() => window.scrollTo({ top: 0 })}>
+                    <span className="ch-num">{i + 1}</span>
+                    {t.app.chapters[c.id].label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="#code" aria-current={chapter === 'code' ? 'page' : undefined} onClick={() => window.scrollTo({ top: 0 })}>
+                  <span className="ch-num">
+                    <Code aria-hidden />
+                  </span>
+                  {t.codePage.navTitle}
+                </a>
+              </li>
+            </ol>
+          </nav>
+          <div className="foot-col">
+            <h2>{t.app.footProject}</h2>
+            <ul className="foot-links">
+              <li>
+                <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+                  <Code aria-hidden /> {t.app.sourceCode}
+                </a>
+              </li>
+              <li>
+                <a href={`${REPO_URL}/issues/new`} target="_blank" rel="noopener noreferrer">
+                  <MessageSquareWarning aria-hidden /> {t.app.footIssue}
+                </a>
+              </li>
+              <li>
+                <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">
+                  <Scale aria-hidden /> {t.app.footLicense}
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="foot-bottom">
+            <span>{t.app.footMeta}</span>
+            <span>
+              {t.app.footBuild}{' '}
+              <a
+                href={__BUILD_HASH__ === 'dev' ? REPO_URL : `${REPO_URL}/commit/${__BUILD_HASH__}`}
+                className="num"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {__BUILD_HASH__}
+              </a>
+            </span>
+          </div>
+        </div>
       </footer>
     </>
   )
