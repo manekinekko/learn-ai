@@ -1,5 +1,5 @@
 ---
-name: Next Token
+name: LLM Explainer
 description: How LLMs work, one lap at a time — a printed family board game played with a real, tiny language model.
 colors:
   board: "#d6ead9"
@@ -178,13 +178,13 @@ components:
     padding: "6px 12px 6px 6px"
 ---
 
-# Design System: Next Token
+# Design System: LLM Explainer
 
 ## Overview
 
 **Creative North Star: "The Printed Board Game"**
 
-Next Token explains a language model as a family board game played one lap per token. Everything on screen is a printed game piece lying on a pale mint board: white cards with near-black keylines, squares topped by saturated phase bands, letter tiles for tokens, a yellow pawn, a weighted spinner, a lap counter. The surface is cheerful, flat-printed and tactile; pieces sit slightly lifted off the board and hop when they move.
+LLM Explainer explains a language model as a family board game played one lap per token. Everything on screen is a printed game piece lying on a pale mint board: white cards with near-black keylines, squares topped by saturated phase bands, letter tiles for tokens, a yellow pawn, a weighted spinner, a lap counter. The surface is cheerful, flat-printed and tactile; pieces sit slightly lifted off the board and hop when they move.
 
 Density is high but sorted: the board is a fixed track of ten numbered squares around a central play area, and each square's live visual sits inside that center. Explanation pages (Basics, Chat models, Training lab, Inside the box, Glossary) use the same pieces laid out as a printed rules sheet rather than a dashboard. Plain words lead; the technical term always travels beside them as a small outlined chip that opens an explanation card.
 
@@ -308,7 +308,7 @@ Printed game pieces you press.
 - **Disclosure:** native details with a rotating keyline chevron.
 
 ### Navigation
-Sticky paper header with an ink bottom keyline: yellow pawn mark, "Next Token" at 24px display 800, then chapter tabs at the right. Each tab is a numbered keyline badge plus label and small hint; hover takes paper-wash with a board-line border, the current page takes board mint with an ink border and an ink-filled number. Under 860px the header stacks and tabs become a 3-column grid; hints hide under 1180px.
+Sticky paper header with an ink bottom keyline: yellow pawn mark, "LLM Explainer" at 24px display 800, then chapter tabs at the right. Each tab is a numbered keyline badge plus label and small hint; hover takes paper-wash with a board-line border, the current page takes board mint with an ink border and an ink-filled number. Under 860px the header stacks and tabs become a 3-column grid; hints hide under 1180px.
 
 ### Board Square (signature)
 A paper card with a 14px phase band across the top (ink rule beneath), a 38px numeral, a bold plain name and a small technical name. Visited squares turn paper-wash with an ink-3 numeral and a stamped tick; the current square takes its phase's soft tint, rises 3px to Lift High and gets a 3px ink outline. Square 1 carries the board's own small "START" print in its band. Printed ink arrows connect neighbours.

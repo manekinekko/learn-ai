@@ -40,7 +40,7 @@ export default function App() {
   }, [])
   useEffect(() => {
     const c = CHAPTERS.find((x) => x.id === chapter)!
-    document.title = `${c.label} · Next Token`
+    document.title = `${c.label} · LLM Explainer`
   }, [chapter])
 
   return (
@@ -49,12 +49,12 @@ export default function App() {
         Skip to content
       </a>
       <header className="site-head">
-        <a href="#basics" className="brand" aria-label="Next Token, home">
+        <a href="#basics" className="brand" aria-label="LLM Explainer, home">
           <svg viewBox="0 0 32 40" className="brand-pawn" aria-hidden>
             <circle cx="16" cy="10" r="7" />
             <path d="M6 37c0-9 4-15 10-15s10 6 10 15z" />
           </svg>
-          <span className="brand-name">Next Token</span>
+          <span className="brand-name">LLM Explainer</span>
           <span className="brand-sub">how LLMs work, one lap at a time</span>
         </a>
         <nav className="chapters" aria-label="Chapters">
@@ -83,7 +83,7 @@ export default function App() {
           RoPE, multi-head attention, RMSNorm, SwiGLU, KV cache. Same recipe as GPT, Claude and Gemini; GPT-3 alone is about 18 million times bigger.
         </p>
         <p className="foot-meta">
-          Open-source project · licence and source link to be confirmed by the author.{' '}
+          Made by Wassim Chegham · open source under the MIT licence.{' '}
           {REPO_URL && <a href={REPO_URL}>Source code on GitHub</a>}
         </p>
       </footer>

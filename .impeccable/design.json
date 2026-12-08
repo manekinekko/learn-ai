@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-08T17:27:56+01:00",
-  "title": "Design System: Next Token",
+  "title": "Design System: LLM Explainer",
   "extensions": {
     "colorMeta": {
       "board": { "role": "neutral", "displayName": "Board Mint", "canonical": "oklch(91.8% 0.031 150)", "tonalRamp": ["#060d07", "#1d271e", "#374439", "#536255", "#748676", "#99aa9c", "#c0cfc2", "#e5f3e7"] },
@@ -141,7 +141,7 @@
   ],
   "narrative": {
     "northStar": "The Printed Board Game",
-    "overview": "Next Token explains a language model as a family board game played one lap per token. Everything on screen is a printed game piece lying on a pale mint board: white cards with near-black keylines, squares topped by saturated phase bands, letter tiles for tokens, a yellow pawn, a weighted spinner, a lap counter. The surface is cheerful, flat-printed and tactile; pieces sit slightly lifted off the board and hop when they move.\n\nDensity is high but sorted: the board is a fixed track of ten numbered squares around a central play area, and each square's live visual sits inside that center. Explanation pages (Basics, Chat models, Training lab, Inside the box, Glossary) use the same pieces laid out as a printed rules sheet rather than a dashboard. Plain words lead; the technical term always travels beside them as a small outlined chip that opens an explanation card.\n\nThe world refuses the category default for \"AI\": no dark neural glow, no gradient brains, no node-and-edge nebulae. Depth comes from keylines and a short printed lift, never from glow.",
+    "overview": "LLM Explainer explains a language model as a family board game played one lap per token. Everything on screen is a printed game piece lying on a pale mint board: white cards with near-black keylines, squares topped by saturated phase bands, letter tiles for tokens, a yellow pawn, a weighted spinner, a lap counter. The surface is cheerful, flat-printed and tactile; pieces sit slightly lifted off the board and hop when they move.\n\nDensity is high but sorted: the board is a fixed track of ten numbered squares around a central play area, and each square's live visual sits inside that center. Explanation pages (Basics, Chat models, Training lab, Inside the box, Glossary) use the same pieces laid out as a printed rules sheet rather than a dashboard. Plain words lead; the technical term always travels beside them as a small outlined chip that opens an explanation card.\n\nThe world refuses the category default for \"AI\": no dark neural glow, no gradient brains, no node-and-edge nebulae. Depth comes from keylines and a short printed lift, never from glow.",
     "keyCharacteristics": [
       "Mint board ground with a faint printed dot grid; white paper pieces on top.",
       "2px near-black keylines on every piece; the board itself takes a heavier 3px rim.",

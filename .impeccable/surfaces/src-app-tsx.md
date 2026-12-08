@@ -5,7 +5,7 @@ primary_target: "src/App.tsx"
 related_targets: []
 ---
 
-# Surface: Next Token (whole app)
+# Surface: LLM Explainer (whole app)
 
 Mode: Read (explorable explanation) with Operate controls. Audience: non-specialists and developers who use LLMs daily but never saw inside one. Job: understand every step from prompt to reply, then how chat assistants differ. Constraints: every number is computed live by the real 9,552-parameter model; plain words first, technical term always visible and explained (glossary popover); keyboard stepping; reduced motion; mobile works.
 
