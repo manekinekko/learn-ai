@@ -334,7 +334,7 @@ function Knob({ value, onChange, label }: { value: number; onChange: (v: number)
     >
       <svg viewBox="0 0 80 80" aria-hidden>
         <path d="M 14 62 A 34 34 0 1 1 66 62" className="knob-arc" />
-        <g style={{ transform: `rotate(${angle}deg)`, transformOrigin: '40px 40px', transition: 'transform 120ms' }}>
+        <g transform={`rotate(${angle} 40 40)`}>
           <circle cx="40" cy="40" r="24" className="knob-body" />
           <line x1="40" y1="40" x2="40" y2="20" className="knob-tick" />
         </g>
