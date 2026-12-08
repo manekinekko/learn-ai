@@ -845,9 +845,10 @@ export const fr: Messages = {
     title: 'Comment sont conçus les assistants de discussion',
     lede: () => (
       <>
-        ChatGPT, Claude, Gemini et Copilot sont le même devineur de morceau suivant que vous avez rencontré sur le plateau,
-        avec deux ingrédients en plus : la conversation est <b>mise en forme comme un seul long texte</b>, et le modèle
-        reçoit un <b>entraînement supplémentaire</b> pour jouer le rôle de l’assistant. Voici chaque ingrédient, en direct.
+        ChatGPT, Claude, Gemini et Copilot sont des applications construites autour d’un LLM : le même genre de devineur
+        de morceau suivant que vous avez rencontré sur le plateau. Deux ingrédients en font un assistant : la
+        conversation est <b>mise en forme comme un seul long texte</b>, et le modèle reçoit un{' '}
+        <b>entraînement supplémentaire</b> pour jouer le rôle de l’assistant. Voici chaque ingrédient, en direct.
       </>
     ),
     templateTitle: 'La conversation est en secret un seul long texte',

@@ -838,9 +838,10 @@ export const de: Messages = {
     title: 'Wie Chat-Assistenten entstehen',
     lede: () => (
       <>
-        ChatGPT, Claude, Gemini und Copilot sind derselbe Nächstes-Stück-Rater, den du auf dem Brett kennengelernt hast,
-        plus zwei Zutaten: Das Gespräch wird <b>als ein langer Text formatiert</b>, und das Modell bekommt{' '}
-        <b>zusätzliches Training</b>, um die Rolle des Assistenten zu spielen. Hier ist jede Zutat, live.
+        ChatGPT, Claude, Gemini und Copilot sind Apps, die um ein LLM herum gebaut sind: dieselbe Art
+        Nächstes-Stück-Rater, die du auf dem Brett kennengelernt hast. Zwei Zutaten machen daraus einen Assistenten: Das
+        Gespräch wird <b>als ein langer Text formatiert</b>, und das Modell bekommt <b>zusätzliches Training</b>, um die
+        Rolle des Assistenten zu spielen. Hier ist jede Zutat, live.
       </>
     ),
     templateTitle: 'Der Chat ist heimlich ein langer Text',

@@ -862,9 +862,10 @@ export const en = {
     title: 'How chat assistants are made',
     lede: () => (
       <>
-        ChatGPT, Claude, Gemini and Copilot are the same next-piece guesser you met on the board, plus two ingredients:
-        the conversation is <b>formatted as one long text</b>, and the model gets <b>extra training</b> to play the
-        assistant’s part. Here is each ingredient, live.
+        ChatGPT, Claude, Gemini and Copilot are apps built around an LLM: the same kind of next-piece guesser you met on
+        the board. Two ingredients turn that guesser into an assistant: the conversation is{' '}
+        <b>formatted as one long text</b>, and the model gets <b>extra training</b> to play the assistant’s part. Here
+        is each ingredient, live.
       </>
     ),
     templateTitle: 'The chat is secretly one long text',

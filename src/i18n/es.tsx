@@ -844,9 +844,10 @@ export const es: Messages = {
     title: 'Cómo se hacen los asistentes de chat',
     lede: () => (
       <>
-        ChatGPT, Claude, Gemini y Copilot son el mismo adivinador del siguiente trozo que conociste en el tablero, más
-        dos ingredientes: la conversación se <b>formatea como un único texto largo</b>, y el modelo recibe{' '}
-        <b>entrenamiento extra</b> para interpretar el papel del asistente. Aquí tienes cada ingrediente, en directo.
+        ChatGPT, Claude, Gemini y Copilot son aplicaciones construidas alrededor de un LLM: el mismo tipo de adivinador
+        del siguiente trozo que conociste en el tablero. Dos ingredientes lo convierten en un asistente: la conversación
+        se <b>formatea como un único texto largo</b>, y el modelo recibe <b>entrenamiento extra</b> para interpretar el
+        papel del asistente. Aquí tienes cada ingrediente, en directo.
       </>
     ),
     templateTitle: 'En secreto, el chat es un único texto largo',
