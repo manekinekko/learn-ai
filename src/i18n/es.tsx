@@ -362,8 +362,10 @@ export const es: Messages = {
     heroLede: () => (
       <>
         ChatGPT, Claude, Gemini y Copilot funcionan todos con un <Term id="llm">programa que predice texto</Term>. Quita
-        la ventana de chat y queda una sola habilidad: dado un texto, adivinar qué viene después. Pruébalo abajo.{' '}
-        <a href="#code">Es un modelo real, ejecutándose en tu navegador</a>.
+        la ventana de chat y queda una sola habilidad: dado un texto, adivinar qué viene después.
+        <span className="lede-cta">
+          Pruébalo. <a href="#code">Es un modelo real, ejecutándose en tu navegador</a>.
+        </span>
       </>
     ),
     dialsTitle: 'El modelo de lenguaje más pequeño: tres perillas',

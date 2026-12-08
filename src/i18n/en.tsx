@@ -372,8 +372,10 @@ export const en = {
     heroLede: () => (
       <>
         ChatGPT, Claude, Gemini and Copilot all run on a <Term id="llm">text-predicting program</Term>. Strip away the
-        chat window and one skill remains: given some text, guess what comes next. Try it below.{' '}
-        <a href="#code">This is a real model, running in your browser</a>.
+        chat window and one skill remains: given some text, guess what comes next.
+        <span className="lede-cta">
+          Try it. <a href="#code">This is a real model, running in your browser</a>.
+        </span>
       </>
     ),
     dialsTitle: 'The smallest language model: three dials',

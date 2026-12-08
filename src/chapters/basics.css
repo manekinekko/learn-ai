@@ -9,6 +9,10 @@
   display: grid;
   gap: var(--s4);
 }
+.lede-cta {
+  display: block;
+  margin-top: var(--s3);
+}
 .b-hero .lede a {
   color: var(--ink);
   font-weight: 700;

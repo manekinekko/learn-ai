@@ -361,8 +361,10 @@ export const de: Messages = {
     heroLede: () => (
       <>
         ChatGPT, Claude, Gemini und Copilot laufen alle auf einem <Term id="llm">Textvorhersage-Programm</Term>. Nimm das
-        Chatfenster weg, und es bleibt eine einzige Fähigkeit: Zu einem Text raten, was als Nächstes kommt. Probier es
-        unten aus. <a href="#code">Das ist ein echtes Modell, das in deinem Browser läuft</a>.
+        Chatfenster weg, und es bleibt eine einzige Fähigkeit: Zu einem Text raten, was als Nächstes kommt.
+        <span className="lede-cta">
+          Probier es aus. <a href="#code">Das ist ein echtes Modell, das in deinem Browser läuft</a>.
+        </span>
       </>
     ),
     dialsTitle: 'Das kleinste Sprachmodell: drei Drehregler',

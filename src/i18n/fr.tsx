@@ -362,7 +362,10 @@ export const fr: Messages = {
       <>
         ChatGPT, Claude, Gemini et Copilot reposent tous sur un <Term id="llm">programme qui prédit du texte</Term>.
         Retirez la fenêtre de discussion et il ne reste qu’un seul talent : à partir d’un texte, deviner ce qui vient
-        ensuite. Essayez ci-dessous. <a href="#code">C’est un vrai modèle, qui tourne dans votre navigateur</a>.
+        ensuite.
+        <span className="lede-cta">
+          Essayez. <a href="#code">C’est un vrai modèle, qui tourne dans votre navigateur</a>.
+        </span>
       </>
     ),
     dialsTitle: 'Le plus petit modèle de langage : trois molettes',
