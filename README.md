@@ -1,10 +1,40 @@
-# Learn AI with Wassim — LLMs explained visually
+<p align="center">
+  <a href="https://learn-ai.wassim.dev"><img src="public/favicon.svg" alt="Learn AI logo: the letters A and I as two game tiles" width="88"></a>
+</p>
 
-**Live:** https://learn-ai.wassim.dev · **Languages:** English, Français, Español, Deutsch
+<h1 align="center">Learn AI with Wassim</h1>
+
+<p align="center"><b>LLMs explained visually</b>, with a real, tiny language model that runs entirely in your browser.</p>
+
+<p align="center">
+  <a href="https://learn-ai.wassim.dev"><img alt="Live site" src="https://img.shields.io/badge/live-learn--ai.wassim.dev-f5c330?labelColor=14201b"></a>
+  <a href="https://github.com/manekinekko/learn-ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/manekinekko/learn-ai/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2456d6?labelColor=14201b"></a>
+  <img alt="Languages: EN, FR, ES, DE" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20FR%20%C2%B7%20ES%20%C2%B7%20DE-d6ead9?labelColor=14201b">
+</p>
+
+<p align="center">
+  <a href="https://learn-ai.wassim.dev/#play"><img src="docs/board.webp" alt="The board: one lap per token. Square 4, 'Look back', shows the real attention weights of the tiny model for the prompt 'the dog'." width="900"></a>
+</p>
 
 An open-source, interactive playground that shows **what a large language model (LLM) does, step by step**, using a real (tiny) model that runs entirely in your browser. The live demos are computed by that model; the 3-dial exercise, real-world figures and the tool-calling walkthrough are labelled as separate examples.
 
 It is built for people who use ChatGPT, Claude, Gemini or Copilot but have never seen inside one. Plain words come first; the technical term is always shown next to it, and clicking any term explains it.
+
+## Try it
+
+Open **https://learn-ai.wassim.dev**. No sign-up, no install, nothing sent to a server. In a few minutes you can:
+
+- type a prompt and watch a real 9,552-parameter model guess the next piece, lap by lap;
+- train a model from random weights and watch the loss fall;
+- teach it your taste with **preference tuning (DPO)**, live;
+- make it **hallucinate**, overflow its **context window**, and give it notes with **RAG**;
+- **quantize** it down to 2 bits and watch the prediction break;
+- read the model's actual source code, with the papers behind every real-world figure.
+
+| Basics: a real model, guessing the next piece | Chat models: preference tuning, live |
+|---|---|
+| <img src="docs/basics.webp" alt="Basics page: the title 'LLMs explained visually' beside a live autocomplete showing the model's next-piece guesses for 'the cat'."> | <img src="docs/chat.webp" alt="Chat models page: after picking answer B, DPO raised its chance from under 0.1% to 99% and the model now answers 'the cat slept on the rug.'"> |
 
 ## What's inside
 
@@ -54,6 +84,10 @@ The live site is **https://learn-ai.wassim.dev**, served as a Cloudflare Worker 
 - **Manual deploy** from your machine: `npx wrangler login && npm run deploy`.
 - Cache and security headers live in `public/_headers`.
 
+## Privacy
+
+The app sets no cookies, has no accounts, and ships no tracking code: the model runs in your browser and nothing you type is sent anywhere. Aggregate, cookieless visit statistics come from **Cloudflare Web Analytics**, configured in the Cloudflare dashboard rather than in this repository.
+
 ## Project layout
 
 ```
@@ -63,6 +97,9 @@ src/components/       glossary terms (Term) and shared visualisations (viz)
 src/glossary.ts       the list of glossary term ids
 src/i18n/             every UI string, per language (en.tsx is the source; fr, es, de mirror it)
 scripts/pretrain.ts   builds src/model/pretrained/*.json
+public/               favicon (the logo), _headers
+docs/                 README screenshots
+.github/              CI workflow and issue forms (wrong information, bug report)
 ```
 
 ## Contributing
