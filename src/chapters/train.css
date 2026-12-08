@@ -1,0 +1,226 @@
+.t-hero {
+  padding: var(--s6) 0 var(--s5);
+  display: grid;
+  gap: var(--s4);
+}
+.t-hero h1 {
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  max-width: 18ch;
+  letter-spacing: -0.035em;
+}
+.t-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: start;
+}
+.t-side,
+.t-main {
+  display: grid;
+  gap: var(--s4);
+}
+.t-controls {
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s4);
+  position: sticky;
+  top: 80px;
+}
+.t-controls h2 {
+  font-size: 24px;
+}
+.t-field {
+  display: grid;
+  gap: 4px;
+}
+.t-buttons {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.t-progress {
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.t-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--read);
+  transform-origin: left;
+  transition: transform 200ms linear;
+}
+.t-done {
+  display: grid;
+  gap: var(--s2);
+  background: var(--choose-soft);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: var(--s3);
+}
+.t-cycle {
+  margin: 0;
+  padding: var(--s4) var(--s4) var(--s4) calc(var(--s4) + 1.4em);
+  display: grid;
+  gap: var(--s2);
+  font-size: 15px;
+}
+.t-cycle li::marker {
+  font-family: var(--display);
+  font-weight: 800;
+}
+.t-main .card {
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s3);
+}
+.t-main h3 {
+  font-size: 22px;
+}
+.t-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s2);
+  align-items: baseline;
+}
+.legend {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.legend i {
+  display: inline-block;
+  width: 18px;
+  height: 5px;
+  border-radius: 3px;
+  margin-left: 8px;
+}
+.watch {
+  border-collapse: collapse;
+  width: 100%;
+}
+.watch th {
+  text-align: left;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 18px;
+  padding: 6px 12px 6px 0;
+  white-space: nowrap;
+}
+.watch td {
+  padding: 4px;
+}
+.watch tr {
+  border-bottom: 2px dashed var(--board-line);
+}
+.guess-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  font-family: var(--display);
+  font-weight: 800;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  padding: 2px 8px;
+  background: var(--paper);
+  white-space: nowrap;
+}
+.watch td:nth-child(2) .guess-chip {
+  background: var(--choose);
+}
+.guess-chip .num {
+  font-weight: 400;
+  font-size: 12px;
+}
+.t-two {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--s4);
+}
+.emap {
+  width: 100%;
+  height: auto;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+.emap-pt {
+  transition: transform 500ms var(--ease-out);
+}
+.emap-pt circle {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  fill: var(--paper);
+}
+.emap-pt text {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 12px;
+  fill: var(--ink);
+}
+.emap-pt.g-a circle {
+  fill: var(--read);
+}
+.emap-pt.g-f circle {
+  fill: var(--think);
+}
+.emap-pt.g-v circle {
+  fill: var(--attend);
+}
+.emap-pt.g-p circle {
+  fill: var(--choose);
+}
+.map-empty {
+  height: 200px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--board-line);
+  border-radius: 10px;
+}
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s2);
+  font-size: 15px;
+}
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 980px) {
+  .t-grid,
+  .t-two {
+    grid-template-columns: 1fr;
+  }
+  .t-controls {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .watch th {
+    white-space: normal;
+    font-size: 15px;
+  }
+}
+
+.key-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  vertical-align: -1px;
+  margin-left: 4px;
+}
+.key-dot.g-a { background: var(--read); }
+.key-dot.g-f { background: var(--think); }
+.key-dot.g-v { background: var(--attend); }
+.key-dot.g-p { background: var(--choose); }

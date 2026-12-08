@@ -1,0 +1,142 @@
+.i-hero {
+  padding: var(--s6) 0 var(--s5);
+  display: grid;
+  gap: var(--s4);
+  justify-items: start;
+}
+.i-hero h1 {
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  max-width: 16ch;
+  letter-spacing: -0.035em;
+}
+.i-where {
+  padding: var(--s4) var(--s5);
+  display: grid;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+}
+.i-where h2 {
+  font-size: 26px;
+}
+.i-stack {
+  display: flex;
+  height: 40px;
+  border: var(--keyline);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.i-stack span {
+  border-right: 2px solid var(--ink);
+}
+.i-stack span:last-child {
+  border-right: 0;
+}
+.i-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+}
+.i-legend li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+}
+.i-legend i {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+.i-legend .num {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.i-section {
+  display: grid;
+  gap: var(--s3);
+  margin-bottom: var(--s6);
+}
+.i-section h2 {
+  font-size: 24px;
+}
+.i-tensors {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s3);
+  align-items: start;
+}
+.i-tensors.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.i-tensors.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.i-tensors.slim {
+  grid-template-columns: minmax(0, 460px);
+}
+@media (max-width: 1000px) {
+  .i-tensors.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .i-tensors.cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+.tensor {
+  margin: 0;
+  padding: var(--s3);
+  display: grid;
+  gap: var(--s2);
+  min-width: 0;
+}
+.tensor figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+}
+.tensor-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+.tensor-plain {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 17px;
+}
+.tensor-shape {
+  font-size: 12px;
+  color: var(--ink-2);
+  width: 100%;
+}
+.tensor.wide {
+  grid-column: 1 / -1;
+}
+.tensor-canvas {
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper-2);
+  padding: 4px;
+}
+.tensor-canvas canvas {
+  display: block;
+  image-rendering: pixelated;
+  cursor: crosshair;
+}
+.tensor-hover {
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--ink-2);
+  min-height: 1.4em;
+}

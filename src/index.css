@@ -1,0 +1,356 @@
+/* Next Token — a printed family board game.
+   Board mint ground, near-black keylines, white square cards with saturated
+   phase bands: cobalt = read, violet = attend, orange = think, yellow = choose. */
+
+:root {
+  --board: #d6ead9;
+  --board-deep: #bcdcc2;
+  --board-line: #9cc6a5;
+  --paper: #ffffff;
+  --paper-2: #f3f8f4;
+  --ink: #14201b;
+  --ink-2: #3b4a43;
+  --ink-3: #5b6a63;
+  --keyline: 2px solid var(--ink);
+
+  --read: #2456d6;
+  --read-soft: #dbe5fb;
+  --attend: #7a3fd1;
+  --attend-soft: #ebe0fa;
+  --think: #e8770e;
+  --think-soft: #fde6cf;
+  --choose: #f5c330;
+  --choose-soft: #fdf1c7;
+
+  --neg: #0f8a83;
+  --pos: #c2357a;
+
+  --display: 'Bricolage Grotesque', 'Atkinson Hyperlegible Next', sans-serif;
+  --body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+
+  --r-sq: 12px;
+  --r-tile: 7px;
+  --lift: 0 2px 0 rgba(20, 32, 27, 0.08), 0 6px 16px -6px rgba(20, 32, 27, 0.28);
+  --lift-high: 0 3px 0 rgba(20, 32, 27, 0.1), 0 14px 30px -10px rgba(20, 32, 27, 0.4);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color: var(--ink);
+  background: var(--board);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  accent-color: var(--read);
+  scrollbar-color: var(--ink-3) var(--board-deep);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(20, 32, 27, 0.07) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    var(--board);
+}
+
+::selection {
+  background: var(--choose);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--read);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--board-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-3);
+  border: 3px solid var(--board-deep);
+  border-radius: 8px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--read);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- buttons: printed game pieces ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 9px 16px;
+  border: var(--keyline);
+  border-radius: 999px;
+  background: var(--paper);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: var(--lift);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out),
+    background 160ms;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--lift-high);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn.read {
+  background: var(--read);
+  color: #fff;
+}
+.btn.choose {
+  background: var(--choose);
+}
+.btn.small {
+  padding: 5px 12px;
+  font-size: 14px;
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: var(--keyline);
+  border-radius: 20px;
+  background: var(--paper);
+  padding: 3px;
+  gap: 2px;
+}
+.segmented button {
+  border: 0;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+input[type='text'],
+textarea {
+  border: var(--keyline);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 10px 14px;
+  font-size: 17px;
+  width: 100%;
+}
+input[type='text']::placeholder {
+  color: var(--ink-3);
+}
+
+input[type='range'] {
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--board-deep);
+  border: 2px solid var(--ink);
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--choose);
+  border: 2px solid var(--ink);
+  box-shadow: var(--lift);
+}
+input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 8px;
+  background: var(--board-deep);
+  border: 2px solid var(--ink);
+}
+input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--choose);
+  border: 2px solid var(--ink);
+}
+
+/* ---------- layout ---------- */
+
+.page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--s5) var(--s5) var(--s8);
+}
+
+.lede {
+  font-size: 19px;
+  color: var(--ink-2);
+  max-width: 66ch;
+}
+
+.prose {
+  max-width: 68ch;
+  display: grid;
+  gap: var(--s3);
+}
+
+.card {
+  background: var(--paper);
+  border: var(--keyline);
+  border-radius: var(--r-sq);
+  box-shadow: var(--lift);
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  :root {
+    font-size: 16px;
+  }
+  .page {
+    padding: var(--s4) var(--s3) var(--s7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---------- themed native controls ---------- */
+summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: solid var(--ink);
+  border-width: 0 3px 3px 0;
+  transform: rotate(-45deg);
+  transition: transform 200ms var(--ease-out);
+}
+details[open] > summary::before {
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+  cursor: pointer;
+}

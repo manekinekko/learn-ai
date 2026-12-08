@@ -1,0 +1,246 @@
+/* ---------- tiles ---------- */
+.tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 6px 9px 4px;
+  background: var(--paper);
+  border: var(--keyline);
+  border-radius: var(--r-tile);
+  box-shadow: var(--lift);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--ink);
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 260ms,
+    background 260ms;
+}
+button.tile {
+  cursor: pointer;
+}
+button.tile:hover {
+  transform: translateY(-2px);
+}
+.tile-id {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.tile.special {
+  background: var(--ink);
+  color: var(--paper);
+}
+.tile.special .tile-id {
+  color: #b7c6bf;
+}
+.tile.ghost {
+  opacity: 0.45;
+  box-shadow: none;
+}
+.tile.focus {
+  background: var(--choose);
+  transform: translateY(-3px);
+  box-shadow: var(--lift-high);
+}
+.tile.new {
+  background: var(--choose);
+  animation: tile-drop 520ms var(--ease-out);
+}
+.tile.unknown {
+  text-decoration: line-through;
+  opacity: 0.6;
+  border-style: dashed;
+}
+@keyframes tile-drop {
+  from {
+    transform: translateY(-28px) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- vector strips ---------- */
+.vstrip {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+.vstrip-label {
+  flex: none;
+  min-width: 64px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.vstrip-cells {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border: var(--keyline);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper);
+  flex: 1;
+  min-width: 0;
+}
+.vcell {
+  height: 22px;
+  border-right: 1px solid rgba(20, 32, 27, 0.15);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  transition: background 300ms;
+}
+.vcell:last-child {
+  border-right: 0;
+}
+.vstrip.sm .vcell {
+  height: 14px;
+}
+.vstrip.lg .vcell {
+  height: 34px;
+  font-size: 11px;
+}
+
+/* ---------- bars ---------- */
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(70px, 110px) 1fr 58px;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 15px;
+}
+.bar-label {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar-track {
+  position: relative;
+  height: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transition: transform 420ms var(--ease-out);
+}
+.bar-zero {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ink);
+  z-index: 1;
+}
+.bar-value {
+  text-align: right;
+  font-size: 13px;
+}
+.bar-note {
+  grid-column: 2 / -1;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: -3px;
+}
+.bars li.hl .bar-label {
+  background: var(--choose);
+  border-radius: 4px;
+  padding: 0 4px;
+  justify-self: start;
+}
+.bars li.hl .bar-track {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+.bars li.muted {
+  opacity: 0.4;
+}
+
+/* ---------- heatmap ---------- */
+.heatmap {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  align-items: center;
+  overflow-x: auto;
+}
+.hm-col {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 12px;
+  text-align: center;
+  padding-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hm-rowlabel {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 13px;
+  text-align: right;
+  padding-right: 6px;
+  white-space: nowrap;
+}
+.hm-cell {
+  height: 30px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  transition: background 300ms;
+}
+.hm-cell.dark {
+  color: #fff;
+}
+.hm-cell.masked {
+  border-style: dashed;
+  border-color: var(--ink-3);
+  background: repeating-linear-gradient(-45deg, transparent 0 4px, rgba(20, 32, 27, 0.12) 4px 6px);
+}
+.hm-row.hl .hm-rowlabel {
+  background: var(--choose);
+  border-radius: 4px;
+}
+
+/* ---------- line chart ---------- */
+.linechart {
+  width: 100%;
+  display: block;
+}
+.lc-grid {
+  stroke: var(--board-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.lc-tick {
+  font-family: var(--mono);
+  font-size: 12px;
+  fill: var(--ink-2);
+}
+.lc-axis {
+  font-family: var(--body);
+  font-size: 13px;
+  fill: var(--ink-2);
+}

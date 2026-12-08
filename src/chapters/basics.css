@@ -1,0 +1,357 @@
+.b-hero {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s6) 0 var(--s7);
+}
+.b-hero h1 {
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  max-width: 14ch;
+  letter-spacing: -0.035em;
+}
+.hl-word {
+  background: var(--choose);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 0 0.15em;
+  box-shadow: var(--lift);
+  display: inline-block;
+  transform: rotate(-1.5deg);
+}
+.autocomplete {
+  padding: var(--s5);
+  display: grid;
+  gap: var(--s3);
+  max-width: 880px;
+}
+.autocomplete input {
+  font-family: var(--display);
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 500;
+  padding: 12px 18px;
+}
+.ac-guesses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+}
+.ac-chip {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  border: var(--keyline);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 8px 14px 10px;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 22px;
+  box-shadow: var(--lift);
+  transition: transform 160ms var(--ease-out);
+}
+.ac-chip:hover {
+  transform: translateY(-2px);
+}
+.ac-chip .num {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.ac-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 5px;
+  width: 100%;
+  background: var(--choose);
+  transform-origin: left;
+  transition: transform 400ms var(--ease-out);
+}
+.ac-chip:first-of-type {
+  background: var(--choose-soft);
+}
+
+.b-section {
+  padding: var(--s7) 0;
+  border-top: 2px dashed var(--board-line);
+  display: grid;
+  gap: var(--s5);
+}
+.b-intro {
+  display: grid;
+  gap: var(--s3);
+  max-width: 70ch;
+}
+.b-intro h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.dials-lab {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(320px, 1.3fr) minmax(280px, 1fr);
+  gap: var(--s4);
+  align-items: start;
+}
+.dials-lab > .card {
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s3);
+}
+.dials-sentences {
+  display: grid;
+  gap: 6px;
+}
+.sentence {
+  font-family: var(--display);
+  font-size: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 2px 10px;
+  background: var(--paper-2);
+}
+.sentence b,
+.dial-word {
+  border-radius: 5px;
+  padding: 0 5px;
+}
+.w-sat {
+  --w: var(--read-soft);
+}
+.w-ate {
+  --w: var(--think-soft);
+}
+.w-ran {
+  --w: var(--attend-soft);
+}
+.sentence b {
+  background: var(--w);
+}
+.dials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s3);
+}
+.dial {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  background: var(--w);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: var(--s2) var(--s2) var(--s3);
+}
+.dial-word {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 20px;
+}
+.dial-val {
+  font-size: 14px;
+}
+.nudge {
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0 8px;
+  background: var(--paper);
+}
+.nudge.ok {
+  background: var(--ink);
+  color: var(--paper);
+}
+.knob {
+  width: 88px;
+  height: 88px;
+  cursor: ns-resize;
+  touch-action: none;
+  border-radius: 50%;
+}
+.knob svg {
+  width: 100%;
+  height: 100%;
+}
+.knob-arc {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-dasharray: 2 6;
+}
+.knob-body {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 3;
+  filter: drop-shadow(0 3px 3px rgba(20, 32, 27, 0.3));
+}
+.knob-tick {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.loss-meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--s2);
+  align-items: baseline;
+}
+.loss-value {
+  font-size: 34px;
+  font-weight: 600;
+  grid-row: span 2;
+}
+.loss-track {
+  grid-column: 1 / -1;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+  margin-top: 6px;
+}
+.loss-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--think);
+  transform-origin: left;
+  transition: transform 200ms;
+}
+.dials-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.scale {
+  padding: var(--s5);
+  display: grid;
+  gap: var(--s3);
+}
+.scale-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.scale-bars li {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) 1fr minmax(110px, auto);
+  gap: var(--s3);
+  align-items: center;
+}
+.scale-name {
+  font-weight: 700;
+}
+.scale-track {
+  position: relative;
+  height: 30px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.scale-grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--board-line);
+}
+.scale-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--read);
+  border-right: 2px solid var(--ink);
+}
+.scale-bars li:nth-child(2) .scale-fill {
+  background: var(--choose);
+}
+.scale-num {
+  text-align: right;
+  font-size: 14px;
+}
+.scale .tile {
+  font-size: 14px;
+  padding: 0 6px;
+  min-width: 0;
+  box-shadow: none;
+  display: inline-flex;
+}
+
+.rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  background: var(--paper);
+  border: var(--keyline);
+  border-radius: var(--r-sq);
+  box-shadow: var(--lift);
+  overflow: hidden;
+}
+.rules li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: var(--s4);
+  padding: var(--s4) var(--s5);
+  border-bottom: 2px dashed var(--board-line);
+  align-items: start;
+}
+.rules li:last-child {
+  border-bottom: 0;
+}
+.rule-num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 64px;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--read);
+}
+.rules h3 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+.rules p {
+  max-width: 70ch;
+}
+.b-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+@media (max-width: 1100px) {
+  .dials-lab {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dials-train {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 720px) {
+  .dials-lab {
+    grid-template-columns: 1fr;
+  }
+  .rules li {
+    grid-template-columns: 48px 1fr;
+    padding: var(--s3);
+  }
+  .rule-num {
+    font-size: 44px;
+  }
+  .scale-bars li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .scale-num {
+    text-align: left;
+  }
+  .knob {
+    width: 70px;
+    height: 70px;
+  }
+}
