@@ -1,0 +1,80 @@
+name: Wrong or misleading information
+description: Something in the app is inaccurate, oversimplified, outdated or badly translated.
+title: "[Content] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep **Learn AI** accurate! Simplifying is part of teaching, but simple must never mean wrong.
+        Before filing, you can check what's live, what isn't, and our sources on the [Code page](https://learn-ai.wassim.dev/#code).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - Factually wrong
+        - Misleading or oversimplified
+        - Outdated (a newer model or paper changes this)
+        - Missing or wrong source
+        - Translation error
+        - Typo or unclear wording
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Where is it?
+      options:
+        - Basics
+        - The board
+        - Chat models
+        - Training lab
+        - Inside the box
+        - Glossary
+        - Code page
+        - Header or footer
+        - README or other docs
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language you were using
+      options:
+        - English
+        - Français
+        - Español
+        - Deutsch
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What does it say now?
+      description: Paste the exact text, or describe the visual. Mention the board square, lab or glossary term if relevant.
+      placeholder: 'e.g. Glossary → "KV cache": "Every production LLM server uses a KV cache."'
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it say instead?
+      description: Keep it beginner-friendly if you can; plain words first, technical term beside it.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links to papers, official docs or model cards that back the correction. Primary sources are best.
+      placeholder: https://arxiv.org/abs/...
+    validations:
+      required: false
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://learn-ai.wassim.dev/#chat
+    validations:
+      required: false

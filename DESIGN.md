@@ -334,7 +334,7 @@ The Code page's source viewer is the one dark surface: an ink panel with a 2px k
 "The back of the game box": a paper strip with an ink top keyline, laid out in three columns inside the 1320px container (two under 980px with the brand spanning both, one under 560px).
 - **Brand column:** the logo mark plus "Learn AI" at 22px display 800, a one-line honest pitch (15px ink-2, max 48ch), and a choose-soft tile link, "What's live, what isn't, and our sources →", to the Code page. The link turns full yellow on hover and its arrow nudges right.
 - **Chapters column:** a 19px display heading, then every chapter with its numbered keyline badge (the current page's badge inks in) plus the Code page with a code-icon badge.
-- **Project column:** source code, "Report a mistake" (opens a new GitHub issue) and the MIT license, each with a drawn lucide icon.
+- **Project column:** source code, "Report a mistake" (opens the GitHub issue-template chooser) and the MIT license, each with a drawn lucide icon.
 - **Bottom row:** under a dashed board-line rule, the 13px credits line and the build hash (mono) linking to that commit.
 
 ### Board Square (signature)

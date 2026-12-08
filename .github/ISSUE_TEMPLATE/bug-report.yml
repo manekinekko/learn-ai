@@ -1,0 +1,75 @@
+name: Bug report
+description: Something is broken, looks wrong, or doesn't respond.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! A few details help us reproduce it quickly.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open https://learn-ai.wassim.dev/#play
+        2. Type "the dog" and press Start
+        3. Click "Write it all"
+        4. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Where is it?
+      options:
+        - Basics
+        - The board
+        - Chat models
+        - Training lab
+        - Inside the box
+        - Glossary
+        - Code page
+        - Header or footer
+        - Everywhere
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome 131 on macOS, Safari on iPhone 15
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language you were using
+      options:
+        - English
+        - Français
+        - Español
+        - Deutsch
+    validations:
+      required: false
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: The short commit hash shown at the bottom right of the footer.
+      placeholder: e.g. 5c02dd0
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or console errors
+      description: Drag and drop images here, or paste errors from the browser console.
+    validations:
+      required: false

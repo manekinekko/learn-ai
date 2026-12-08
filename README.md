@@ -67,7 +67,9 @@ scripts/pretrain.ts   builds src/model/pretrained/*.json
 
 ## Contributing
 
-Ideas, translations and corrections are welcome. Three rules keep the app honest:
+Ideas, translations and corrections are welcome. Spotted something wrong, misleading or badly translated? [Open an issue](https://github.com/manekinekko/learn-ai/issues/new/choose) with the **Wrong or misleading information** form (or **Bug report** for things that break); the "Report a mistake" link in the app's footer goes there too.
+
+Three rules keep the app honest:
 
 1. Live model output (activations, attention, logits, probabilities, losses) must be computed by the real model, never faked. Anything that isn't live must say so.
 2. Every technical term must have a plain-language explanation in the `glossary` section of `src/i18n/en.tsx` (and each translation), with its id listed in `src/glossary.ts`.

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: What's live, what isn't, and our sources
+    url: https://learn-ai.wassim.dev/#code
+    about: Check the demo's limits and the papers behind every real-world figure before reporting.

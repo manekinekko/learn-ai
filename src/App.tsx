@@ -144,7 +144,7 @@ export default function App() {
                 </a>
               </li>
               <li>
-                <a href={`${REPO_URL}/issues/new`} target="_blank" rel="noopener noreferrer">
+                <a href={`${REPO_URL}/issues/new/choose`} target="_blank" rel="noopener noreferrer">
                   <MessageSquareWarning aria-hidden /> {t.app.footIssue}
                 </a>
               </li>
