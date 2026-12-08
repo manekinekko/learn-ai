@@ -9,8 +9,7 @@ import './app.css'
 import { fmtNum, LANGS, useI18n } from './i18n'
 import { PARAM_COUNT } from './store'
 
-// TODO(owner): set to the public GitHub repository URL before publishing.
-const REPO_URL = ''
+const REPO_URL = 'https://github.com/manekinekko/learn-ai'
 
 const CHAPTERS = [{ id: 'basics' }, { id: 'play' }, { id: 'chat' }, { id: 'train' }, { id: 'inside' }, { id: 'glossary' }] as const
 export type ChapterId = (typeof CHAPTERS)[number]['id']
