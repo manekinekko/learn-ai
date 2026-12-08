@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Basics } from './chapters/Basics'
 import { ChatChapter } from './chapters/Chat'
+import { CodeChapter } from './chapters/Code'
 import { Glossary } from './chapters/Glossary'
 import { Inside } from './chapters/Inside'
 import { Play } from './chapters/play/Play'
@@ -12,10 +13,11 @@ import { PARAM_COUNT } from './store'
 const REPO_URL = 'https://github.com/manekinekko/learn-ai'
 
 const CHAPTERS = [{ id: 'basics' }, { id: 'play' }, { id: 'chat' }, { id: 'train' }, { id: 'inside' }, { id: 'glossary' }] as const
-export type ChapterId = (typeof CHAPTERS)[number]['id']
+export type ChapterId = (typeof CHAPTERS)[number]['id'] | 'code'
 
 const fromHash = (): ChapterId => {
   const h = window.location.hash.slice(1)
+  if (h === 'code') return 'code'
   return (CHAPTERS.find((c) => c.id === h)?.id ?? 'basics') as ChapterId
 }
 
@@ -33,7 +35,8 @@ export default function App() {
     return () => window.removeEventListener('hashchange', on)
   }, [])
   useEffect(() => {
-    document.title = t.app.docTitle(t.app.chapters[chapter].label)
+    const label = chapter === 'code' ? t.codePage.navTitle : t.app.chapters[chapter].label
+    document.title = t.app.docTitle(label)
   }, [chapter, t])
 
   // Expose the header's real height so the board can fit exactly one screen.
@@ -85,6 +88,7 @@ export default function App() {
         {chapter === 'train' && <TrainLab />}
         {chapter === 'inside' && <Inside />}
         {chapter === 'glossary' && <Glossary />}
+        {chapter === 'code' && <CodeChapter />}
       </main>
       <footer className="site-foot">
         <p>{t.app.footer(fmtNum(PARAM_COUNT, lang))}</p>

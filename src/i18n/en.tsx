@@ -372,8 +372,8 @@ export const en = {
     heroLede: () => (
       <>
         ChatGPT, Claude, Gemini and Copilot all run on a <Term id="llm">text-predicting program</Term>. Strip away the
-        chat window and one skill remains: given some text, guess what comes next. Try it below. This is a real model,
-        running in your browser.
+        chat window and one skill remains: given some text, guess what comes next. Try it below.{' '}
+        <a href="#code">This is a real model, running in your browser</a>.
       </>
     ),
     dialsTitle: 'The smallest language model: three dials',
@@ -1332,6 +1332,63 @@ export const en = {
     base: 'Base model (pre-trained on stories)',
     chat: 'Chat model (fine-tuned to answer)',
     yours: 'Your model (trained in this tab)',
+  },
+
+  codePage: {
+    navTitle: 'Under the hood: the code',
+    back: 'Back to Basics',
+    title: 'The real LLM running in your browser',
+    lede: (params: string) => (
+      <>
+        Every number in this app is computed live by a real {params}-parameter Llama-style{' '}
+        <Term id="transformer">decoder-only transformer</Term> written from scratch in TypeScript—no backend, no API
+        keys, no ML libraries. Here is its architecture and its actual source code.
+      </>
+    ),
+    archTitle: 'Architecture at a glance',
+    archIntro: () => (
+      <>
+        Same pipeline as GPT, Claude, Gemini and Llama, just shrunk so every matrix fits on screen:
+      </>
+    ),
+    steps: {
+      tok: {
+        title: '1. BPE Tokenizer',
+        desc: (v: number, ctx: number) => `Splits text into ${v} learned pieces (max ${ctx} in context).`,
+      },
+      emb: {
+        title: '2. Token Embeddings',
+        desc: (d: number) => `Looks up a ${d}-number meaning vector for every token ID.`,
+      },
+      attn: {
+        title: (l: number) => `3. Attention (×${l} layers)`,
+        desc: (h: number, hd: number) => `Pre-norm RMSNorm, RoPE on Q/K, ${h} causal heads (dim ${hd}), KV cache + residual.`,
+      },
+      ffn: {
+        title: '4. SwiGLU Feed-Forward',
+        desc: (d: number, h: number) => `Pre-norm RMSNorm, gated MLP (${d} → ${h} → ${d}) + residual.`,
+      },
+      out: {
+        title: '5. LM Head & Sampling',
+        desc: (v: number) => `Final RMSNorm, score all ${v} pieces, softmax + top-k/top-p pick.`,
+      },
+    },
+    specParams: 'Parameters',
+    specVocab: 'Vocabulary',
+    specLayers: 'Layers × heads',
+    specDim: 'Model / FFN dim',
+    specCtx: 'Context window',
+    sourceTitle: 'Read the live TypeScript code',
+    openGithub: 'Open on GitHub',
+    filesAria: 'Model source files',
+    files: {
+      model: 'The transformer forward pass, KV cache, weight initialization and serialization.',
+      tokenizer: 'Byte-Pair Encoding (BPE) tokenizer learned from the toy corpus, with special tokens.',
+      autograd: 'Hand-written reverse-mode automatic differentiation engine (Tensor + backward passes).',
+      generate: 'Inference server: prefill, cached decode, temperature, top-k and top-p sampling.',
+      training: 'AdamW optimizer, cosine LR schedule, pre-training, loss-masked SFT and DPO preference tuning.',
+      labs: 'Per-tensor symmetric quantization (32/8/4/2-bit) and embedding cosine similarity for RAG.',
+    },
   },
 
   /** `tech` stays the English technical term in every language. */

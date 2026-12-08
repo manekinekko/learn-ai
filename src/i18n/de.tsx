@@ -362,7 +362,7 @@ export const de: Messages = {
       <>
         ChatGPT, Claude, Gemini und Copilot laufen alle auf einem <Term id="llm">Textvorhersage-Programm</Term>. Nimm das
         Chatfenster weg, und es bleibt eine einzige Fähigkeit: Zu einem Text raten, was als Nächstes kommt. Probier es
-        unten aus. Das ist ein echtes Modell, das in deinem Browser läuft.
+        unten aus. <a href="#code">Das ist ein echtes Modell, das in deinem Browser läuft</a>.
       </>
     ),
     dialsTitle: 'Das kleinste Sprachmodell: drei Drehregler',
@@ -1296,6 +1296,64 @@ export const de: Messages = {
     base: 'Basismodell (auf Geschichten vortrainiert)',
     chat: 'Chatmodell (aufs Antworten feinjustiert)',
     yours: 'Dein Modell (in diesem Tab trainiert)',
+  },
+
+  codePage: {
+    navTitle: 'Unter der Haube: der Code',
+    back: 'Zurück zu den Grundlagen',
+    title: 'Das echte LLM in deinem Browser',
+    lede: (params: string) => (
+      <>
+        Jede Zahl in dieser App wird live von einem echten {params}-Parameter-
+        <Term id="transformer">Decoder-only-Transformer</Term> im Llama-Stil berechnet, komplett von Grund auf in
+        TypeScript geschrieben – kein Backend, kein API-Key, keine ML-Bibliothek. Hier sind Architektur und Quellcode.
+      </>
+    ),
+    archTitle: 'Architektur auf einen Blick',
+    archIntro: () => (
+      <>
+        Dieselbe Pipeline wie GPT, Claude, Gemini und Llama, nur so geschrumpft, dass jede Matrix auf den Bildschirm
+        passt:
+      </>
+    ),
+    steps: {
+      tok: {
+        title: '1. BPE-Tokenizer',
+        desc: (v: number, ctx: number) => `Zerlegt Text in ${v} gelernte Stücke (max. ${ctx} im Kontext).`,
+      },
+      emb: {
+        title: '2. Token-Embeddings',
+        desc: (d: number) => `Schlägt für jede Token-ID einen Vektor aus ${d} Bedeutungszahlen nach.`,
+      },
+      attn: {
+        title: (l: number) => `3. Attention (×${l} Schichten)`,
+        desc: (h: number, hd: number) => `RMSNorm, RoPE auf Q/K, ${h} kausale Köpfe (Dim ${hd}), KV-Cache + Residual.`,
+      },
+      ffn: {
+        title: '4. SwiGLU Feed-Forward',
+        desc: (d: number, h: number) => `RMSNorm, gegatetes MLP (${d} → ${h} → ${d}) + Residual.`,
+      },
+      out: {
+        title: '5. LM-Head & Sampling',
+        desc: (v: number) => `Finale RMSNorm, bewertet alle ${v} Stücke, Softmax + Top-k/Top-p-Wahl.`,
+      },
+    },
+    specParams: 'Parameter',
+    specVocab: 'Wortschatz',
+    specLayers: 'Schichten × Köpfe',
+    specDim: 'Modell- / FFN-Dim',
+    specCtx: 'Kontextfenster',
+    sourceTitle: 'Echten TypeScript-Code lesen',
+    openGithub: 'Auf GitHub öffnen',
+    filesAria: 'Modell-Quelldateien',
+    files: {
+      model: 'Transformer-Vorwärtspass, KV-Cache, Gewichtsinitialisierung und Serialisierung.',
+      tokenizer: 'Byte-Pair-Encoding-Tokenizer (BPE), gelernt aus dem Beispielkorpus, inkl. Spezial-Tokens.',
+      autograd: 'Handgeschriebene Reverse-Mode-Autograd-Engine (Tensor + Backpropagation).',
+      generate: 'Inferenz: Prefill, gecachter Decode, Temperature, Top-k- und Top-p-Sampling.',
+      training: 'AdamW-Optimierer, Cosinus-Lernrate, Pre-Training, maskiertes SFT und DPO.',
+      labs: 'Symmetrische Quantisierung pro Tensor (32/8/4/2 Bit) und Kosinus-Ähnlichkeit für RAG.',
+    },
   },
 
   glossary,
