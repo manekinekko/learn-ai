@@ -24,7 +24,11 @@ export function exampleLoss(p: Params, cfg: Config, ex: Example): Tensor {
   return weightedSum(lp, ex.weights.map((w) => -w / total))
 }
 
-/** AdamW: the optimizer used to train almost every modern LLM. */
+/**
+ * AdamW: the standard optimizer for training LLMs.
+ * Tracks per-parameter momentum (m = smoothed gradient) and adaptive step scale
+ * (v = smoothed squared gradient), plus decoupled weight decay and gradient clipping.
+ */
 export class AdamW {
   private m: Map<string, Float64Array>
   private v: Map<string, Float64Array>
@@ -37,21 +41,24 @@ export class AdamW {
     this.v = new Map(Object.entries(p).map(([k, t]) => [k, new Float64Array(t.data.length)]))
   }
 
-  /** Apply one update; returns the gradient size before clipping. */
+  /** Apply one update; returns the global L2 gradient norm before clipping. */
   step(p: Params, lr: number): number {
     const { beta1, beta2, weightDecay, clip } = this.opts
     this.t++
+    // Compute global gradient norm and cap it at `clip` to prevent unstable spikes.
     let norm = 0
     for (const t of Object.values(p)) for (const g of t.grad) norm += g * g
     norm = Math.sqrt(norm)
     this.lastNorm = norm
-    const clipScale = norm > clip ? clip / norm : 1 // gradient clipping
+    const clipScale = norm > clip ? clip / norm : 1
+    // Bias-correction factors because m and v start at 0.
     const c1 = 1 - beta1 ** this.t
     const c2 = 1 - beta2 ** this.t
     for (const [k, t] of Object.entries(p)) {
       const m = this.m.get(k)!
       const v = this.v.get(k)!
-      const decay = t.rows > 1 ? weightDecay : 0 // no weight decay on norm gains
+      // Standard practice: apply weight decay to 2-D weight matrices, not 1-D norm gains.
+      const decay = t.rows > 1 ? weightDecay : 0
       for (let i = 0; i < t.data.length; i++) {
         const g = t.grad[i] * clipScale
         m[i] = beta1 * m[i] + (1 - beta1) * g

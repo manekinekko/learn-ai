@@ -12,6 +12,11 @@ export interface SampleSettings {
 
 export const DEFAULT_SAMPLING: SampleSettings = { temperature: 1, topK: 0, topP: 1 }
 
+/**
+ * Softmax turns arbitrary scores (logits) into a probability distribution that
+ * sums to 1. Subtracting `max` avoids exp() overflow without changing the result.
+ * Lower `temperature` sharpens the peak; <= 0.001 switches to greedy argmax.
+ */
 export function softmax(xs: number[], temperature = 1): number[] {
   if (temperature <= 0.001) {
     const best = xs.indexOf(Math.max(...xs))
@@ -23,7 +28,10 @@ export function softmax(xs: number[], temperature = 1): number[] {
   return ex.map((e) => e / sum)
 }
 
-/** Probabilities after temperature, top-k and top-p ("nucleus") filtering. */
+/**
+ * Probabilities after temperature scaling, top-k, and top-p ("nucleus") filtering.
+ * Tokens outside the shortlist are zeroed out and the survivors are re-normalized to sum to 1.
+ */
 export function samplingProbs(logits: number[], s: SampleSettings): { probs: number[]; kept: boolean[] } {
   const probs = softmax(logits, s.temperature)
   const order = probs.map((p, i) => [p, i] as const).sort((a, b) => b[0] - a[0])

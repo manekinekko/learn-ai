@@ -41,23 +41,29 @@ export const lk = (l: number, k: LayerKey) => `layer${l}.${k}`
 
 export function initParams(cfg: Config, seed = 1): Params {
   const rng = new Rng(seed)
+  // Gaussian init scaled by 1/sqrt(fan_in) so activations start with unit variance.
   const rand = (r: number, c: number, std: number) =>
     new Tensor(r, c, Array.from({ length: r * c }, () => rng.normal() * std))
   const ones = (c: number) => new Tensor(1, c, new Array(c).fill(1))
   const { dModel: d, hidden: h, vocab: v, layers } = cfg
-  const resid = 1 / Math.sqrt(2 * layers) // GPT-2 style: keep the residual stream from growing
+  // GPT-2 style residual scaling: keeps variance steady across stacked layers.
+  const resid = 1 / Math.sqrt(2 * layers)
+  // Token embedding table: one learned vector of size dModel for every token in the vocabulary.
   const p: Params = { tok_emb: rand(v, d, 0.5) }
   for (let l = 0; l < layers; l++) {
+    // Attention sub-layer weights (pre-norm + Q, K, V projections + output projection W_O)
     p[lk(l, 'attn_norm')] = ones(d)
     p[lk(l, 'wq')] = rand(d, d, 1 / Math.sqrt(d))
     p[lk(l, 'wk')] = rand(d, d, 1 / Math.sqrt(d))
     p[lk(l, 'wv')] = rand(d, d, 1 / Math.sqrt(d))
     p[lk(l, 'wo')] = rand(d, d, resid / Math.sqrt(d))
+    // SwiGLU feed-forward sub-layer weights (pre-norm + gate, up, and down projections)
     p[lk(l, 'ffn_norm')] = ones(d)
     p[lk(l, 'w_gate')] = rand(d, h, 1 / Math.sqrt(d))
     p[lk(l, 'w_up')] = rand(d, h, 1 / Math.sqrt(d))
     p[lk(l, 'w_down')] = rand(h, d, resid / Math.sqrt(h))
   }
+  // Final norm + unembedding ("LM head") that maps hidden states back to vocabulary scores (logits).
   p.final_norm = ones(d)
   p.lm_head = rand(d, v, 1 / Math.sqrt(d))
   return p
@@ -139,45 +145,57 @@ export function forward(
     ? { ids, startPos: start, embed: [], layers: [], finalNorm: [], logits: [] }
     : undefined
 
+  // 1. Token embedding lookup: turn each token ID into a vector of size dModel.
   let x = embedding(p.tok_emb, ids)
   if (tr) tr.embed = x.to2d()
 
+  // 2. Pass the residual stream `x` through `cfg.layers` identical transformer blocks.
   for (let l = 0; l < cfg.layers; l++) {
-    // --- attention sub-layer ---
+    // --- Attention sub-layer (pre-norm) ---
+    // Normalize each token vector before projecting into Query, Key, and Value spaces.
     const h = rmsnorm(x, p[lk(l, 'attn_norm')])
+    // Rotate Q and K by token position (RoPE) so dot products encode relative distance.
+    // Values (V) are NOT rotated because they carry content, not position matching.
     const q = rope(matmul(h, p[lk(l, 'wq')]), headDim, start)
     let k = rope(matmul(h, p[lk(l, 'wk')]), headDim, start)
     let v = matmul(h, p[lk(l, 'wv')])
+    // Append new K/V rows to the KV cache so earlier tokens are never recomputed during decode.
     if (cache) {
       k = concatRows(cache.k[l], k)
       v = concatRows(cache.v[l], v)
       cache.k[l] = k
       cache.v[l] = v
     }
+    // Split Q, K, V across `cfg.heads` parallel attention heads (each of width `headDim`).
     const heads: Tensor[] = []
     const lt = tr ? ({ scores: [], attn: [] } as unknown as LayerTrace) : undefined
     for (let hd = 0; hd < cfg.heads; hd++) {
       const qh = sliceCols(q, hd * headDim, headDim)
       const kh = sliceCols(k, hd * headDim, headDim)
       const vh = sliceCols(v, hd * headDim, headDim)
+      // Scaled dot-product attention: (Q · K^T) / sqrt(headDim), then causal softmax (no peeking ahead).
       const s = scale(matmul(qh, transpose(kh)), 1 / Math.sqrt(headDim))
       const a = causalSoftmax(s, start)
       if (lt) {
         lt.scores.push(s.to2d().map((row, i) => row.map((x, j) => (j <= i + start ? x : -Infinity))))
         lt.attn.push(a.to2d())
       }
+      // Weighted blend of earlier Value vectors according to attention weights.
       heads.push(matmul(a, vh))
     }
+    // Concatenate all heads back to dModel, mix them via W_O, and add to the residual stream.
     const attnOut = matmul(concatCols(heads), p[lk(l, 'wo')])
     x = add(x, attnOut)
 
-    // --- feed-forward sub-layer (SwiGLU) ---
+    // --- Feed-forward sub-layer (SwiGLU MLP) ---
+    // Processes each token independently: a learned gate (SiLU) controls how much of `up` passes through.
     const h2 = rmsnorm(x, p[lk(l, 'ffn_norm')])
     const gate = matmul(h2, p[lk(l, 'w_gate')])
     const up = matmul(h2, p[lk(l, 'w_up')])
     const hidden = mul(silu(gate), up)
     const ffnOut = matmul(hidden, p[lk(l, 'w_down')])
     const afterAttn = tr ? x.to2d() : []
+    // Add feed-forward findings onto the residual stream.
     x = add(x, ffnOut)
 
     if (lt && tr) {
@@ -199,6 +217,7 @@ export function forward(
   }
   if (cache) cache.length += ids.length
 
+  // 3. Final RMSNorm and projection to vocabulary size: one raw score (logit) per token.
   const xn = rmsnorm(x, p.final_norm)
   const logits = matmul(xn, p.lm_head)
   if (tr) {

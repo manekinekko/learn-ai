@@ -48,13 +48,16 @@ export interface Tokenizer {
 
 /** Learn `numMerges` merges from the training text. Deterministic. */
 export function trainBPE(texts: string[], numMerges: number): Tokenizer {
+  // Count every unique pre-tokenized word (skipping special tokens, which never merge).
   const wordCounts = new Map<string, number>()
   for (const t of texts)
     for (const w of preTokenize(t).words)
       if (!w.startsWith('<')) wordCounts.set(w, (wordCounts.get(w) ?? 0) + 1)
+  // Start with every word split into single characters.
   let words = [...wordCounts].map(([w, n]) => ({ pieces: [...w], n }))
   const merges: Merge[] = []
   for (let m = 0; m < numMerges; m++) {
+    // Count every adjacent pair of pieces across the corpus, weighted by word frequency.
     const pairs = new Map<string, number>()
     for (const { pieces, n } of words)
       for (let i = 0; i + 1 < pieces.length; i++) {
@@ -62,6 +65,7 @@ export function trainBPE(texts: string[], numMerges: number): Tokenizer {
         pairs.set(k, (pairs.get(k) ?? 0) + n)
       }
     if (!pairs.size) break
+    // Pick the most frequent pair (alphabetical tie-break for determinism) and glue it everywhere.
     const [best, count] = [...pairs].sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1))[0]
     const [a, b] = best.split('\u0000')
     merges.push({ a, b, count })

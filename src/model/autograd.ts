@@ -34,7 +34,10 @@ export class Tensor {
     return Array.from({ length: this.rows }, (_, i) => this.row(i))
   }
 
-  /** Back-propagate from this (scalar) tensor through the whole graph. */
+  /**
+   * Reverse-mode autodiff (backpropagation): topologically sort the compute
+   * graph, seed d(loss)/d(loss) = 1, then walk backwards applying the chain rule.
+   */
   backward() {
     const order: Tensor[] = []
     const seen = new Set<Tensor>()
@@ -50,8 +53,9 @@ export class Tensor {
   }
 }
 
-// ---------- operations ----------
+// ---------- differentiable tensor operations ----------
 
+/** Matrix multiply: [n × k] · [k × m] → [n × m]. Backward: dA = dOut·B^T, dB = A^T·dOut. */
 export function matmul(a: Tensor, b: Tensor): Tensor {
   const { rows: n, cols: k } = a
   const m = b.cols
