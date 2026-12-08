@@ -1,4 +1,6 @@
-# Cloudflare Pages configuration (static site, no server code).
+# Cloudflare Workers (Static Assets) configuration.
 name = "learn-ai"
-pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"

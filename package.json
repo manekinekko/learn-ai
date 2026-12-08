@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "pretrain": "tsx scripts/pretrain.ts",
     "test": "vitest run",
-    "deploy": "npm run build && wrangler pages deploy",
+    "deploy": "npm run build && wrangler deploy",
     "cf:setup": "./scripts/cloudflare-setup.sh"
   },
   "dependencies": {
