@@ -1,0 +1,60 @@
+# Next Token — how LLMs work, one lap at a time
+
+An open-source, interactive playground that shows **what a large language model (LLM) does, step by step**, using a real (tiny) model that runs entirely in your browser. Every number on screen is computed live.
+
+It is built for people who use ChatGPT, Claude, Gemini or Copilot but have never seen inside one. Plain words come first; the technical term is always shown next to it, and clicking any term explains it.
+
+## What's inside
+
+| Chapter | What you learn |
+|---|---|
+| **1 · Basics** | An LLM is a next-piece guesser. Live autocomplete, a literal **3-parameter language model** you can tune by hand or train with gradient descent, the scale of real models, and the five rules everything follows. |
+| **2 · The board** | The full inference pipeline as a 10-square board game. One lap = one new token: prompt → BPE tokenizer → embeddings → multi-head causal attention (RoPE, RMSNorm) → SwiGLU feed-forward → stacked layers (with a logit-lens view) → logits → softmax/temperature → sampling (top-k, top-p, spinner wheel) → append + KV cache. |
+| **3 · Chat models** | How chat assistants are made: the chat template and special tokens, a base model vs. a chat-tuned model answering the same prompt, system prompts, the three training stages (pre-training → SFT with loss masking → preference tuning), and **live DPO** where your clicks change the model. |
+| **4 · Training lab** | Train a model from random weights in a Web Worker: loss curve, warm-up + cosine learning-rate schedule, predictions improving, and the embedding map organising itself. Then play with your model on the board. |
+| **5 · Inside the box** | Every one of the model's 9,552 parameters, drawn as heatmaps, grouped by role. |
+| **6 · Glossary** | Every term, plain name first, technical name beside it. |
+
+## The model is real
+
+`src/model/` contains a complete decoder-only transformer, written from scratch in TypeScript with no ML libraries, following the same recipe as modern frontier models, just shrunk:
+
+- **Tokenizer:** byte-pair encoding (BPE) learned from the training text, with SentencePiece-style word markers and special tokens (`<sys>`, `<user>`, `<bot>`, `<end>`).
+- **Architecture (Llama-style):** token embeddings, 2 layers, 2 attention heads, 16-dim model, rotary position embeddings (RoPE), pre-norm RMSNorm, causal multi-head self-attention with output projection, SwiGLU feed-forward, residual connections, final norm, LM head. 9,552 parameters, 32-token context.
+- **Training:** a small reverse-mode autograd engine (`autograd.ts`), cross-entropy loss, AdamW with weight decay, gradient clipping, warm-up + cosine learning-rate schedule, packed pre-training windows, SFT with loss masking, and DPO preference tuning against a frozen reference model.
+- **Inference:** prefill + decode with a KV cache, temperature, top-k and top-p sampling, stop tokens.
+
+The toy dataset (short sentences about pets, plus chat-formatted Q&A) lives in `src/model/corpus.ts`. It is deliberately tiny and synthetic, and labelled as such in the app.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # start the app
+npm test           # gradient checks, KV-cache equivalence, tokenizer, sampling
+npm run pretrain   # re-train the two shipped models (≈20 s) after changing the corpus or model
+npm run build      # static build in dist/
+```
+
+The build is fully static (no server, no API keys) and works from any sub-path, so it can be hosted on GitHub Pages, Netlify, Vercel or any static host. A GitHub Pages workflow is included in `.github/workflows/deploy.yml`.
+
+## Project layout
+
+```
+src/model/        the LLM: tokenizer, autograd, transformer, training, generation
+src/chapters/     the six chapters (play/ holds the board)
+src/components/   glossary terms and shared visualisations
+src/glossary.ts   every term, explained in plain language
+scripts/          pretrain.ts builds src/model/pretrained/*.json
+```
+
+## Contributing
+
+Ideas, translations and corrections are welcome. Two rules keep the app honest:
+
+1. Every number shown must be computed by the real model, never faked.
+2. Every technical term must have a plain-language explanation in `src/glossary.ts`.
+
+## License
+
+MIT (see `LICENSE`).
