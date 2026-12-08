@@ -50,6 +50,9 @@
   display: grid;
   gap: 6px;
 }
+.picker-note {
+  flex-basis: 100%;
+}
 select {
   border: var(--keyline);
   border-radius: 10px;

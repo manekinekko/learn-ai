@@ -2,6 +2,7 @@ import { ArrowRight, RotateCcw, Shuffle, StepForward, Zap } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { goTo } from '../App'
 import { Term } from '../components/Term'
+import { fmtNum, useI18n } from '../i18n'
 import { Bars, LineChart, pct } from '../components/viz'
 import { softmax } from '../model/generate'
 import { topN } from '../model/inspect'
@@ -11,110 +12,53 @@ import { CFG, PARAM_COUNT, useModels } from '../store'
 import './basics.css'
 
 export function Basics() {
+  const { t } = useI18n()
   return (
     <div className="page basics">
       <section className="b-hero">
-        <h1>
-          An LLM is a very well-read <span className="hl-word">guesser</span>.
-        </h1>
-        <p className="lede">
-          ChatGPT, Claude, Gemini and Copilot all run on a <Term id="llm">text-predicting program</Term>. Strip away the
-          chat window and one skill remains: given some text, guess what comes next. Try it below. This is a real model,
-          running in your browser.
-        </p>
+        <h1>{t.basics.heroTitle()}</h1>
+        <p className="lede">{t.basics.heroLede()}</p>
         <Autocomplete />
       </section>
 
       <section className="b-section">
         <div className="b-intro">
-          <h2>The smallest language model: three dials</h2>
-          <p>
-            Before the big machine, let’s build the tiniest possible one. It has exactly three{' '}
-            <Term id="parameter">learned numbers (dials)</Term>, one score for each word that might follow “the cat”.
-            Learning means turning the dials until the model’s guesses match the examples it was shown.
-          </p>
+          <h2>{t.basics.dialsTitle}</h2>
+          <p>{t.basics.dialsIntro()}</p>
         </div>
         <ThreeDials />
       </section>
 
       <section className="b-section">
         <div className="b-intro">
-          <h2>From 3 dials to billions</h2>
-          <p>
-            The three-dial model has one fatal flaw: it can only ever answer “what comes after <em>the cat</em>?”. A real
-            LLM must handle <em>any</em> text. So instead of storing one score per word, it <b>computes</b> the scores
-            from the text, with a chain of steps called a <Term id="transformer">transformer</Term>. Those steps are full
-            of dials too: lots of them.
-          </p>
+          <h2>{t.basics.scaleTitle}</h2>
+          <p>{t.basics.scaleIntro()}</p>
         </div>
         <ScaleChart />
       </section>
 
       <section className="b-section">
         <div className="b-intro">
-          <h2>Five rules of the game</h2>
-          <p>Everything in this app, and inside GPT, Claude or Gemini, follows from these five rules.</p>
+          <h2>{t.basics.rulesTitle}</h2>
+          <p>{t.basics.rulesIntro}</p>
         </div>
         <ol className="rules">
-          <li>
-            <span className="rule-num">1</span>
-            <div>
-              <h3>Text becomes numbers</h3>
-              <p>
-                The text is cut into <Term id="token">text pieces</Term>, and every piece is swapped for a list of{' '}
-                <Term id="embedding">meaning numbers</Term>. Models never see letters.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className="rule-num">2</span>
-            <div>
-              <h3>The model is one big calculation full of dials</h3>
-              <p>
-                Multiply, add, compare, repeat: <Term id="layer">floors</Term> of <Term id="attention">looking back</Term>{' '}
-                and <Term id="ffn">thinking</Term>, every step using learned dials. There are no hand-written rules or
-                databases inside.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className="rule-num">3</span>
-            <div>
-              <h3>Out comes a chance for every possible next piece</h3>
-              <p>
-                Not one answer: a <Term id="probability">chance</Term> for every piece in its{' '}
-                <Term id="vocabulary">dictionary</Term>. Then one piece is <Term id="sampling">picked</Term>.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className="rule-num">4</span>
-            <div>
-              <h3>Writing is guessing on repeat</h3>
-              <p>
-                The picked piece is added to the text and the whole game runs again,{' '}
-                <Term id="autoregressive">one piece at a time</Term>, until a <Term id="stopToken">“done” signal</Term>.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className="rule-num">5</span>
-            <div>
-              <h3>Learning is nudging dials, over and over</h3>
-              <p>
-                <Term id="training">Training</Term> shows the model real text, measures how <Term id="loss">wrong</Term>{' '}
-                each guess was, and nudges every dial to be a little less wrong. Using the model afterwards (
-                <Term id="inference">inference</Term>) changes nothing inside it.
-              </p>
-            </div>
-          </li>
+          {t.basics.rules.map((rule, i) => (
+            <li key={i}>
+              <span className="rule-num">{i + 1}</span>
+              <div>
+                <h3>{rule.title}</h3>
+                <p>{rule.body()}</p>
+              </div>
+            </li>
+          ))}
         </ol>
         <div className="b-next">
           <button className="btn primary" onClick={() => goTo('play')}>
-            Watch a real one play, step by step <ArrowRight />
+            {t.basics.nextPlay} <ArrowRight />
           </button>
           <button className="btn" onClick={() => goTo('chat')}>
-            Or jump to how chat assistants work
+            {t.basics.nextChat}
           </button>
         </div>
       </section>
@@ -124,6 +68,7 @@ export function Basics() {
 
 // ---------------------------------------------------------------- autocomplete
 function Autocomplete() {
+  const { lang, t } = useI18n()
   const { models } = useModels()
   const base = models.base!
   const [text, setText] = useState('the cat')
@@ -136,11 +81,11 @@ function Autocomplete() {
   return (
     <div className="autocomplete card">
       <label htmlFor="ac" className="label">
-        Type anything. It only ever read short sentences about pets, so it knows pet words best.
+        {lang === 'en' ? t.basics.acLabel : t.common.englishOnly}
       </label>
       <input id="ac" type="text" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} autoComplete="off" />
       <div className="ac-guesses" aria-live="polite">
-        <span className="label">Its guesses for the next piece:</span>
+        <span className="label">{t.basics.acGuesses}</span>
         {guesses.map((g) => (
           <button
             key={g.i}
@@ -153,10 +98,7 @@ function Autocomplete() {
           </button>
         ))}
       </div>
-      <p className="muted small">
-        Click a guess to accept it and look at the new guesses. That loop, guess and append, is how every LLM writes.
-        The <b>·</b> means “starts a new word”.
-      </p>
+      <p className="muted small">{t.basics.acHint()}</p>
     </div>
   )
 }
@@ -170,6 +112,7 @@ const BEST = lossOf(FREQ)
 const LR = 0.6
 
 function ThreeDials() {
+  const { t } = useI18n()
   const [dials, setDials] = useState([0, 0, 0])
   const [history, setHistory] = useState<number[]>([])
   const [running, setRunning] = useState(false)
@@ -201,9 +144,7 @@ function ThreeDials() {
   return (
     <div className="dials-lab">
       <div className="dials-data card">
-        <p className="label">
-          The <Term id="training" tech={false}>training</Term> examples: 7 sentences
-        </p>
+        <p className="label">{t.basics.dialsExamples()}</p>
         <div className="dials-sentences">
           {DATA.map((w, i) => (
             <span key={i} className="sentence">
@@ -211,32 +152,30 @@ function ThreeDials() {
             </span>
           ))}
         </div>
-        <p className="muted small">A perfect model would say: “sat” 4 times in 7, “ate” 2 in 7, “ran” 1 in 7.</p>
+        <p className="muted small">{t.basics.dialsPerfect}</p>
       </div>
 
       <div className="dials-machine card">
-        <p className="label">
-          The model: 3 dials → <Term id="softmax">scores → percentages</Term>
-        </p>
+        <p className="label">{t.basics.dialsMachine()}</p>
         <div className="dials">
           {WORDS.map((w, i) => (
             <div key={w} className={`dial w-${w}`}>
               <Knob
                 value={dials[i]}
                 onChange={(v) => setDials((d) => d.map((x, j) => (j === i ? v : x)))}
-                label={`dial for “${w}”`}
+                label={t.basics.dialAria(w)}
               />
               <span className="dial-word">{w}</span>
               <span className="num dial-val">{dials[i].toFixed(2)}</span>
               <span className={`nudge ${Math.abs(grads[i]) < 0.01 ? 'ok' : ''}`}>
-                {Math.abs(grads[i]) < 0.01 ? 'just right' : grads[i] > 0 ? 'turn down' : 'turn up'}
+                {Math.abs(grads[i]) < 0.01 ? t.basics.justRight : grads[i] > 0 ? t.basics.turnDown : t.basics.turnUp}
               </span>
             </div>
           ))}
         </div>
-        <p className="muted small">Drag a knob up or down (or focus it and use the arrow keys).</p>
+        <p className="muted small">{t.basics.dragHint}</p>
         <Bars
-          items={WORDS.map((w, i) => ({ key: w, label: `the cat ${w}`, value: probs[i], note: `target ${pct(FREQ[i])}` }))}
+          items={WORDS.map((w, i) => ({ key: w, label: `the cat ${w}`, value: probs[i], note: t.basics.target(pct(FREQ[i])) }))}
           max={1}
         />
       </div>
@@ -244,24 +183,21 @@ function ThreeDials() {
       <div className="dials-train card">
         <div className="loss-meter">
           <span className="label">
-            <Term id="loss">Wrongness score</Term>
+            <Term id="loss">{t.basics.lossLabel}</Term>
           </span>
           <span className="loss-value num">{loss.toFixed(3)}</span>
-          <span className="muted small">lowest possible: {BEST.toFixed(3)}</span>
+          <span className="muted small">{t.basics.lowest(BEST.toFixed(3))}</span>
           <div className="loss-track">
             <span className="loss-fill" style={{ transform: `scaleX(${Math.min(1, (loss - BEST) / 2.5)})` }} />
           </div>
         </div>
-        <p className="small">
-          Turn the dials yourself, or let <Term id="gradientDescent">walking downhill</Term> do it: each nudge reads the{' '}
-          <Term id="gradient">which-way hint</Term> under every dial and turns it a little that way.
-        </p>
+        <p className="small">{t.basics.trainHint()}</p>
         <div className="dials-buttons">
           <button className="btn" onClick={step}>
-            <StepForward /> One nudge
+            <StepForward /> {t.basics.oneNudge}
           </button>
           <button className="btn read" onClick={() => setRunning(true)} disabled={running}>
-            <Zap /> Train (60 nudges)
+            <Zap /> {t.basics.train60}
           </button>
           <button
             className="btn"
@@ -270,7 +206,7 @@ function ThreeDials() {
               setHistory([])
             }}
           >
-            <Shuffle /> Scramble
+            <Shuffle /> {t.basics.scramble}
           </button>
           <button
             className="btn"
@@ -279,21 +215,18 @@ function ThreeDials() {
               setHistory([])
             }}
           >
-            <RotateCcw /> Reset
+            <RotateCcw /> {t.basics.reset}
           </button>
         </div>
         {history.length > 1 && (
           <LineChart
             series={[{ values: history, color: 'var(--read)', label: 'loss' }]}
             height={120}
-            yLabel="wrongness over nudges"
-            xLabel="nudges →"
+            yLabel={t.basics.chartY}
+            xLabel={t.basics.chartX}
           />
         )}
-        <p className="muted small">
-          That is the whole idea of training. A real LLM does exactly this with billions of dials and trillions of
-          examples.
-        </p>
+        <p className="muted small">{t.basics.dialsOutro}</p>
       </div>
     </div>
   )
@@ -347,40 +280,34 @@ function Knob({ value, onChange, label }: { value: number; onChange: (v: number)
 
 // ---------------------------------------------------------------- scale
 const SCALE = [
-  { name: 'Three-dial model', params: 3 },
-  { name: 'Our tiny LLM', params: PARAM_COUNT },
-  { name: 'GPT-2 (2019)', params: 1.5e9 },
-  { name: 'GPT-3 (2020)', params: 175e9 },
+  { id: 'three', params: 3 },
+  { id: 'ours', params: PARAM_COUNT },
+  { id: 'GPT-2 (2019)', params: 1.5e9 },
+  { id: 'GPT-3 (2020)', params: 175e9 },
 ]
 
 function ScaleChart() {
+  const { lang, t } = useI18n()
+  const name = (id: string) => (id === 'three' ? t.basics.scaleThree : id === 'ours' ? t.basics.scaleOurs : id)
   const max = Math.log10(SCALE.at(-1)!.params)
   return (
     <div className="scale card">
-      <p className="label">Number of dials (parameters). Each grid line is 10× more than the one before.</p>
+      <p className="label">{t.basics.scaleLabel}</p>
       <ul className="scale-bars">
         {SCALE.map((s) => (
-          <li key={s.name}>
-            <span className="scale-name">{s.name}</span>
+          <li key={s.id}>
+            <span className="scale-name">{name(s.id)}</span>
             <span className="scale-track">
               {Array.from({ length: Math.ceil(max) }).map((_, i) => (
                 <span key={i} className="scale-grid" style={{ left: `${((i + 1) / max) * 100}%` }} />
               ))}
               <span className="scale-fill" style={{ width: `${Math.max(1.5, (Math.log10(s.params) / max) * 100)}%` }} />
             </span>
-            <span className="scale-num num">{s.params.toLocaleString('en')}</span>
+            <span className="scale-num num">{fmtNum(s.params, lang)}</span>
           </li>
         ))}
       </ul>
-      <p className="muted small">
-        Newer frontier models (GPT-4 and later, Claude, Gemini) don’t publish their sizes; public estimates run from
-        hundreds of billions to trillions of dials. The recipe is the one you can play with in this app:{' '}
-        <Term id="token" tech={false}>
-          pieces
-        </Term>{' '}
-        → <Term id="embedding" tech={false}>meaning numbers</Term> → <Term id="layer" tech={false}>floors</Term> →{' '}
-        <Term id="logits" tech={false}>scores</Term> → <Term id="sampling" tech={false}>pick</Term>.
-      </p>
+      <p className="muted small">{t.basics.scaleOutro()}</p>
     </div>
   )
 }

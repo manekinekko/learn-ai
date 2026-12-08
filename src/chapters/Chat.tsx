@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { goTo } from '../App'
 import { Term } from '../components/Term'
 import { Bars, Tile } from '../components/viz'
+import { useI18n } from '../i18n'
 import { ANIMAL_NAMES, CHATS, chatTemplate, SAMPLE_QUESTIONS, STORIES, SYSTEM_PROMPTS, type SystemStyle } from '../model/corpus'
 import { generate } from '../model/generate'
 import type { Params } from '../model/model'
@@ -30,6 +31,7 @@ const answerText = (ids: number[]) =>
   ).trim()
 
 export function ChatChapter() {
+  const { t } = useI18n()
   const [style, setStyle] = useState<SystemStyle>('full')
   const [question, setQuestion] = useState(SAMPLE_QUESTIONS[0])
   const prompt = chatTemplate(SYSTEM_PROMPTS[style], question)
@@ -37,22 +39,15 @@ export function ChatChapter() {
   return (
     <div className="page chat">
       <section className="c-hero">
-        <h1>How chat assistants are made</h1>
-        <p className="lede">
-          ChatGPT, Claude, Gemini and Copilot are the same next-piece guesser you met on the board, plus two
-          ingredients: the conversation is <b>formatted as one long text</b>, and the model gets <b>extra training</b> to
-          play the assistant’s part. Here is each ingredient, live.
-        </p>
+        <h1>{t.chat.title}</h1>
+        <p className="lede">{t.chat.lede()}</p>
       </section>
 
       <section className="c-section">
         <header className="c-head">
           <div>
-            <h2>The chat is secretly one long text</h2>
-            <p className="muted">
-              Bubbles are for humans. Before the model sees anything, the app glues the conversation into a single text
-              using a <Term id="chatTemplate">script format</Term> with <Term id="specialToken">stage directions</Term>.
-            </p>
+            <h2>{t.chat.templateTitle}</h2>
+            <p className="muted">{t.chat.templateIntro()}</p>
           </div>
         </header>
         <QuestionPicker style={style} setStyle={setStyle} question={question} setQuestion={setQuestion} />
@@ -62,13 +57,8 @@ export function ChatChapter() {
       <section className="c-section">
         <header className="c-head">
           <div>
-            <h2>Same brain, different upbringing</h2>
-            <p className="muted">
-              Both models share the same blueprint. The <Term id="baseModel">raw text-continuer</Term> only read
-              stories. The chat model then studied {CHATS.length} example conversations (
-              <Term id="sft">learning to be an assistant</Term>). Both get the exact text above. Change the question or
-              the instructions and watch the replies change.
-            </p>
+            <h2>{t.chat.versusTitle}</h2>
+            <p className="muted">{t.chat.versusIntro(CHATS.length)}</p>
           </div>
         </header>
         <BaseVsChat prompt={prompt} />
@@ -77,8 +67,8 @@ export function ChatChapter() {
       <section className="c-section">
         <header className="c-head">
           <div>
-            <h2>Three stages of training</h2>
-            <p className="muted">Every modern chat assistant is trained in roughly these three stages.</p>
+            <h2>{t.chat.stagesTitle}</h2>
+            <p className="muted">{t.chat.stagesIntro}</p>
           </div>
         </header>
         <Stages />
@@ -87,11 +77,8 @@ export function ChatChapter() {
       <section className="c-section">
         <header className="c-head">
           <div>
-            <h2>Teach it your taste: preference tuning, live</h2>
-            <p className="muted">
-              Stage 3 in action. The model shows two answers, you pick the one you prefer, and the model is nudged
-              towards it with <Term id="preference">DPO</Term>, a method used on real chat models.
-            </p>
+            <h2>{t.chat.prefTitle}</h2>
+            <p className="muted">{t.chat.prefIntro()}</p>
           </div>
         </header>
         <PreferenceLab />
@@ -100,56 +87,35 @@ export function ChatChapter() {
       <section className="c-section">
         <header className="c-head">
           <div>
-            <h2>What big assistants add on top</h2>
-            <p className="muted">
-              Everything above works the same way at scale. Frontier assistants add a few more layers, all built from
-              the same next-piece game.
-            </p>
+            <h2>{t.chat.extrasTitle}</h2>
+            <p className="muted">{t.chat.extrasIntro}</p>
           </div>
         </header>
         <ul className="extras">
           <li>
-            <h3>Far more of everything</h3>
-            <p>
-              Trillions of training pieces instead of {STORIES.length} sentences, many more <Term id="layer">floors</Term>,
-              and a <Term id="context">short-term memory</Term> of hundreds of thousands of pieces, so whole books fit in
-              one conversation.
-            </p>
+            <h3>{t.chat.extras.scale.title}</h3>
+            <p>{t.chat.extras.scale.body(STORIES.length)}</p>
           </li>
           <li>
-            <h3>Thinking before answering</h3>
-            <p>
-              “Reasoning” models first write scratch notes, then the answer. The notes are ordinary pieces, generated lap
-              by lap; they simply give the model more laps to work things out.
-            </p>
+            <h3>{t.chat.extras.reasoning.title}</h3>
+            <p>{t.chat.extras.reasoning.body()}</p>
           </li>
           <li>
-            <h3>Using tools</h3>
-            <p>
-              To search the web or run code, the model writes a specially formatted request in its reply. The app runs
-              it, pastes the result back into the text, and the model continues from there.
-            </p>
+            <h3>{t.chat.extras.tools.title}</h3>
+            <p>{t.chat.extras.tools.body()}</p>
           </li>
           <li>
-            <h3>Pictures and sound</h3>
-            <p>
-              Images and audio are cut into patches, turned into <Term id="embedding">meaning numbers</Term> too, and
-              placed in the same stream as the text pieces.
-            </p>
+            <h3>{t.chat.extras.media.title}</h3>
+            <p>{t.chat.extras.media.body()}</p>
           </li>
           <li>
-            <h3>Safety training</h3>
-            <p>
-              More <Term id="preference">preference tuning</Term> and rules in the{' '}
-              <Term id="systemPrompt">behind-the-scenes instructions</Term> teach the model to refuse harmful requests
-              and admit uncertainty. It is still only shifting chances, which is why{' '}
-              <Term id="hallucination">confident nonsense</Term> can still happen.
-            </p>
+            <h3>{t.chat.extras.safety.title}</h3>
+            <p>{t.chat.extras.safety.body()}</p>
           </li>
         </ul>
         <div className="b-next">
           <button className="btn primary" onClick={() => goTo('train')}>
-            Train a model yourself <ArrowRight />
+            {t.chat.trainCta} <ArrowRight />
           </button>
         </div>
       </section>
@@ -168,13 +134,12 @@ function QuestionPicker({
   question: string
   setQuestion: (q: string) => void
 }) {
+  const { lang, t } = useI18n()
   return (
     <div className="picker card">
       <div className="picker-field">
-        <span className="label">
-          <Term id="systemPrompt">Behind-the-scenes instructions</Term>, written by the app maker
-        </span>
-        <div className="segmented" role="group" aria-label="System prompt">
+        <span className="label">{t.chat.sysLabel()}</span>
+        <div className="segmented" role="group" aria-label={t.chat.sysAria}>
           {(Object.keys(SYSTEM_PROMPTS) as SystemStyle[]).map((s) => (
             <button key={s} type="button" aria-pressed={style === s} onClick={() => setStyle(s)}>
               “{SYSTEM_PROMPTS[s]}”
@@ -183,10 +148,10 @@ function QuestionPicker({
         </div>
       </div>
       <label className="picker-field">
-        <span className="label">Your question</span>
+        <span className="label">{t.chat.yourQuestion}</span>
         <select value={question} onChange={(e) => setQuestion(e.target.value)}>
           {ANIMAL_NAMES.map((a) => (
-            <optgroup key={a} label={a}>
+            <optgroup key={a} label={t.chat.animals[a]}>
               {SAMPLE_QUESTIONS.filter((q) => q.includes(` ${a} `)).map((q) => (
                 <option key={q} value={q}>
                   {q}
@@ -196,21 +161,23 @@ function QuestionPicker({
           ))}
         </select>
       </label>
+      {lang !== 'en' && <p className="muted small picker-note">{t.common.englishOnly}</p>}
     </div>
   )
 }
 
 function TemplateView({ prompt, style, question }: { prompt: string; style: SystemStyle; question: string }) {
+  const { t } = useI18n()
   const { tokens } = encode(TOKENIZER, prompt)
   return (
     <div className="template">
       <div className="bubbles card">
-        <p className="label">What you see</p>
+        <p className="label">{t.chat.whatYouSee}</p>
         <div className="bubble-sys">
-          <MessageSquare /> App instructions: “{SYSTEM_PROMPTS[style]}”
+          <MessageSquare /> {t.chat.appInstructions(SYSTEM_PROMPTS[style])}
         </div>
         <div className="bubble-user">{question}</div>
-        <div className="bubble-bot typing" aria-label="assistant is typing">
+        <div className="bubble-bot typing" aria-label={t.chat.typingAria}>
           <span />
           <span />
           <span />
@@ -218,23 +185,21 @@ function TemplateView({ prompt, style, question }: { prompt: string; style: Syst
       </div>
       <ArrowRight className="template-arrow" aria-hidden />
       <div className="flat card">
-        <p className="label">What the model sees: {tokens.length} pieces</p>
+        <p className="label">{t.chat.modelSees(tokens.length)}</p>
         <div className="flat-tiles">
           {tokens.map((t, i) => (
             <Tile key={i} text={t.text} id={t.id} />
           ))}
           <span className="flat-q">?</span>
         </div>
-        <p className="muted small">
-          The model’s only job: continue this text. Whatever it writes after <code>&lt;bot&gt;</code> becomes the reply,
-          and the app stops as soon as it writes <code>&lt;end&gt;</code>.
-        </p>
+        <p className="muted small">{t.chat.continueNote()}</p>
       </div>
     </div>
   )
 }
 
 function BaseVsChat({ prompt }: { prompt: string }) {
+  const { t } = useI18n()
   const { models } = useModels()
   const [run, setRun] = useState(0)
   const results = useMemo(() => {
@@ -247,16 +212,17 @@ function BaseVsChat({ prompt }: { prompt: string }) {
   return (
     <div className="versus">
       {results.map((r) => (
-        <Reply key={`${r.id}-${run}-${prompt}`} label={r.id === 'base' ? 'Base model' : 'Chat model'} ids={r.out} kind={r.id} />
+        <Reply key={`${r.id}-${run}-${prompt}`} label={t.common.models[r.id]} ids={r.out} kind={r.id} />
       ))}
       <button className="btn" onClick={() => setRun((x) => x + 1)}>
-        <RotateCcw /> Replay
+        <RotateCcw /> {t.chat.replay}
       </button>
     </div>
   )
 }
 
 function Reply({ label, ids, kind }: { label: string; ids: number[]; kind: 'base' | 'chat' }) {
+  const { t } = useI18n()
   const shown = useStream(ids)
   const done = shown.length === ids.length
   const stopped = ids.at(-1) === END
@@ -265,7 +231,7 @@ function Reply({ label, ids, kind }: { label: string; ids: number[]; kind: 'base
       <p className="reply-head">
         <b>{label}</b>
         <span className="muted small">
-          {kind === 'base' ? 'pre-trained on stories only' : 'pre-trained, then fine-tuned on chats'}
+          {kind === 'base' ? t.chat.baseSub : t.chat.chatSub}
         </span>
       </p>
       <div className="reply-tiles" aria-live="polite">
@@ -278,13 +244,10 @@ function Reply({ label, ids, kind }: { label: string; ids: number[]; kind: 'base
         <p className={`reply-verdict ${stopped ? 'ok' : ''}`}>
           {stopped ? (
             <>
-              <ThumbsUp /> Answered, then wrote <code>&lt;end&gt;</code>, so the app stopped.
+              <ThumbsUp /> {t.chat.answered()}
             </>
           ) : (
-            <>
-              It never learned the chat format, so it continues the text like a story and never says it is done. The app
-              cut it off after {ids.length} pieces.
-            </>
+            <>{t.chat.cutOff(ids.length)}</>
           )}
         </p>
       )}
@@ -293,6 +256,8 @@ function Reply({ label, ids, kind }: { label: string; ids: number[]; kind: 'base
 }
 
 function Stages() {
+  const { t } = useI18n()
+  const st = t.chat.stages
   const sft = CHATS[1]
   const ex = chatExample(sft.prompt, sft.answer)
   return (
@@ -300,25 +265,18 @@ function Stages() {
       <li className="tstage">
         <span className="tstage-num">1</span>
         <h3>
-          <Term id="pretraining">Reading everything</Term>
+          <Term id="pretraining">{st.preTerm}</Term>
         </h3>
-        <p>Guess the next piece of ordinary text, over and over. The model learns words, grammar and facts.</p>
-        <p className="tstage-data">
-          <b>Ours:</b> {STORIES.length} pet sentences, like “{STORIES[0]}”
-        </p>
-        <p className="tstage-data">
-          <b>Real:</b> trillions of pieces of web pages, books and code, for weeks on thousands of GPUs.
-        </p>
+        <p>{st.preBody}</p>
+        <p className="tstage-data">{st.preOurs(STORIES.length, STORIES[0])}</p>
+        <p className="tstage-data">{st.preReal()}</p>
       </li>
       <li className="tstage">
         <span className="tstage-num">2</span>
         <h3>
-          <Term id="sft">Learning to be an assistant</Term>
+          <Term id="sft">{st.sftTerm}</Term>
         </h3>
-        <p>
-          Same training, but on example conversations, and <Term id="lossMask">only the answer is graded</Term>{' '}
-          (highlighted):
-        </p>
+        <p>{st.sftBody()}</p>
         <div className="mask-row">
           {ex.ids.slice(1).map((id, i) => (
             <span key={i} className={`mask-tok ${ex.weights[i] ? 'graded' : ''}`}>
@@ -326,29 +284,23 @@ function Stages() {
             </span>
           ))}
         </div>
-        <p className="tstage-data">
-          <b>Ours:</b> {CHATS.length} conversations. <b>Real:</b> hundreds of thousands or more, many written or checked
-          by people.
-        </p>
+        <p className="tstage-data">{st.sftData(CHATS.length)}</p>
       </li>
       <li className="tstage">
         <span className="tstage-num">3</span>
         <h3>
-          <Term id="preference">Learning what people prefer</Term>
+          <Term id="preference">{st.prefTerm}</Term>
         </h3>
-        <p>
-          People compare two answers and pick the better one. The model is nudged toward the winners, measured against a{' '}
-          <Term id="referenceModel">frozen “before” copy</Term> so it doesn’t drift too far.
-        </p>
-        <p className="tstage-data">
-          <b>Ours:</b> your clicks, just below. <b>Real:</b> very large numbers of comparisons (RLHF, DPO and similar).
-        </p>
+        <p>{st.prefBody()}</p>
+        <p className="tstage-data">{st.prefData()}</p>
       </li>
     </ol>
   )
 }
 
 function PreferenceLab() {
+  const { t } = useI18n()
+  const tp = t.chat.pref
   const { models } = useModels()
   const chatParams = models.chat!.params
   const [question, setQuestion] = useState('where did the cat sleep?')
@@ -406,7 +358,7 @@ function PreferenceLab() {
     <div className="pref">
       <div className="pref-pick card">
         <label className="picker-field">
-          <span className="label">Question</span>
+          <span className="label">{tp.question}</span>
           <select
             value={question}
             onChange={(e) => {
@@ -419,7 +371,7 @@ function PreferenceLab() {
             ))}
           </select>
         </label>
-        <p className="label">Which answer do you prefer? Try picking the “wrong” one to see how far people can steer a model.</p>
+        <p className="label">{tp.which}</p>
         <div className="pref-options">
           {[a, b].map((ans, i) => (
             <button key={ans} className={`pref-option ${chosen === ans ? 'chosen' : ''}`} onClick={() => pickAnswer(ans)}>
@@ -430,29 +382,28 @@ function PreferenceLab() {
         </div>
         {chosen && (
           <p className="small" aria-live="polite">
-            Nudging: step <b className="num">{step}</b> of 16. Each step makes your pick more likely and the other less
-            likely, compared with the frozen copy.
+            {tp.nudging(step)}
           </p>
         )}
         <button className="btn small" onClick={reset} disabled={!tuned}>
-          <RotateCcw /> Undo tuning
+          <RotateCcw /> {tp.undo}
         </button>
       </div>
       <div className="pref-result card">
-        <p className="label">Chance the model writes each exact answer</p>
+        <p className="label">{tp.chanceLabel}</p>
         <Bars
           items={[
-            { key: 'a0', label: 'A before', value: before[0], muted: true },
-            { key: 'a1', label: 'A now', value: now[0], highlight: chosen === a },
-            { key: 'b0', label: 'B before', value: before[1], muted: true },
-            { key: 'b1', label: 'B now', value: now[1], highlight: chosen === b },
+            { key: 'a0', label: tp.aBefore, value: before[0], muted: true },
+            { key: 'a1', label: tp.aNow, value: now[0], highlight: chosen === a },
+            { key: 'b0', label: tp.bBefore, value: before[1], muted: true },
+            { key: 'b1', label: tp.bNow, value: now[1], highlight: chosen === b },
           ]}
           max={1}
           color="var(--attend)"
         />
         <div className="pref-now">
           <span className="label">
-            <Sparkles /> Ask it now and it answers:
+            <Sparkles /> {tp.askNow}
           </span>
           <p className="pref-answer">{nowAnswer}</p>
         </div>

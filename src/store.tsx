@@ -6,9 +6,9 @@ import chatJson from './model/pretrained/chat.json'
 
 export type ModelId = 'base' | 'chat' | 'yours'
 
+// Display names live in the i18n dictionary (`t.store[id]`).
 export interface LoadedModel {
   id: ModelId
-  name: string
   params: Params
   losses: number[]
 }
@@ -21,10 +21,10 @@ interface Pretrained {
   params: Record<string, number[][]>
 }
 
-function load(id: ModelId, name: string, json: Pretrained): LoadedModel {
+function load(id: ModelId, json: Pretrained): LoadedModel {
   if (json.vocab.join('|') !== TOKENIZER.vocab.join('|'))
     throw new Error('Tokenizer changed: run `npm run pretrain` again.')
-  return { id, name, params: deserialize(json.params), losses: json.losses }
+  return { id, params: deserialize(json.params), losses: json.losses }
 }
 
 interface Store {
@@ -34,9 +34,9 @@ interface Store {
 
 const Ctx = createContext<Store | null>(null)
 
-const BASE = load('base', 'Base model (pre-trained on stories)', baseJson as Pretrained)
+const BASE = load('base', baseJson as Pretrained)
 // eslint-disable-next-line react-refresh/only-export-components
-const CHAT = load('chat', 'Chat model (fine-tuned to answer)', chatJson as Pretrained)
+const CHAT = load('chat', chatJson as Pretrained)
 
 export const PARAM_COUNT = countParams(BASE.params)
 
@@ -45,7 +45,7 @@ export function ModelProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Store>(
     () => ({
       models: { base: BASE, chat: CHAT, ...(yours ? { yours } : {}) },
-      setYours: (m) => setYoursState(m ? { id: 'yours', name: 'Your model (trained in this tab)', ...m } : null),
+      setYours: (m) => setYoursState(m ? { id: 'yours', ...m } : null),
     }),
     [yours],
   )

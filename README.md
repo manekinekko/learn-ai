@@ -60,7 +60,8 @@ Manual deploy from your machine: `npx wrangler login && npm run deploy`. Project
 src/model/        the LLM: tokenizer, autograd, transformer, training, generation
 src/chapters/     the six chapters (play/ holds the board)
 src/components/   glossary terms and shared visualisations
-src/glossary.ts   every term, explained in plain language
+src/glossary.ts   the list of glossary term ids
+src/i18n/         every UI string, per language (en.tsx is the source; fr, es, de mirror it)
 scripts/          pretrain.ts builds src/model/pretrained/*.json
 ```
 
@@ -69,7 +70,7 @@ scripts/          pretrain.ts builds src/model/pretrained/*.json
 Ideas, translations and corrections are welcome. Two rules keep the app honest:
 
 1. Every number shown must be computed by the real model, never faked.
-2. Every technical term must have a plain-language explanation in `src/glossary.ts`.
+2. Every technical term must have a plain-language explanation in the `glossary` section of `src/i18n/en.tsx` (and each translation), with its id listed in `src/glossary.ts`.
 
 ## Author
 

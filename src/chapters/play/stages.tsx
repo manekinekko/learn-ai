@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Term } from '../../components/Term'
 import { Bars, fmt, Heatmap, maxAbs, pct, Tile, valueColor, VectorStrip } from '../../components/viz'
 import type { TermId } from '../../glossary'
+import { useI18n, type Messages } from '../../i18n'
 import type { SampleSettings } from '../../model/generate'
 import { logitLens, topN, type PosRecord } from '../../model/inspect'
 import { pca2 } from '../../model/pca'
@@ -13,17 +14,20 @@ import { wheelOrder } from './Play'
 
 export type Phase = 'read' | 'attend' | 'think' | 'choose'
 
-export const STAGES: { id: string; short: string; tech: string; phase: Phase }[] = [
-  { id: 'prompt', short: 'Your text', tech: 'prompt', phase: 'read' },
-  { id: 'tokens', short: 'Cut into pieces', tech: 'tokenizer', phase: 'read' },
-  { id: 'embed', short: 'Pieces → numbers', tech: 'embedding', phase: 'read' },
-  { id: 'attention', short: 'Look back', tech: 'attention', phase: 'attend' },
-  { id: 'ffn', short: 'Think', tech: 'feed-forward', phase: 'think' },
-  { id: 'layers', short: 'Repeat floors', tech: 'layers', phase: 'think' },
-  { id: 'logits', short: 'Score every piece', tech: 'logits', phase: 'choose' },
-  { id: 'softmax', short: 'Scores → chances', tech: 'softmax', phase: 'choose' },
-  { id: 'sample', short: 'Spin & pick', tech: 'sampling', phase: 'choose' },
-  { id: 'append', short: 'Add it, go again', tech: 'autoregression', phase: 'read' },
+export type StageId = keyof Messages['play']['stageNames']
+
+/** The board squares. Plain names come from `t.play.stageNames[id]`; `tech` stays English. */
+export const STAGES: { id: StageId; tech: string; phase: Phase }[] = [
+  { id: 'prompt', tech: 'prompt', phase: 'read' },
+  { id: 'tokens', tech: 'tokenizer', phase: 'read' },
+  { id: 'embed', tech: 'embedding', phase: 'read' },
+  { id: 'attention', tech: 'attention', phase: 'attend' },
+  { id: 'ffn', tech: 'feed-forward', phase: 'think' },
+  { id: 'layers', tech: 'layers', phase: 'think' },
+  { id: 'logits', tech: 'logits', phase: 'choose' },
+  { id: 'softmax', tech: 'softmax', phase: 'choose' },
+  { id: 'sample', tech: 'sampling', phase: 'choose' },
+  { id: 'append', tech: 'autoregression', phase: 'read' },
 ]
 
 export interface Lap {
@@ -66,6 +70,7 @@ function Card({
   children: ReactNode
   real?: ReactNode
 }) {
+  const { t } = useI18n()
   return (
     <aside className="chance">
       <div className="chance-head">
@@ -78,7 +83,7 @@ function Card({
       <div className="chance-body">{children}</div>
       {real && (
         <p className="chance-real">
-          <b>In GPT, Claude, Gemini…</b> {real}
+          <b>{t.stages.inReal}</b> {real}
         </p>
       )}
     </aside>
@@ -86,46 +91,35 @@ function Card({
 }
 
 export function StagePanel(props: PanelProps) {
+  const { t } = useI18n()
   const { stage } = props
   const phase = STAGES[stage].phase
   const Panel = [PromptStage, TokenStage, EmbedStage, AttentionStage, FfnStage, LayersStage, LogitStage, SoftmaxStage, SampleStage, AppendStage][stage]
   return (
-    <section className={`stage phase-${phase}`} key={stage} aria-label={`Square ${stage + 1}: ${STAGES[stage].short}`}>
+    <section className={`stage phase-${phase}`} key={stage} aria-label={t.stages.squareAria(stage + 1, t.play.stageNames[STAGES[stage].id])}>
       <Panel {...props} />
     </section>
   )
 }
 
-const DecodeNote = ({ lap }: { lap: Lap }) =>
-  lap.prefill ? null : (
-    <p className="decode-note">
-      Lap {lap.number}: only the <b>newest</b> piece is processed. Earlier pieces were already worked out in
-      previous laps and are reused from the <Term id="kvCache">memory of earlier work</Term>. Faded rows are reused.
-    </p>
-  )
+function DecodeNote({ lap }: { lap: Lap }) {
+  const { t } = useI18n()
+  return lap.prefill ? null : <p className="decode-note">{t.stages.decodeNote(lap.number)}</p>
+}
 
 // ---------------------------------------------------------------- 1 prompt
 function PromptStage({ lap, model }: PanelProps) {
+  const { t } = useI18n()
+  const s = t.stages.prompt
   const text = lap.tokens.map((t) => t.text).join('').replaceAll(SPACE, ' ')
   const isChat = text.includes('<bot>')
   return (
     <>
-      <Card
-        n={1}
-        title="Your text goes in"
-        term="llm"
-        real="exactly the same: the model receives text and returns scores for the next piece. Nothing else."
-      >
-        <p>
-          A language model only ever does <b>one</b> thing: look at some text and guess which piece comes next.
-        </p>
-        <p>
-          To write a whole reply it plays this board once per piece, adding each guess to the text and starting over.
-          That loop is called <Term id="autoregressive">one piece at a time, on repeat</Term>.
-        </p>
+      <Card n={1} title={s.title} term="llm" real={s.real}>
+        {s.body()}
       </Card>
       <div className="viz">
-        <p className="label">What {model.name.toLowerCase().replace(/ \(.*/, '')} receives · lap {lap.number}</p>
+        <p className="label">{s.receives(t.common.modelsInSentence[model.id], lap.number)}</p>
         <div className="bubble">
           {isChat
             ? text.split(/(<sys>|<user>|<bot>|<end>)/).map((part, i) =>
@@ -142,24 +136,17 @@ function PromptStage({ lap, model }: PanelProps) {
           <span className="bubble-q">?</span>
         </div>
         {isChat && (
-          <p className="muted small">
-            This is a chat: the app flattened it into one text using a <Term id="chatTemplate">script format</Term>.
-            The dark tiles are <Term id="specialToken">stage directions</Term>. The model simply continues the text after{' '}
-            <code>&lt;bot&gt;</code>.
-          </p>
+          <p className="muted small">{s.chatNote()}</p>
         )}
         <div className="loop-diagram" aria-hidden>
-          {['text', 'guess next piece', 'add it', 'repeat'].map((s, i) => (
-            <span key={s} className="loop-step">
-              <b>{i + 1}</b> {s}
+          {s.loop.map((step, i) => (
+            <span key={i} className="loop-step">
+              <b>{i + 1}</b> {step}
             </span>
           ))}
         </div>
         {lap.dropped.length > 0 && (
-          <p className="warn">
-            Removed characters this tiny tokenizer cannot read: <b>{[...new Set(lap.dropped)].join(' ')}</b>. Real
-            tokenizers work on raw bytes, so they can read anything.
-          </p>
+          <p className="warn">{s.dropped([...new Set(lap.dropped)].join(' '))}</p>
         )}
       </div>
     </>
@@ -168,6 +155,8 @@ function PromptStage({ lap, model }: PanelProps) {
 
 // ---------------------------------------------------------------- 2 tokens
 function TokenStage({ lap }: PanelProps) {
+  const { t } = useI18n()
+  const s = t.stages.tokens
   const [focus, setFocus] = useState<number | null>(null)
   const visible = lap.records
   const used = new Set(visible.map((r) => r.id))
@@ -182,25 +171,12 @@ function TokenStage({ lap }: PanelProps) {
   }, [focus, lap.tokens])
   return (
     <>
-      <Card
-        n={2}
-        title="Cut the text into pieces"
-        term="tokenizer"
-        real="use the same idea (BPE) with 50,000–250,000 pieces learned from bytes, so they can read any language, emoji or code."
-      >
-        <p>
-          The model cannot read letters. A <Term id="tokenizer">text splitter</Term> cuts the text into{' '}
-          <Term id="token">pieces</Term> and replaces each one with its number in the{' '}
-          <Term id="vocabulary">dictionary of pieces</Term>.
-        </p>
-        <p>
-          The dictionary was built with <Term id="bpe">glue-the-common-pairs</Term>: start from single letters, glue
-          the most frequent pair, repeat. Common words end up as one piece; rare words get spelled out.
-        </p>
+      <Card n={2} title={s.title} term="tokenizer" real={s.real}>
+        {s.body()}
       </Card>
       <div className="viz">
         <DecodeNote lap={lap} />
-        <p className="label">Pieces and their ID numbers · click one to see how it was glued together</p>
+        <p className="label">{s.label}</p>
         <div className="tile-row">
           {visible.map((r, i) => (
             <Tile
@@ -214,22 +190,20 @@ function TokenStage({ lap }: PanelProps) {
         </div>
         {wordSteps && (
           <div className="bpe">
-            <p className="label">
-              How “{showToken(wordSteps.at(-1)!.pieces.join(''))}” is built, merge by merge
-            </p>
+            <p className="label">{s.built(showToken(wordSteps.at(-1)!.pieces.join('')))}</p>
             <ol className="bpe-steps">
-              {wordSteps.map((s, i) => (
+              {wordSteps.map((st, i) => (
                 <li key={i}>
                   <span className="bpe-pieces">
-                    {s.pieces.map((p, j) => (
+                    {st.pieces.map((p, j) => (
                       <span key={j} className="bpe-piece">
                         {showToken(p)}
                       </span>
                     ))}
                   </span>
-                  {s.merge && (
+                  {st.merge && (
                     <span className="muted small">
-                      glued “{showToken(s.merge.a)}”+“{showToken(s.merge.b)}” (seen {s.merge.count}× in training text)
+                      {s.glued(showToken(st.merge.a), showToken(st.merge.b), st.merge.count)}
                     </span>
                   )}
                 </li>
@@ -238,16 +212,11 @@ function TokenStage({ lap }: PanelProps) {
           </div>
         )}
         {focusWord === null && (
-          <p className="muted small">
-            The <b>·</b> marks “a new word starts here” (the space is part of the piece). Try a word the model never
-            saw, like “hamster”, in the prompt box: it gets split into smaller pieces.
-          </p>
+          <p className="muted small">{s.hint()}</p>
         )}
         <details className="shelf">
           <summary>
-            <span>
-            The whole dictionary: <b className="num">{TOKENIZER.vocab.length}</b> pieces (highlighted = in your text)
-          </span>
+            <span>{s.shelf(TOKENIZER.vocab.length)}</span>
           </summary>
           <div className="shelf-tiles">
             {TOKENIZER.vocab.map((v, i) => (
@@ -264,6 +233,8 @@ function TokenStage({ lap }: PanelProps) {
 
 // ---------------------------------------------------------------- 3 embedding
 function EmbedStage({ lap, model }: PanelProps) {
+  const { t } = useI18n()
+  const s = t.stages.embed
   const table = model.params.tok_emb
   const m = maxAbs(Array.from(table.data))
   const points = useMemo(() => {
@@ -279,26 +250,12 @@ function EmbedStage({ lap, model }: PanelProps) {
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
   return (
     <>
-      <Card
-        n={3}
-        title="Swap each piece for its meaning numbers"
-        term="embedding"
-        real={`the same lookup, but with thousands of numbers per piece (GPT-3: 12,288). Ours uses ${CFG.dModel}.`}
-      >
-        <p>
-          Every piece in the dictionary owns a row of {CFG.dModel} learned numbers, its{' '}
-          <Term id="embedding">meaning numbers</Term>. The model simply looks up the row for each piece.
-        </p>
-        <p>
-          Nobody wrote these numbers by hand. Training nudged them until pieces used the same way got similar rows.
-          That is why animals cluster together on the map.
-        </p>
+      <Card n={3} title={s.title} term="embedding" real={s.real(CFG.dModel)}>
+        {s.body(CFG.dModel)}
       </Card>
       <div className="viz">
         <DecodeNote lap={lap} />
-        <p className="label">
-          Each piece becomes a <Term id="vector">list of {CFG.dModel} numbers</Term> · magenta = positive, teal = negative
-        </p>
+        <p className="label">{s.label(CFG.dModel)}</p>
         <div className="vec-list">
           {lap.records.map((r, i) => (
             <div key={i} className={`vec-row ${!lap.prefill && i < lap.records.length - 1 ? 'ghost' : ''}`}>
@@ -308,8 +265,8 @@ function EmbedStage({ lap, model }: PanelProps) {
           ))}
         </div>
         <div className="meaning-map">
-          <p className="label">The meaning map: every story word, squashed from {CFG.dModel} numbers down to 2 for drawing</p>
-          <svg viewBox="-10 -10 620 300" role="img" aria-label="2D map of word embeddings">
+          <p className="label">{s.mapLabel(CFG.dModel)}</p>
+          <svg viewBox="-10 -10 620 300" role="img" aria-label={s.mapAria}>
             {points.map((p) => {
               const x = ((p.x - x0) / (x1 - x0 || 1)) * 560 + 20
               const y = ((p.y - y0) / (y1 - y0 || 1)) * 250 + 15
@@ -332,6 +289,8 @@ function EmbedStage({ lap, model }: PanelProps) {
 
 // ---------------------------------------------------------------- 4 attention
 function AttentionStage({ lap }: PanelProps) {
+  const { t } = useI18n()
+  const s = t.stages.attention
   const [layer, setLayer] = useState(0)
   const [head, setHead] = useState(0)
   const [focus, setFocus] = useState(lap.records.length - 1)
@@ -356,58 +315,30 @@ function AttentionStage({ lap }: PanelProps) {
   const top = topN(weights, 1)[0]
   return (
     <>
-      <Card
-        n={4}
-        title="Look back at the important pieces"
-        term="attention"
-        real="the same steps, but with dozens of parallel lookers per floor (GPT-3: 96) and 30–130 floors."
-      >
-        <p>
-          Each piece asks: “which earlier pieces matter for me?” It sends out a{' '}
-          <Term id="qkv">question (query)</Term>, compares it with every earlier piece’s label (key), and mixes in the
-          content (value) of the best matches.
-        </p>
-        <ol className="substeps">
-          <li>
-            <Term id="norm">Level the numbers</Term> first.
-          </li>
-          <li>
-            <Term id="position">Add word order</Term> by rotating query and key.
-          </li>
-          <li>
-            Score each pair, <Term id="causalMask">never peeking ahead</Term>.
-          </li>
-          <li>
-            <Term id="softmax">Turn scores into shares</Term> that add up to 100%.
-          </li>
-          <li>
-            Mix the contents and <Term id="residual">add them to the running notes</Term>.
-          </li>
-        </ol>
+      <Card n={4} title={s.title} term="attention" real={s.real}>
+        {s.body()}
       </Card>
       <div className="viz">
         <div className="viz-controls">
-          <div className="segmented" role="group" aria-label="Layer">
+          <div className="segmented" role="group" aria-label={s.layerAria}>
             {[0, 1].map((l) => (
               <button key={l} aria-pressed={layer === l} onClick={() => setLayer(l)}>
-                Floor {l + 1}
+                {t.common.floor(l + 1)}
               </button>
             ))}
           </div>
-          <div className="segmented" role="group" aria-label="Head">
+          <div className="segmented" role="group" aria-label={s.headAria}>
             {[0, 1].map((h) => (
               <button key={h} aria-pressed={head === h} onClick={() => setHead(h)}>
-                Looker {h + 1}
+                {s.looker(h + 1)}
               </button>
             ))}
           </div>
-          <Term id="head">parallel lookers</Term>
+          <Term id="head">{s.headsTerm}</Term>
         </div>
-        <p className="label">
-          Where “{showToken(word(recs[f].id))}” looks · click any piece to change who is looking
-        </p>
+        <p className="label">{s.where(showToken(word(recs[f].id)))}</p>
         <div className="arcs-wrap" ref={wrap}>
-          <svg className="arcs" viewBox={`0 0 ${W} 150`} style={{ width: W }} role="img" aria-label="attention arcs">
+          <svg className="arcs" viewBox={`0 0 ${W} 150`} style={{ width: W }} role="img" aria-label={s.arcsAria}>
             {weights.map((w, j) => {
               if (j === f)
                 return (
@@ -446,18 +377,18 @@ function AttentionStage({ lap }: PanelProps) {
                 text={word(r.id)}
                 state={i === f ? 'focus' : i > f ? 'ghost' : undefined}
                 onClick={() => setFocus(i)}
-                title={i > f ? 'future piece: hidden by the causal mask' : undefined}
+                title={i > f ? s.futureTitle : undefined}
               />
             ))}
           </div>
         </div>
         <p className="insight">
-          “{showToken(word(recs[f].id))}” gives <b>{pct(top.p)}</b> of its attention to “{showToken(word(recs[top.i].id))}”.
-          {f < n - 1 && ' Pieces to the right are hidden: no peeking ahead.'}
+          {s.insight(showToken(word(recs[f].id)), pct(top.p), showToken(word(recs[top.i].id)))}
+          {f < n - 1 && s.noPeek}
         </p>
         <details className="more">
           <summary>
-            <span>See the full table: every piece × every piece (floor {layer + 1}, looker {head + 1})</span>
+            <span>{s.fullTable(layer + 1, head + 1)}</span>
           </summary>
           <Heatmap
             rows={matrix}
@@ -465,24 +396,19 @@ function AttentionStage({ lap }: PanelProps) {
             colLabels={recs.map((r) => showToken(word(r.id)))}
             highlightRow={f}
           />
-          <p className="muted small">
-            Rows = who is looking, columns = who is looked at, numbers = % of attention. Striped cells are the future,
-            blocked by the <Term id="causalMask">no peeking ahead</Term> rule.
-          </p>
+          <p className="muted small">{s.tableNote()}</p>
         </details>
         <details className="more">
           <summary>
-            <span>
-            See the raw match scores for “{showToken(word(recs[f].id))}” (<Term id="qkv" tech={false}>query · key</Term>)
-          </span>
+            <span>{s.rawScores(showToken(word(recs[f].id)))}</span>
           </summary>
           <Bars
             mode="signed"
-            items={recs[f].layers[layer].scores[head].map((s, j) => ({
+            items={recs[f].layers[layer].scores[head].map((score, j) => ({
               key: j,
               label: showToken(word(recs[j].id)),
-              value: s,
-              note: `→ ${pct(weights[j])} after softmax`,
+              value: score,
+              note: s.afterSoftmax(pct(weights[j])),
             }))}
           />
         </details>
@@ -493,6 +419,8 @@ function AttentionStage({ lap }: PanelProps) {
 
 // ---------------------------------------------------------------- 5 feed-forward
 function FfnStage({ lap }: PanelProps) {
+  const { t } = useI18n()
+  const s = t.stages.ffn
   const [layer, setLayer] = useState(0)
   const r = lap.records[lap.records.length - 1]
   const L = r.layers[layer]
@@ -500,42 +428,27 @@ function FfnStage({ lap }: PanelProps) {
   const vm = maxAbs([...L.afterAttn, ...L.afterFfn])
   return (
     <>
-      <Card
-        n={5}
-        title="Think it over"
-        term="ffn"
-        real="this step holds about two thirds of all the dials. GPT-3 has 49,152 neurons per floor; ours has 32."
-      >
-        <p>
-          Now each piece is processed on its own by a small network of {CFG.hidden}{' '}
-          <Term id="neuron">feature detectors</Term>. Each one lights up when it recognises a pattern it learned in
-          training, like “we are inside a bird sentence”.
-        </p>
-        <p>
-          The lit-up neurons write their findings back onto the <Term id="residual">running notes</Term>. A{' '}
-          <em>gate</em> decides how much of each neuron gets through (that is the “GLU” in SwiGLU).
-        </p>
+      <Card n={5} title={s.title} term="ffn" real={s.real}>
+        {s.body(CFG.hidden)}
       </Card>
       <div className="viz">
         <div className="viz-controls">
-          <div className="segmented" role="group" aria-label="Layer">
+          <div className="segmented" role="group" aria-label={t.stages.attention.layerAria}>
             {[0, 1].map((l) => (
               <button key={l} aria-pressed={layer === l} onClick={() => setLayer(l)}>
-                Floor {l + 1}
+                {t.common.floor(l + 1)}
               </button>
             ))}
           </div>
-          <span className="muted small">
-            Showing the last piece, “{showToken(word(r.id))}”, the one whose notes predict the next piece.
-          </span>
+          <span className="muted small">{s.showingLast(showToken(word(r.id)))}</span>
         </div>
-        <p className="label">{CFG.hidden} neurons · size = how strongly each one fires</p>
+        <p className="label">{s.neuronsLabel(CFG.hidden)}</p>
         <div className="neurons">
           {L.hidden.map((v, i) => (
             <span
               key={i}
               className="neuron"
-              title={`neuron ${i + 1}: ${v.toFixed(3)}`}
+              title={s.neuronTitle(i + 1, v.toFixed(3))}
               style={{
                 background: valueColor(v, m),
                 transform: `scale(${0.45 + (Math.abs(v) / (m || 1)) * 0.55})`,
@@ -544,9 +457,9 @@ function FfnStage({ lap }: PanelProps) {
           ))}
         </div>
         <div className="vec-math">
-          <VectorStrip values={L.afterAttn} max={vm} label="notes before" size="lg" />
-          <VectorStrip values={L.ffnOut} max={vm} label="+ findings" size="lg" />
-          <VectorStrip values={L.afterFfn} max={vm} label="= notes after" size="lg" />
+          <VectorStrip values={L.afterAttn} max={vm} label={s.before} size="lg" />
+          <VectorStrip values={L.ffnOut} max={vm} label={s.findings} size="lg" />
+          <VectorStrip values={L.afterFfn} max={vm} label={s.after} size="lg" />
         </div>
       </div>
     </>
@@ -555,37 +468,24 @@ function FfnStage({ lap }: PanelProps) {
 
 // ---------------------------------------------------------------- 6 layers
 function LayersStage({ lap, model }: PanelProps) {
+  const { t } = useI18n()
+  const s = t.stages.layers
   const r = lap.records[lap.records.length - 1]
   const rows = [
-    { label: 'Start: meaning numbers', vec: r.embed },
-    { label: 'Floor 1 · after looking back', vec: r.layers[0].afterAttn },
-    { label: 'Floor 1 · after thinking', vec: r.layers[0].afterFfn },
-    { label: 'Floor 2 · after looking back', vec: r.layers[1].afterAttn },
-    { label: 'Floor 2 · after thinking', vec: r.layers[1].afterFfn },
+    { label: s.rowStart, vec: r.embed },
+    { label: s.rowAfterAttn(1), vec: r.layers[0].afterAttn },
+    { label: s.rowAfterFfn(1), vec: r.layers[0].afterFfn },
+    { label: s.rowAfterAttn(2), vec: r.layers[1].afterAttn },
+    { label: s.rowAfterFfn(2), vec: r.layers[1].afterFfn },
   ]
   const m = maxAbs(rows.flatMap((x) => x.vec))
   return (
     <>
-      <Card
-        n={6}
-        title="Repeat on every floor"
-        term="layer"
-        real="GPT-3 stacks 96 floors; today’s large models use roughly 60–130. Each floor has its own dials."
-      >
-        <p>
-          “Look back” + “think” together make one <Term id="layer">floor of the building</Term>. Models stack identical
-          floors; each one reads the notes left by the floor below and adds more. Ours has {CFG.layers}.
-        </p>
-        <p>
-          Peek at the notes after each step: if we forced a guess right there, what would it be? Watch the guess sharpen
-          as it climbs.
-        </p>
+      <Card n={6} title={s.title} term="layer" real={s.real}>
+        {s.body(CFG.layers)}
       </Card>
       <div className="viz">
-        <p className="label">
-          The <Term id="residual">running notes</Term> for “{showToken(word(r.id))}”, floor by floor, with the guess they
-          would give
-        </p>
+        <p className="label">{s.label(showToken(word(r.id)))}</p>
         <ol className="stack">
           {rows.map((row, i) => {
             const guess = topN(logitLens(model.params, row.vec), 3)
@@ -604,9 +504,7 @@ function LayersStage({ lap, model }: PanelProps) {
             )
           })}
         </ol>
-        <p className="muted small">
-          This peeking trick is called the “logit lens”; researchers use it to study what real models think mid-way.
-        </p>
+        <p className="muted small">{s.lensNote}</p>
       </div>
     </>
   )
@@ -614,33 +512,24 @@ function LayersStage({ lap, model }: PanelProps) {
 
 // ---------------------------------------------------------------- 7 logits
 function LogitStage({ lap }: PanelProps) {
+  const { t } = useI18n()
+  const s = t.stages.logits
   const ranked = lap.logits
     .map((v, i) => ({ v, i }))
     .sort((a, b) => b.v - a.v)
   return (
     <>
-      <Card
-        n={7}
-        title="Score every possible next piece"
-        term="logits"
-        real="the same, but for every one of 50,000–250,000 pieces, at every single step."
-      >
-        <p>
-          The final notes go through one last <Term id="norm">levelling</Term> and are compared with a learned row for
-          each of the {TOKENIZER.vocab.length} pieces in the dictionary. Each comparison gives a{' '}
-          <Term id="logits">raw score</Term>.
-        </p>
-        <p>Higher = “more likely to come next”. Scores can be negative; they are not percentages yet.</p>
+      <Card n={7} title={s.title} term="logits" real={s.real}>
+        {s.body(TOKENIZER.vocab.length)}
       </Card>
       <div className="viz">
-        <p className="label">Top 12 of {TOKENIZER.vocab.length} raw scores</p>
+        <p className="label">{s.top(TOKENIZER.vocab.length)}</p>
         <Bars
           mode="signed"
           items={ranked.slice(0, 12).map((x) => ({ key: x.i, label: showToken(word(x.i)), value: x.v }))}
         />
         <p className="muted small">
-          …plus {TOKENIZER.vocab.length - 12} more pieces with lower scores. The lowest is “
-          {showToken(word(ranked.at(-1)!.i))}” at <span className="num">{fmt(ranked.at(-1)!.v, 1)}</span>.
+          {s.more(TOKENIZER.vocab.length - 12, showToken(word(ranked.at(-1)!.i)), fmt(ranked.at(-1)!.v, 1))}
         </p>
       </div>
     </>
@@ -649,48 +538,36 @@ function LogitStage({ lap }: PanelProps) {
 
 // ---------------------------------------------------------------- 8 softmax
 function SoftmaxStage({ lap, sampling, setSampling }: PanelProps) {
+  const { t } = useI18n()
+  const s = t.stages.softmax
   const p = useMemo(() => {
-    const t = Math.max(sampling.temperature, 0.001)
+    const temp = Math.max(sampling.temperature, 0.001)
     const max = Math.max(...lap.logits)
-    const ex = lap.logits.map((x) => Math.exp((x - max) / t))
-    const s = ex.reduce((a, b) => a + b, 0)
-    return ex.map((e) => e / s)
+    const ex = lap.logits.map((x) => Math.exp((x - max) / temp))
+    const sum = ex.reduce((a, b) => a + b, 0)
+    return ex.map((e) => e / sum)
   }, [lap.logits, sampling.temperature])
   const ranked = topN(p, 10)
   return (
     <>
-      <Card
-        n={8}
-        title="Turn scores into chances"
-        term="softmax"
-        real="identical. Chat apps usually set the creativity knob between 0.2 and 1."
-      >
-        <p>
-          <Term id="softmax">Scores → percentages</Term> makes every score positive and makes them add up to exactly
-          100%. Bigger scores get a <em>much</em> bigger share.
-        </p>
-        <p>
-          The <Term id="temperature">creativity knob</Term> divides the scores first. Slide it and watch the chances
-          sharpen (low) or flatten (high).
-        </p>
+      <Card n={8} title={s.title} term="softmax" real={s.real}>
+        {s.body()}
       </Card>
       <div className="viz">
         <TemperatureSlider sampling={sampling} setSampling={setSampling} />
         <Bars items={ranked.map((r) => ({ key: r.i, label: showToken(word(r.i)), value: r.p }))} />
-        <p className="muted small">
-          All {TOKENIZER.vocab.length} chances add up to <b>100%</b>. Top-10 shown here hold{' '}
-          <b className="num">{pct(ranked.reduce((a, r) => a + r.p, 0))}</b>.
-        </p>
+        <p className="muted small">{s.total(TOKENIZER.vocab.length, pct(ranked.reduce((a, r) => a + r.p, 0)))}</p>
       </div>
     </>
   )
 }
 
 function TemperatureSlider({ sampling, setSampling }: Pick<PanelProps, 'sampling' | 'setSampling'>) {
+  const { t } = useI18n()
   return (
     <label className="slider">
       <span className="slider-head">
-        <Term id="temperature">Creativity knob</Term>
+        <Term id="temperature">{t.stages.softmax.knob}</Term>
         <b className="num">{sampling.temperature.toFixed(2)}</b>
       </span>
       <input
@@ -702,8 +579,8 @@ function TemperatureSlider({ sampling, setSampling }: Pick<PanelProps, 'sampling
         onChange={(e) => setSampling({ ...sampling, temperature: +e.target.value })}
       />
       <span className="slider-ends muted small">
-        <span>0 · always the favourite</span>
-        <span>2 · wild</span>
+        <span>{t.stages.softmax.low}</span>
+        <span>{t.stages.softmax.high}</span>
       </span>
     </label>
   )
@@ -713,6 +590,8 @@ function TemperatureSlider({ sampling, setSampling }: Pick<PanelProps, 'sampling
 const WHEEL_COLORS = ['#f5c330', '#2456d6', '#e8770e', '#7a3fd1', '#13985a', '#d7266b', '#87b3ff', '#ffd98a']
 
 function SampleStage({ lap, sampling, setSampling, probs, onSpin }: PanelProps) {
+  const { t } = useI18n()
+  const st = t.stages.sample
   const order = wheelOrder(probs.probs)
   const landing = lap.spin ? lap.spin.r * 360 : 0
   const rotation = lap.spin ? 360 * 5 - landing : 0
@@ -734,21 +613,8 @@ function SampleStage({ lap, sampling, setSampling, probs, onSpin }: PanelProps) 
   const greedy = sampling.temperature === 0
   return (
     <>
-      <Card
-        n={9}
-        title="Spin the wheel, pick one piece"
-        term="sampling"
-        real="the same weighted pick. It is why asking twice can give two different answers."
-      >
-        <p>
-          Every piece gets a slice of the wheel as big as its chance. A random spin picks one: likely pieces win often,
-          unlikely ones sometimes. This is <Term id="sampling">picking the next piece</Term>.
-        </p>
-        <p>
-          Two shortlists cut off the long tail first: <Term id="topK">top-k</Term> keeps the k favourites,{' '}
-          <Term id="topP">top-p</Term> keeps favourites until their chances add up to p. Set the knob to 0 for{' '}
-          <Term id="greedy">always the favourite</Term>.
-        </p>
+      <Card n={9} title={st.title} term="sampling" real={st.real}>
+        {st.body()}
       </Card>
       <div className="viz sample-viz">
         <div className="wheel-wrap">
@@ -758,7 +624,7 @@ function SampleStage({ lap, sampling, setSampling, probs, onSpin }: PanelProps) 
             viewBox={`0 0 ${2 * R} ${2 * R}`}
             style={{ transform: `rotate(${rotation}deg)`, transition: lap.spin ? undefined : 'none' }}
             role="img"
-            aria-label="sampling wheel"
+            aria-label={st.wheelAria}
           >
             {slices.map((s) => (
               <g key={s.i}>
@@ -784,24 +650,24 @@ function SampleStage({ lap, sampling, setSampling, probs, onSpin }: PanelProps) 
             <circle cx={R} cy={R} r={12} fill="#fff" stroke="#14201b" strokeWidth={2} />
           </svg>
           <button className="btn choose spin-btn" onClick={onSpin}>
-            <Dices /> {lap.spin ? 'Spin again' : 'Spin'}
+            <Dices /> {lap.spin ? st.spinAgain : st.spin}
           </button>
         </div>
         <div className="sample-side">
           {lap.spin ? (
             <div className="picked" key={lap.spin.r}>
-              <span className="label">Picked</span>
+              <span className="label">{st.picked}</span>
               <Tile text={word(lap.spin.id)} state="focus" />
-              <span className="num">{pct(probs.probs[lap.spin.id])} chance</span>
+              <span className="num">{st.chance(pct(probs.probs[lap.spin.id]))}</span>
             </div>
           ) : (
-            <p className="muted">Spin the wheel (or press Next square) to pick.</p>
+            <p className="muted">{st.spinPrompt}</p>
           )}
           <TemperatureSlider sampling={sampling} setSampling={setSampling} />
           <label className="slider">
             <span className="slider-head">
-              <Term id="topK">Shortlist size</Term>
-              <b className="num">{sampling.topK || 'off'}</b>
+              <Term id="topK">{st.topK}</Term>
+              <b className="num">{sampling.topK || st.off}</b>
             </span>
             <input
               type="range"
@@ -814,8 +680,8 @@ function SampleStage({ lap, sampling, setSampling, probs, onSpin }: PanelProps) 
           </label>
           <label className="slider">
             <span className="slider-head">
-              <Term id="topP">Shortlist by total chance</Term>
-              <b className="num">{sampling.topP >= 1 ? 'off' : pct(sampling.topP)}</b>
+              <Term id="topP">{st.topP}</Term>
+              <b className="num">{sampling.topP >= 1 ? st.off : pct(sampling.topP)}</b>
             </span>
             <input
               type="range"
@@ -828,8 +694,8 @@ function SampleStage({ lap, sampling, setSampling, probs, onSpin }: PanelProps) 
           </label>
           <p className="muted small">
             {greedy
-              ? 'Knob at 0: the wheel has one slice. Same text in → same text out, every time.'
-              : `${order.filter((o) => o.p >= 0.005).length} pieces have a visible slice; the other ${order.filter((o) => o.p < 0.005).length} get slivers too thin to see (but could still win).`}
+              ? st.greedy
+              : st.slices(order.filter((o) => o.p >= 0.005).length, order.filter((o) => o.p < 0.005).length)}
           </p>
         </div>
       </div>
@@ -839,50 +705,37 @@ function SampleStage({ lap, sampling, setSampling, probs, onSpin }: PanelProps) 
 
 // ---------------------------------------------------------------- 10 append
 function AppendStage({ lap, onNextLap, finished }: PanelProps) {
+  const { t } = useI18n()
+  const s = t.stages.append
   const picked = lap.spin?.id
   const isEnd = picked !== undefined && word(picked) === '<end>'
   const rows = lap.records.length
   return (
     <>
-      <Card
-        n={10}
-        title="Add the piece and go again"
-        term="autoregressive"
-        real="a 500-word answer is roughly 650 laps. The KV cache is why the words then stream out quickly."
-      >
-        <p>
-          The picked piece is glued onto the text and the pawn goes back to square 2. Only the new piece needs work: the{' '}
-          <Term id="kvCache">memory of earlier work</Term> keeps every earlier piece’s key and value.
-        </p>
-        <p>
-          The first lap read the whole prompt at once (<Term id="prefill">prefill</Term>); every later lap handles one
-          piece (decode). The game ends when the model picks a <Term id="stopToken">“done” signal</Term> or runs out of{' '}
-          <Term id="context">short-term memory</Term> ({CFG.context} pieces here).
-        </p>
+      <Card n={10} title={s.title} term="autoregressive" real={s.real}>
+        {s.body(CFG.context)}
       </Card>
       <div className="viz">
         <div className="append-hero">
           {picked !== undefined ? (
             <>
-              <span className="label">Added to the text</span>
+              <span className="label">{s.added}</span>
               <Tile text={word(picked)} state="new" />
-              {isEnd && <p className="insight">That is the “done” signal: the app stops and shows the reply.</p>}
+              {isEnd && <p className="insight">{s.endInsight}</p>}
             </>
           ) : (
-            <p className="muted">Nothing picked yet: go back to square 9 and spin.</p>
+            <p className="muted">{s.nothing}</p>
           )}
         </div>
-        <p className="label">
-          The <Term id="kvCache">KV cache</Term> after this lap: one row per piece, saved keys (K) and values (V) for each floor
-        </p>
+        <p className="label">{s.kvLabel()}</p>
         <div className="kv" style={{ gridTemplateColumns: `auto repeat(${CFG.layers * 2}, 1fr)` }}>
           <span />
           {Array.from({ length: CFG.layers }).flatMap((_, l) => [
             <span key={`hk${l}`} className="kv-h">
-              floor {l + 1} K
+              {s.kvK(l + 1)}
             </span>,
             <span key={`hv${l}`} className="kv-h">
-              floor {l + 1} V
+              {s.kvV(l + 1)}
             </span>,
           ])}
           {lap.records.map((r, i) => (
@@ -900,7 +753,7 @@ function AppendStage({ lap, onNextLap, finished }: PanelProps) {
           ))}
         </div>
         <button className="btn read" onClick={onNextLap} disabled={picked === undefined || finished || isEnd}>
-          Start lap {lap.number + 1}
+          {s.startLap(lap.number + 1)}
         </button>
       </div>
     </>

@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronLeft, ChevronRight, FastForward, Play as PlayIcon, RotateCcw, Square } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Term } from '../../components/Term'
 import { Tile } from '../../components/viz'
+import { fmtNum, useI18n } from '../../i18n'
 import { DEFAULT_SAMPLING, Generator, pick, samplingProbs, type SampleSettings } from '../../model/generate'
 import { traceToRecords, type PosRecord } from '../../model/inspect'
 import { encode, TOKENIZER } from '../../model/tokenizer'
@@ -31,6 +31,7 @@ export function wheelOrder(probs: number[]) {
 }
 
 export function Play() {
+  const { lang, t } = useI18n()
   const { models } = useModels()
   const [modelId, setModelId] = useState<ModelId>('base')
   const model = models[modelId] ?? models.base!
@@ -170,14 +171,14 @@ export function Play() {
       }}
     >
       <label htmlFor="prompt" className="promptbar-label">
-        Your text (<Term id="llm" tech={false}>prompt</Term>)
+        {t.play.promptLabel()}
       </label>
       <input id="prompt" type="text" value={draft} onChange={(e) => setDraft(e.target.value)} autoComplete="off" spellCheck={false} />
       <button className="btn primary" type="submit">
-        Start
+        {t.play.start}
       </button>
       <div className="examples">
-        <span className="label">Try</span>
+        <span className="label">{t.play.tryLabel}</span>
         {EXAMPLES[modelId].map((ex) => (
           <button
             key={ex}
@@ -192,25 +193,20 @@ export function Play() {
           </button>
         ))}
       </div>
+      {lang !== 'en' && <p className="muted small promptbar-note">{t.common.englishOnly}</p>}
     </form>
   )
 
   return (
     <div className="page play">
       <header className="play-head">
-        <h1>One lap per token</h1>
-        <p className="play-sub">
-          Each lap around this board writes one new <Term id="token">text piece</Term>, computed live by a real{' '}
-          {PARAM_COUNT.toLocaleString('en')}-<Term id="parameter" tech={false}>
-            dial
-          </Term>{' '}
-          <Term id="llm">LLM</Term> in your browser.
-        </p>
-        <div className="segmented" role="group" aria-label="Which model plays">
+        <h1>{t.play.title}</h1>
+        <p className="play-sub">{t.play.sub(fmtNum(PARAM_COUNT, lang))}</p>
+        <div className="segmented" role="group" aria-label={t.play.modelAria}>
           {(['base', 'chat', 'yours'] as ModelId[]).map((id) =>
             models[id] ? (
-              <button key={id} aria-pressed={modelId === id} onClick={() => switchModel(id)} title={models[id]!.name}>
-                {id === 'base' ? 'Base model' : id === 'chat' ? 'Chat model' : 'Your model'}
+              <button key={id} aria-pressed={modelId === id} onClick={() => switchModel(id)} title={t.store[id]}>
+                {t.common.models[id]}
               </button>
             ) : null,
           )}
@@ -229,27 +225,27 @@ export function Play() {
         >
           <div className="center-top">
             <div className="controls">
-              <button className="btn" onClick={() => go(-1)} disabled={stage === 0} aria-label="Previous square">
-                <ChevronLeft /> Back
+              <button className="btn" onClick={() => go(-1)} disabled={stage === 0} aria-label={t.play.prevAria}>
+                <ChevronLeft /> {t.play.back}
               </button>
               <button className="btn read" onClick={() => go(1)} disabled={finished && stage === STAGES.length - 1}>
-                {stage === STAGES.length - 1 ? 'Next lap' : 'Next square'} <ChevronRight />
+                {stage === STAGES.length - 1 ? t.play.nextLap : t.play.nextSquare} <ChevronRight />
               </button>
               {auto === 'off' ? (
                 <>
-                  <button className="btn" onClick={() => setAuto('lap')} disabled={finished} title="Walk the pawn round this lap">
-                    <PlayIcon /> Play lap
+                  <button className="btn" onClick={() => setAuto('lap')} disabled={finished} title={t.play.playLapTitle}>
+                    <PlayIcon /> {t.play.playLap}
                   </button>
-                  <button className="btn" onClick={() => setAuto('all')} disabled={finished || contextFull} title="Keep lapping until the text is finished">
-                    <FastForward /> Write it all
+                  <button className="btn" onClick={() => setAuto('all')} disabled={finished || contextFull} title={t.play.writeAllTitle}>
+                    <FastForward /> {t.play.writeAll}
                   </button>
                 </>
               ) : (
                 <button className="btn primary" onClick={() => setAuto('off')}>
-                  <Square /> Pause
+                  <Square /> {t.play.pause}
                 </button>
               )}
-              <button className="btn icon" onClick={() => start(prompt)} aria-label="Restart from the prompt" title="Restart from the prompt">
+              <button className="btn icon" onClick={() => start(prompt)} aria-label={t.play.restart} title={t.play.restart}>
                 <RotateCcw />
               </button>
             </div>
@@ -275,10 +271,11 @@ export function Play() {
 }
 
 function OutputTray({ lap }: { lap: Lap }) {
+  const { t } = useI18n()
   const prompt = lap.tokens.slice(-CFG.context)
   return (
     <div className="tray" aria-live="polite">
-      <span className="label">Text so far</span>
+      <span className="label">{t.play.textSoFar}</span>
       <div className="tray-tiles">
         {prompt.map((t, i) => (
           <Tile key={`p${i}`} text={t.text} />
@@ -286,11 +283,11 @@ function OutputTray({ lap }: { lap: Lap }) {
         {lap.generated.map((id, i) => (
           <Tile key={`g${i}`} text={TOKENIZER.vocab[id]} state={i === lap.generated.length - 1 ? 'new' : undefined} />
         ))}
-        {lap.spin && <Tile text={TOKENIZER.vocab[lap.spin.id]} state="focus" title="picked, not added yet" />}
+        {lap.spin && <Tile text={TOKENIZER.vocab[lap.spin.id]} state="focus" title={t.play.pickedNotAdded} />}
         <span className="tray-caret" aria-hidden />
       </div>
       <span className="label tray-count num">
-        {lap.records.length}/{CFG.context} tokens in view
+        {t.play.inView(lap.records.length, CFG.context)}
       </span>
     </div>
   )
@@ -310,6 +307,7 @@ function Board({
   rim: React.ReactNode
   children: React.ReactNode
 }) {
+  const { t } = useI18n()
   const boardRef = useRef<HTMLDivElement>(null)
   const squareRefs = useRef<(HTMLButtonElement | null)[]>([])
   const [pawn, setPawn] = useState<{ x: number; y: number } | null>(null)
@@ -353,9 +351,9 @@ function Board({
         onClick={() => setStage(i)}
         aria-current={i === stage ? 'step' : undefined}
       >
-        <span className="square-band">{i === 0 && <span className="square-go">start</span>}</span>
+        <span className="square-band">{i === 0 && <span className="square-go">{t.play.startBadge}</span>}</span>
         <span className="square-num">{i + 1}</span>
-        <span className="square-name">{s.short}</span>
+        <span className="square-name">{t.play.stageNames[s.id]}</span>
         <span className="square-tech">{s.tech}</span>
       </button>
     )
@@ -383,7 +381,7 @@ function Board({
         {STAGES.map((_, i) => square(i))}
         <div className="track-arrow down" aria-hidden />
         <div className="track-arrow up" aria-hidden>
-          <span>next lap</span>
+          <span>{t.play.nextLapArrow}</span>
         </div>
         <div className="board-center">{children}</div>
       </div>
@@ -401,6 +399,7 @@ function Board({
 
 /** The play area scrolls on desktop; show a cue whenever more content sits below. */
 function ScrollArea({ children, resetKey }: { children: React.ReactNode; resetKey: string }) {
+  const { t } = useI18n()
   const ref = useRef<HTMLDivElement>(null)
   const [more, setMore] = useState(false)
   const check = useCallback(() => {
@@ -427,7 +426,7 @@ function ScrollArea({ children, resetKey }: { children: React.ReactNode; resetKe
           className="more-cue"
           onClick={() => ref.current?.scrollBy({ top: ref.current.clientHeight * 0.7, behavior: 'smooth' })}
         >
-          More below <ChevronDown />
+          {t.play.moreBelow} <ChevronDown />
         </button>
       )}
     </div>
@@ -435,13 +434,14 @@ function ScrollArea({ children, resetKey }: { children: React.ReactNode; resetKe
 }
 
 function LapCounter({ n }: { n: number }) {
+  const { t } = useI18n()
   return (
     <div className="lap-counter" aria-live="polite">
-      <span className="label">Lap</span>
+      <span className="label">{t.play.lap}</span>
       <span className="lap-n" key={n}>
         {n}
       </span>
-      <span className="lap-note">{n === 1 ? 'reading your text' : `${n - 1} piece${n > 2 ? 's' : ''} written`}</span>
+      <span className="lap-note">{n === 1 ? t.play.lapReading : t.play.piecesWritten(n - 1)}</span>
     </div>
   )
 }

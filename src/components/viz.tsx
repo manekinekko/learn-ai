@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useI18n } from '../i18n'
 import { showToken, SPECIAL_TOKENS } from '../model/tokenizer'
 import './viz.css'
 
@@ -64,11 +65,12 @@ export function VectorStrip({
   size?: 'sm' | 'md' | 'lg'
   label?: ReactNode
 }) {
+  const { t } = useI18n()
   const m = max ?? maxAbs(values)
   return (
     <div className={`vstrip ${size}`}>
       {label && <div className="vstrip-label">{label}</div>}
-      <div className="vstrip-cells" role="img" aria-label={`list of ${values.length} numbers`}>
+      <div className="vstrip-cells" role="img" aria-label={t.viz.listOf(values.length)}>
         {values.map((v, i) => (
           <span key={i} className="vcell" style={{ background: valueColor(v, m) }} title={v.toFixed(4)}>
             {showNumbers && <span className="num">{v.toFixed(1)}</span>}
@@ -149,6 +151,7 @@ export function Heatmap({
   showNumbers?: boolean
   color?: string
 }) {
+  const { t } = useI18n()
   const m = useMemo(() => maxAbs(rows.flat()), [rows])
   return (
     <div className="heatmap" style={{ gridTemplateColumns: `auto repeat(${colLabels.length}, minmax(30px, 1fr))` }}>
@@ -173,7 +176,7 @@ export function Heatmap({
                 key={j}
                 className={`hm-cell ${masked ? 'masked' : ''} ${mode === 'prob' && v > 0.55 ? 'dark' : ''}`}
                 style={{ background: bg }}
-                title={masked ? 'hidden: future token' : v.toFixed(3)}
+                title={masked ? t.viz.futureCell : v.toFixed(3)}
               >
                 {showNumbers && !masked && <span className="num">{mode === 'prob' ? Math.round(v * 100) : v.toFixed(1)}</span>}
               </span>

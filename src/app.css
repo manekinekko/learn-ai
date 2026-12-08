@@ -104,10 +104,25 @@
 .ch-label {
   font-weight: 700;
   font-size: 15px;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .ch-hint {
   font-size: 12px;
   color: var(--ink-2);
+}
+
+.lang-switch {
+  flex: none;
+  flex-wrap: nowrap;
+}
+.lang-switch button {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.lang-switch button:hover:not([aria-pressed='true']) {
+  background: var(--paper-2);
+  color: var(--ink);
 }
 
 .site-foot {
@@ -123,23 +138,63 @@
   text-align: center;
 }
 
-@media (max-width: 1180px) {
+/* hints hide early enough to leave room for the language switcher (French and German labels are long) */
+@media (max-width: 1600px) {
   .ch-hint {
     display: none;
+  }
+  .brand-sub {
+    max-width: 22ch;
+    white-space: normal;
+  }
+  .site-head {
+    gap: var(--s3);
+  }
+  .chapters a {
+    padding: 6px 8px 6px 6px;
+  }
+}
+/* tablet: brand and language switcher on top, chapters get their own row */
+@media (min-width: 861px) and (max-width: 1400px) {
+  .site-head {
+    flex-wrap: wrap;
+    row-gap: var(--s2);
+  }
+  .lang-switch {
+    order: 1;
+    margin-left: auto;
+  }
+  .chapters {
+    order: 2;
+    flex-basis: 100%;
+    margin-left: 0;
   }
 }
 @media (max-width: 860px) {
   .site-head {
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
     gap: var(--s2);
     padding: 8px var(--s3);
     position: static;
+  }
+  /* brand and language switcher share the first row, chapters span the second */
+  .brand {
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: start;
+  }
+  .lang-switch {
+    grid-row: 1;
+    grid-column: 2;
   }
   .brand-sub {
     display: none;
   }
   .chapters {
+    grid-row: 2;
+    grid-column: 1 / -1;
     margin-left: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

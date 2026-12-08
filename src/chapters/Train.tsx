@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { goTo } from '../App'
 import { Term } from '../components/Term'
 import { LineChart, pct } from '../components/viz'
+import { fmtNum, useI18n } from '../i18n'
 import { STORIES } from '../model/corpus'
 import { deserialize } from '../model/model'
 import { showToken, TOKENIZER } from '../model/tokenizer'
@@ -17,6 +18,9 @@ const STEP_OPTIONS = [300, 800, 1500]
 const LR_OPTIONS = [0.001, 0.003, 0.01, 0.03, 0.1]
 
 export function TrainLab() {
+  const { lang, t } = useI18n()
+  const tt = t.train
+  const params = fmtNum(PARAM_COUNT, lang)
   const { models, setYours } = useModels()
   const worker = useRef<Worker | null>(null)
   const [status, setStatus] = useState<Status>('idle')
@@ -65,23 +69,19 @@ export function TrainLab() {
   return (
     <div className="page train">
       <section className="t-hero">
-        <h1>Training lab: grow a model from nothing</h1>
-        <p className="lede">
-          Start with {PARAM_COUNT.toLocaleString('en')} random <Term id="parameter">dials</Term> that know nothing, show
-          them {STORIES.length} pet sentences over and over, and watch them become a model that writes. This is real{' '}
-          <Term id="training">training</Term>, happening right now in your browser.
-        </p>
+        <h1>{tt.title}</h1>
+        <p className="lede">{tt.lede(params, STORIES.length)}</p>
       </section>
 
       <div className="t-grid">
         <aside className="t-side">
           <div className="t-controls card">
-            <h2>Settings</h2>
+            <h2>{tt.settings}</h2>
             <div className="t-field">
               <span className="label">
-                <Term id="batch">Training steps</Term>
+                <Term id="batch">{tt.steps}</Term>
               </span>
-              <div className="segmented" role="group" aria-label="Training steps">
+              <div className="segmented" role="group" aria-label={tt.steps}>
                 {STEP_OPTIONS.map((s) => (
                   <button key={s} aria-pressed={steps === s} onClick={() => setSteps(s)} disabled={busy}>
                     {s}
@@ -91,7 +91,7 @@ export function TrainLab() {
             </div>
             <label className="t-field">
               <span className="slider-head">
-                <Term id="learningRate">Step size</Term>
+                <Term id="learningRate">{tt.stepSize}</Term>
                 <b className="num">{LR_OPTIONS[lrIndex]}</b>
               </span>
               <input
@@ -104,13 +104,13 @@ export function TrainLab() {
                 onChange={(e) => setLrIndex(+e.target.value)}
               />
               <span className="slider-ends muted small">
-                <span>tiny: slow</span>
-                <span>huge: chaotic</span>
+                <span>{tt.lrLow}</span>
+                <span>{tt.lrHigh}</span>
               </span>
             </label>
             <label className="t-field">
               <span className="slider-head">
-                <span>Random starting dials (seed)</span>
+                <span>{tt.seed}</span>
                 <b className="num">{seed}</b>
               </span>
               <input type="range" min={1} max={50} value={seed} disabled={busy} onChange={(e) => setSeed(+e.target.value)} />
@@ -124,7 +124,7 @@ export function TrainLab() {
                     setStatus('paused')
                   }}
                 >
-                  <Pause /> Pause
+                  <Pause /> {tt.pause}
                 </button>
               ) : status === 'paused' ? (
                 <button
@@ -134,11 +134,11 @@ export function TrainLab() {
                     setStatus('running')
                   }}
                 >
-                  <Play /> Resume
+                  <Play /> {tt.resume}
                 </button>
               ) : (
                 <button className="btn read" onClick={start}>
-                  <Play /> {status === 'done' ? 'Train a new one' : 'Start training'}
+                  <Play /> {status === 'done' ? tt.trainNew : tt.start}
                 </button>
               )}
               {busy && (
@@ -149,58 +149,32 @@ export function TrainLab() {
                     setStatus('idle')
                   }}
                 >
-                  <RotateCcw /> Stop
+                  <RotateCcw /> {tt.stop}
                 </button>
               )}
             </div>
-            <div className="t-progress" aria-label="training progress">
+            <div className="t-progress" aria-label={tt.progressAria}>
               <span style={{ transform: `scaleX(${progress})` }} />
             </div>
-            <p className="small num">
-              step {last?.step ?? 0} / {last?.total ?? steps}
-            </p>
+            <p className="small num">{tt.step(last?.step ?? 0, last?.total ?? steps)}</p>
             {status === 'done' && (
               <div className="t-done">
-                <p>
-                  Done! Your model is now available as <b>“Your model”</b> on the board.
-                </p>
+                <p>{tt.done()}</p>
                 <button className="btn primary" onClick={() => goTo('play')}>
-                  Play with your model <ArrowRight />
+                  {tt.playCta} <ArrowRight />
                 </button>
               </div>
             )}
           </div>
 
-          <ol className="t-cycle card">
-            <li>
-              <b>Grab a handful</b> of 8 snippets from the sentences (<Term id="batch">practice set</Term>).
-            </li>
-            <li>
-              <b>Guess</b> every next piece in them, exactly like on the board.
-            </li>
-            <li>
-              <b>Score the wrongness</b> of each guess (<Term id="loss">loss</Term>).
-            </li>
-            <li>
-              <b>Pass the blame back</b> through every step to find which way to turn each dial (
-              <Term id="backprop">backpropagation</Term>).
-            </li>
-            <li>
-              <b>Nudge all {PARAM_COUNT.toLocaleString('en')} dials</b> a little (<Term id="optimizer">AdamW</Term>). Repeat.
-            </li>
-          </ol>
+          <ol className="t-cycle card">{tt.cycle(params)}</ol>
         </aside>
 
         <div className="t-main">
           <div className="t-chart card">
             <div className="t-chart-head">
-              <h3>
-                <Term id="loss">Wrongness</Term> going down
-              </h3>
-              <span className="legend">
-                <i style={{ background: 'var(--read)' }} /> your model <i style={{ background: 'var(--board-line)' }} /> the
-                shipped base model
-              </span>
+              <h3>{tt.chartTitle()}</h3>
+              <span className="legend">{tt.legend()}</span>
             </div>
             <LineChart
               series={
@@ -213,19 +187,15 @@ export function TrainLab() {
               }
               height={220}
               yMax={Math.ceil(Math.max(5, ...smooth.slice(0, 5)))}
-              yLabel="loss"
-              xLabel="training steps →"
+              yLabel={tt.chartY}
+              xLabel={tt.chartX}
             />
-            <p className="muted small">
-              Blind guessing among {TOKENIZER.vocab.length} pieces would score about{' '}
-              {Math.log(TOKENIZER.vocab.length).toFixed(1)}; random dials start even worse. It never reaches 0, because
-              many sentences really do have several possible next words.
-            </p>
+            <p className="muted small">{tt.blind(TOKENIZER.vocab.length, Math.log(TOKENIZER.vocab.length).toFixed(1))}</p>
           </div>
 
           <div className="t-watch card">
-            <h3>Watch it learn: its top guesses right now</h3>
-            {!last && <p className="muted">Press “Start training”. Before any step, the guesses are random noise.</p>}
+            <h3>{tt.watchTitle}</h3>
+            {!last && <p className="muted">{tt.watchEmpty}</p>}
             {last && (
               <table className="watch">
                 <tbody>
@@ -248,30 +218,19 @@ export function TrainLab() {
 
           <div className="t-two">
             <div className="t-map card">
-              <h3>
-                The <Term id="embedding">meaning map</Term> organising itself
-              </h3>
+              <h3>{tt.mapTitle()}</h3>
               <EmbeddingMap points={last?.map ?? []} />
-              <p className="muted small">
-                <span className="key-dot g-a" /> animals <span className="key-dot g-f" /> food{' '}
-                <span className="key-dot g-v" /> actions <span className="key-dot g-p" /> places. Similar words drift
-                together as training goes on, though nobody told the model they were similar.
-              </p>
+              <p className="muted small">{tt.mapLegend()}</p>
             </div>
             <div className="t-lr card">
-              <h3>
-                The <Term id="learningRate">step size schedule</Term>
-              </h3>
+              <h3>{tt.lrTitle()}</h3>
               <LineChart
                 series={[{ values: lrs, color: 'var(--think)', label: 'learning rate' }]}
                 height={160}
                 yMax={LR_OPTIONS[lrIndex]}
-                xLabel="steps →"
+                xLabel={tt.lrX}
               />
-              <p className="muted small">
-                Real LLM training does this too: small steps while warming up, big steps, then gradually smaller steps to
-                settle in. Gradient size right now: <span className="num">{last ? last.gradNorm.toFixed(2) : '—'}</span>.
-              </p>
+              <p className="muted small">{tt.lrNote(last ? last.gradNorm.toFixed(2) : '—')}</p>
             </div>
           </div>
         </div>
@@ -287,12 +246,13 @@ const GROUPS: Record<string, string> = {
 }
 
 function EmbeddingMap({ points }: { points: { id: number; x: number; y: number }[] }) {
-  if (!points.length) return <div className="map-empty muted">The map appears when training starts.</div>
+  const { t } = useI18n()
+  if (!points.length) return <div className="map-empty muted">{t.train.mapEmpty}</div>
   const xs = points.map((p) => p.x)
   const ys = points.map((p) => p.y)
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
   return (
-    <svg className="emap" viewBox="0 0 400 260" role="img" aria-label="embedding map">
+    <svg className="emap" viewBox="0 0 400 260" role="img" aria-label={t.train.mapAria}>
       {points.map((p) => {
         const word = TOKENIZER.vocab[p.id].slice(1)
         const x = ((p.x - x0) / (x1 - x0 || 1)) * 340 + 20

@@ -102,6 +102,9 @@ h4 {
   letter-spacing: -0.02em;
   margin: 0;
   text-wrap: balance;
+  /* long translated words (German compounds) must not overflow */
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 p {

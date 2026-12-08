@@ -8,12 +8,15 @@ import '@fontsource/atkinson-hyperlegible-mono/latin-400.css'
 import '@fontsource/atkinson-hyperlegible-mono/latin-600.css'
 import './index.css'
 import App from './App.tsx'
+import { I18nProvider } from './i18n'
 import { ModelProvider } from './store.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ModelProvider>
-      <App />
-    </ModelProvider>
+    <I18nProvider>
+      <ModelProvider>
+        <App />
+      </ModelProvider>
+    </I18nProvider>
   </StrictMode>,
 )

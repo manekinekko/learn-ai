@@ -2,45 +2,49 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Term } from '../components/Term'
 import { valueColor } from '../components/viz'
 import type { TermId } from '../glossary'
+import { fmtNum, useI18n, type Messages } from '../i18n'
 import { layerKeys, lk, type LayerKey } from '../model/model'
 import type { Tensor } from '../model/autograd'
 import { showToken, TOKENIZER } from '../model/tokenizer'
 import { CFG, useModels, type ModelId } from '../store'
 import './inside.css'
 
+type GroupId = keyof Messages['inside']['groups']
+type TensorName = keyof Messages['inside']['tensors']
+
 interface Group {
-  id: string
-  label: string
+  id: GroupId
   term: TermId
   color: string
-  keys: string[]
 }
 
-const LAYER_INFO: Record<LayerKey, { plain: string; tech: string; group: string }> = {
-  attn_norm: { plain: 'Leveller before looking back', tech: 'attention RMSNorm gains', group: 'norm' },
-  wq: { plain: 'Question maker', tech: 'W_Q (query projection)', group: 'attn' },
-  wk: { plain: 'Label maker', tech: 'W_K (key projection)', group: 'attn' },
-  wv: { plain: 'Content maker', tech: 'W_V (value projection)', group: 'attn' },
-  wo: { plain: 'Mixer after looking back', tech: 'W_O (output projection)', group: 'attn' },
-  ffn_norm: { plain: 'Leveller before thinking', tech: 'FFN RMSNorm gains', group: 'norm' },
-  w_gate: { plain: 'Neuron gates', tech: 'W_gate (SwiGLU)', group: 'ffn' },
-  w_up: { plain: 'Neuron inputs', tech: 'W_up (SwiGLU)', group: 'ffn' },
-  w_down: { plain: 'Neuron outputs', tech: 'W_down', group: 'ffn' },
+// Plain names come from `t.inside.tensors`; the English `tech` names stay here.
+const LAYER_INFO: Record<LayerKey, { tech: string; group: GroupId }> = {
+  attn_norm: { tech: 'attention RMSNorm gains', group: 'norm' },
+  wq: { tech: 'W_Q (query projection)', group: 'attn' },
+  wk: { tech: 'W_K (key projection)', group: 'attn' },
+  wv: { tech: 'W_V (value projection)', group: 'attn' },
+  wo: { tech: 'W_O (output projection)', group: 'attn' },
+  ffn_norm: { tech: 'FFN RMSNorm gains', group: 'norm' },
+  w_gate: { tech: 'W_gate (SwiGLU)', group: 'ffn' },
+  w_up: { tech: 'W_up (SwiGLU)', group: 'ffn' },
+  w_down: { tech: 'W_down', group: 'ffn' },
 }
 
-const TENSORS: { key: string; plain: string; tech: string; group: string }[] = [
-  { key: 'tok_emb', plain: 'Meaning numbers: one column per piece', tech: 'token embedding table', group: 'emb' },
+const TENSORS: { key: string; name: TensorName; tech: string; group: GroupId }[] = [
+  { key: 'tok_emb', name: 'tok_emb', tech: 'token embedding table', group: 'emb' },
   ...Array.from({ length: CFG.layers }).flatMap((_, l) =>
-    layerKeys.map((k) => ({ key: lk(l, k), plain: `Floor ${l + 1} · ${LAYER_INFO[k].plain}`, tech: LAYER_INFO[k].tech, group: LAYER_INFO[k].group })),
+    layerKeys.map((k) => ({ key: lk(l, k), name: k, tech: LAYER_INFO[k].tech, group: LAYER_INFO[k].group })),
   ),
-  { key: 'final_norm', plain: 'Final leveller', tech: 'final RMSNorm gains', group: 'norm' },
-  { key: 'lm_head', plain: 'Scorer: one column per piece', tech: 'LM head (unembedding)', group: 'head' },
+  { key: 'final_norm', name: 'final_norm', tech: 'final RMSNorm gains', group: 'norm' },
+  { key: 'lm_head', name: 'lm_head', tech: 'LM head (unembedding)', group: 'head' },
 ]
 
-const SECTIONS: { title: string; rows: string[][] }[] = [
-  { title: 'Reading in: the dictionary of meaning numbers', rows: [['tok_emb']] },
+const SECTIONS: { id: string; floor?: number; rows: string[][] }[] = [
+  { id: 'in', rows: [['tok_emb']] },
   ...Array.from({ length: CFG.layers }, (_, l) => ({
-    title: `Floor ${l + 1}: looking back, then thinking`,
+    id: `floor${l}`,
+    floor: l + 1,
     rows: [
       [lk(l, 'attn_norm')],
       [lk(l, 'wq'), lk(l, 'wk'), lk(l, 'wv'), lk(l, 'wo')],
@@ -48,24 +52,26 @@ const SECTIONS: { title: string; rows: string[][] }[] = [
       [lk(l, 'w_gate'), lk(l, 'w_up'), lk(l, 'w_down')],
     ],
   })),
-  { title: 'Writing out: final leveller and the scorer', rows: [['final_norm'], ['lm_head']] },
+  { id: 'out', rows: [['final_norm'], ['lm_head']] },
 ]
 
 const GROUPS: Group[] = [
-  { id: 'emb', label: 'Meaning numbers', term: 'embedding', color: 'var(--read)', keys: [] },
-  { id: 'attn', label: 'Looking back', term: 'attention', color: 'var(--attend)', keys: [] },
-  { id: 'ffn', label: 'Thinking', term: 'ffn', color: 'var(--think)', keys: [] },
-  { id: 'norm', label: 'Levellers', term: 'norm', color: 'var(--ink-3)', keys: [] },
-  { id: 'head', label: 'Scorer', term: 'logits', color: 'var(--choose)', keys: [] },
+  { id: 'emb', term: 'embedding', color: 'var(--read)' },
+  { id: 'attn', term: 'attention', color: 'var(--attend)' },
+  { id: 'ffn', term: 'ffn', color: 'var(--think)' },
+  { id: 'norm', term: 'norm', color: 'var(--ink-3)' },
+  { id: 'head', term: 'logits', color: 'var(--choose)' },
 ]
 
 export function Inside() {
+  const { lang, t } = useI18n()
+  const ti = t.inside
   const { models } = useModels()
   const [modelId, setModelId] = useState<ModelId>('base')
   const model = models[modelId] ?? models.base!
   const counts = useMemo(() => {
     const c: Record<string, number> = {}
-    for (const t of TENSORS) c[t.group] = (c[t.group] ?? 0) + model.params[t.key].data.length
+    for (const tn of TENSORS) c[tn.group] = (c[tn.group] ?? 0) + model.params[tn.key].data.length
     return c
   }, [model])
   const total = Object.values(counts).reduce((a, b) => a + b, 0)
@@ -73,17 +79,13 @@ export function Inside() {
   return (
     <div className="page inside">
       <section className="i-hero">
-        <h1>Inside the box: every single dial</h1>
-        <p className="lede">
-          This is the entire model. {total.toLocaleString('en')} numbers, nothing else: no word lists, no rules, no
-          database. Each square below is one <Term id="parameter">learned number</Term>; magenta is positive, teal is
-          negative. Everything the model “knows” is in these patterns.
-        </p>
-        <div className="segmented" role="group" aria-label="Model">
+        <h1>{ti.title}</h1>
+        <p className="lede">{ti.lede(fmtNum(total, lang))}</p>
+        <div className="segmented" role="group" aria-label={ti.modelAria}>
           {(['base', 'chat', 'yours'] as ModelId[]).map((id) =>
             models[id] ? (
               <button key={id} aria-pressed={modelId === id} onClick={() => setModelId(id)}>
-                {id === 'base' ? 'Base model' : id === 'chat' ? 'Chat model' : 'Your model'}
+                {t.common.models[id]}
               </button>
             ) : null,
           )}
@@ -91,45 +93,42 @@ export function Inside() {
       </section>
 
       <section className="i-where card">
-        <h2>Where the dials live</h2>
-        <div className="i-stack" role="img" aria-label="share of parameters per part">
+        <h2>{ti.whereTitle}</h2>
+        <div className="i-stack" role="img" aria-label={ti.stackAria}>
           {GROUPS.map((g) => (
-            <span key={g.id} style={{ flexGrow: counts[g.id] ?? 0, background: g.color }} title={`${g.label}: ${counts[g.id]}`} />
+            <span key={g.id} style={{ flexGrow: counts[g.id] ?? 0, background: g.color }} title={`${ti.groups[g.id]}: ${fmtNum(counts[g.id] ?? 0, lang)}`} />
           ))}
         </div>
         <ul className="i-legend">
           {GROUPS.map((g) => (
             <li key={g.id}>
               <i style={{ background: g.color }} />
-              <Term id={g.term}>{g.label}</Term>
+              <Term id={g.term}>{ti.groups[g.id]}</Term>
               <span className="num">
-                {(counts[g.id] ?? 0).toLocaleString('en')} · {(((counts[g.id] ?? 0) / total) * 100).toFixed(0)}%
+                {fmtNum(counts[g.id] ?? 0, lang)} · {(((counts[g.id] ?? 0) / total) * 100).toFixed(0)}%
               </span>
             </li>
           ))}
         </ul>
-        <p className="muted small">
-          In a tiny model the dictionary tables (meaning numbers and scorer) take a big share. In large models it flips:
-          the thinking and looking-back parts hold the vast majority of the dials.
-        </p>
+        <p className="muted small">{ti.legendNote}</p>
       </section>
 
       {SECTIONS.map((sec) => (
-        <section key={sec.title} className="i-section">
-          <h2>{sec.title}</h2>
+        <section key={sec.id} className="i-section">
+          <h2>{sec.floor ? ti.sectionFloor(sec.floor) : sec.id === 'in' ? ti.sectionIn : ti.sectionOut}</h2>
           {sec.rows.map((keys) => {
-            const items = TENSORS.filter((t) => keys.includes(t.key))
-            const slim = items.every((t) => model.params[t.key].rows === 1)
+            const items = TENSORS.filter((tn) => keys.includes(tn.key))
+            const slim = items.every((tn) => model.params[tn.key].rows === 1)
             return (
               <div key={keys.join()} className={`i-tensors ${slim ? 'slim' : `cols-${items.length}`}`}>
-                {items.map((t) => (
+                {items.map((tn) => (
                   <TensorView
-                    key={t.key}
-                    name={t.key}
-                    plain={t.plain.replace(/^Floor \d · /, '')}
-                    tech={t.tech}
-                    tensor={model.params[t.key]}
-                    color={GROUPS.find((g) => g.id === t.group)!.color}
+                    key={tn.key}
+                    name={tn.key}
+                    plain={ti.tensors[tn.name]}
+                    tech={tn.tech}
+                    tensor={model.params[tn.key]}
+                    color={GROUPS.find((g) => g.id === tn.group)!.color}
                   />
                 ))}
               </div>
@@ -142,6 +141,7 @@ export function Inside() {
 }
 
 function TensorView({ name, plain, tech, tensor, color }: { name: string; plain: string; tech: string; tensor: Tensor; color: string }) {
+  const { lang, t } = useI18n()
   const canvas = useRef<HTMLCanvasElement>(null)
   const box = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState<string | null>(null)
@@ -186,8 +186,8 @@ function TensorView({ name, plain, tech, tensor, color }: { name: string; plain:
         <span className="tensor-plain">{plain}</span>
         <span className="term-tech">{tech}</span>
         <span className="tensor-shape num">
-          {rows} × {cols} = {tensor.data.length.toLocaleString('en')}
-          {flip && !isEmb ? ' · shown on its side' : ''}
+          {rows} × {cols} = {fmtNum(tensor.data.length, lang)}
+          {flip && !isEmb ? t.inside.sideways : ''}
         </span>
       </figcaption>
       <div className="tensor-canvas" ref={box}>
@@ -200,15 +200,14 @@ function TensorView({ name, plain, tech, tensor, color }: { name: string; plain:
             const i = Math.floor(((e.clientY - r.top) / r.height) * rows)
             if (i < 0 || j < 0 || i >= rows || j >= cols) return
             const v = at(i, j).toFixed(4)
-            const piece = isEmb || isHead ? ` · piece “${TOKENIZER_LABEL(j)}”` : ''
-            setHover(`row ${i + 1}, column ${j + 1}${piece}: ${v}`)
+            setHover(t.inside.hover(i + 1, j + 1, isEmb || isHead ? TOKENIZER_LABEL(j) : null, v))
           }}
           onMouseLeave={() => setHover(null)}
           role="img"
-          aria-label={`${plain}: ${tensor.rows} by ${tensor.cols} numbers`}
+          aria-label={t.inside.tensorAria(plain, tensor.rows, tensor.cols)}
         />
       </div>
-      <p className="tensor-hover">{hover ?? 'Hover the grid to read a dial.'}</p>
+      <p className="tensor-hover">{hover ?? t.inside.hoverHint}</p>
     </figure>
   )
 }

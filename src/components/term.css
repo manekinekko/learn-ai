@@ -10,6 +10,8 @@
   text-align: left;
 }
 .term-plain {
+  overflow-wrap: anywhere;
+  hyphens: auto;
   text-decoration: underline dotted var(--ink-3);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;

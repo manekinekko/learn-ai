@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { GLOSSARY, type TermId } from '../glossary'
+import type { TermId } from '../glossary'
+import { useI18n } from '../i18n'
 import './term.css'
 
 /**
@@ -8,7 +9,8 @@ import './term.css'
  * Click (or Enter) opens a short explanation.
  */
 export function Term({ id, children, tech = true }: { id: TermId; children?: ReactNode; tech?: boolean }) {
-  const t = GLOSSARY[id]
+  const { t: msg } = useI18n()
+  const t = msg.glossary[id]
   const [open, setOpen] = useState(false)
   const btn = useRef<HTMLSpanElement>(null)
   const pop = useRef<HTMLDivElement>(null)
@@ -77,12 +79,12 @@ export function Term({ id, children, tech = true }: { id: TermId; children?: Rea
             <p>{t.short}</p>
             {'analogy' in t && t.analogy && (
               <p className="term-pop-extra">
-                <b>Think of it as:</b> {t.analogy}
+                <b>{msg.common.thinkOfIt}</b> {t.analogy}
               </p>
             )}
             {'real' in t && t.real && (
               <p className="term-pop-extra">
-                <b>In real LLMs:</b> {t.real}
+                <b>{msg.common.inRealLLMs}</b> {t.real}
               </p>
             )}
           </div>,
