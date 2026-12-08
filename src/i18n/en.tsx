@@ -346,7 +346,7 @@ export const en = {
   basics: {
     heroTitle: () => (
       <>
-        Every AI reply is written one <span className="hl-word">guess</span> at a time.
+        Under the hood, AI predicts the <span className="hl-word">next word</span>.
       </>
     ),
     heroLede: () => (

@@ -335,7 +335,7 @@ export const de: Messages = {
   basics: {
     heroTitle: () => (
       <>
-        Jede KI-Antwort entsteht <span className="hl-word">Tipp</span> für Tipp.
+        Unter der Haube sagt KI das <span className="hl-word">nächste Wort</span> voraus.
       </>
     ),
     heroLede: () => (

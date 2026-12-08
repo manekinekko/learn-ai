@@ -335,7 +335,7 @@ export const fr: Messages = {
   basics: {
     heroTitle: () => (
       <>
-        Chaque réponse d’IA s’écrit une <span className="hl-word">devinette</span> à la fois.
+        Sous le capot, l’IA prédit le <span className="hl-word">mot suivant</span>.
       </>
     ),
     heroLede: () => (
