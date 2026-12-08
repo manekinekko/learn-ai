@@ -17,49 +17,49 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'LLM (Large Language Model)',
     short: 'A program that has learned, from huge amounts of text, to guess which piece of text comes next. Repeating that guess is how it writes.',
     analogy: 'Your phone keyboard’s next-word suggestions, scaled up enormously.',
-    real: 'GPT, Claude, Gemini and Llama are all LLMs built on the same recipe as the tiny one in this app.',
+    real: 'GPT, Claude, Gemini and Llama are all LLMs. Open ones like Llama publish a much bigger version of the transformer recipe shown here; GPT, Claude and Gemini don’t disclose all their details.',
   },
   transformer: {
     plain: 'The model’s blueprint',
     tech: 'Transformer (decoder-only)',
-    short: 'The design almost every modern LLM uses: tokens become numbers, pass through a stack of identical blocks (attention + feed-forward), and come out as next-token scores.',
-    real: 'Introduced in 2017 in the paper “Attention Is All You Need”. “Decoder-only” means it only ever predicts forward, one token at a time.',
+    short: 'The design behind most well-known LLMs: tokens become numbers, pass through a stack of blocks with the same design (attention + feed-forward), and come out as next-token scores.',
+    real: 'Introduced in 2017 in the paper “Attention Is All You Need”. “Decoder-only” means each token can only look at earlier tokens. Training and prompt reading still process many tokens in parallel; writing adds one token at a time.',
   },
   token: {
     plain: 'Text piece',
     tech: 'Token',
     short: 'The unit an LLM reads and writes. Often a whole word, sometimes part of a word or a punctuation mark.',
     analogy: 'Like LEGO bricks of text: common words are one brick, rare words are built from several.',
-    real: 'In English, one token is roughly ¾ of a word on average.',
+    real: 'With OpenAI’s tokenizers, one token is roughly ¾ of an English word on average. Other languages and tokenizers differ.',
   },
   tokenizer: {
     plain: 'Text splitter',
     tech: 'Tokenizer',
-    short: 'The step that cuts your text into tokens and swaps each one for its ID number. The model never sees letters, only these numbers.',
+    short: 'The step that cuts your text into tokens and swaps each one for its ID number. The model only receives these ID numbers, not letters. An ID is just a label, not a meaning.',
   },
   bpe: {
     plain: 'Glue-the-common-pairs method',
     tech: 'BPE (Byte-Pair Encoding)',
-    short: 'How the tokenizer learns its pieces: start from single letters and repeatedly glue together the pair that appears most often in the training text.',
-    real: 'GPT, Llama, Claude and Gemini all use BPE-style tokenizers, starting from bytes instead of letters so any text (emoji, code, Chinese) works.',
+    short: 'How the tokenizer learns its pieces: start from single characters and repeatedly glue together the pair that appears most often in the training text.',
+    real: 'GPT models and Llama 3 use byte-level BPE, which starts from bytes so any text (emoji, code, Chinese) can be encoded. Others, like Gemma, use SentencePiece. Ours is BPE too, but starts from letters instead of bytes, so it simply drops characters it doesn’t know.',
   },
   vocabulary: {
     plain: 'Dictionary of pieces',
     tech: 'Vocabulary',
     short: 'The fixed list of every token the model knows. Each one has an ID number.',
-    real: 'Ours has 136 tokens. Big models have 50,000 to 250,000.',
+    real: 'Ours has 136 tokens. GPT-2: 50,257. Llama 3: 128,256. Gemma: 256,000.',
   },
   specialToken: {
     plain: 'Stage directions',
     tech: 'Special tokens',
     short: 'Reserved tokens that are not words, like “a new speaker starts here” or “stop”. They give text a structure the model can learn.',
-    real: 'Real names look like <|im_start|>, <start_of_turn> or <|eot_id|>; ours are <sys>, <user>, <bot> and <end>.',
+    real: 'Real examples: <|im_start|> (Qwen), <start_of_turn> (Gemma), <|eot_id|> (Llama 3). Ours are <sys>, <user>, <bot> and <end>.',
   },
   embedding: {
     plain: 'Meaning numbers',
     tech: 'Embedding',
-    short: 'A list of numbers stored for every token. Tokens used in similar ways end up with similar numbers, so “cat” lands near “dog”.',
-    analogy: 'GPS coordinates for words in a “meaning map”: nearby means similar.',
+    short: 'A list of learned numbers stored for every token. Tokens used in similar ways tend to end up with similar numbers, so “cat” often lands near “dog”. Later layers mix in context, so the same word can carry different numbers in different sentences.',
+    analogy: 'Like coordinates on a map of how words are used: nearby often means similar. Only an analogy: there are many more than 2 directions.',
     real: 'Ours uses 16 numbers per token; GPT-3 used 12,288.',
   },
   vector: {
@@ -70,21 +70,21 @@ const glossary: Record<TermId, GlossaryEntry> = {
   parameter: {
     plain: 'Learned numbers (dials)',
     tech: 'Parameters / weights',
-    short: 'The numbers inside the model that training adjusts. All of the model’s “knowledge” is stored in them, nothing else.',
+    short: 'The numbers inside the model that training adjusts. Everything the model learned in training is stored in them. To run, it also needs its code and tokenizer, and a prompt can add new information without changing them.',
     analogy: 'Thousands of tiny dials. Training turns each dial a little at a time until the guesses get good.',
-    real: 'Ours has 9,552. GPT-3 has 175 billion. Today’s frontier models likely have hundreds of billions to trillions.',
+    real: 'Ours has 9,552. GPT-3 has 175 billion. Llama 3’s largest has 405 billion. Most frontier labs don’t publish their sizes.',
   },
   position: {
     plain: 'Word-order signal',
     tech: 'Positional encoding (RoPE)',
-    short: 'Attention on its own cannot tell “dog bites man” from “man bites dog”. RoPE rotates each token’s query and key numbers by an angle based on its position, so order matters.',
+    short: 'Attention on its own cannot tell “dog bites man” from “man bites dog”, so models add a position signal. RoPE, the method used here, rotates each token’s query and key numbers by an angle based on its position. Other models use other methods.',
     analogy: 'Like the hands of a clock: each position turns the hand a bit more.',
     real: 'RoPE (Rotary Position Embedding) is used by Llama, Gemma, Mistral, Qwen and many others.',
   },
   attention: {
     plain: 'Looking back at earlier words',
     tech: 'Self-attention',
-    short: 'Each token decides which earlier tokens matter for it and mixes in their information. This is how “ate the …” can remember it was the bird that was eating.',
+    short: 'Each token weighs itself and the earlier tokens by how relevant they look, and mixes in their information. This is how “ate the …” can take into account that it was the bird that was eating.',
     analogy: 'Reading a sentence and glancing back at the important words.',
   },
   qkv: {
@@ -97,7 +97,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
     plain: 'Parallel lookers',
     tech: 'Attention heads (multi-head)',
     short: 'Attention runs several times side by side, each “head” free to focus on something different (e.g. the subject vs. the previous word).',
-    real: 'Ours: 2 heads per layer. GPT-3: 96 heads per layer.',
+    real: 'Ours: 2 heads per layer. GPT-3: 96 heads per layer. Many newer models let several heads share keys and values to save memory (grouped-query attention).',
   },
   causalMask: {
     plain: 'No peeking ahead',
@@ -118,26 +118,26 @@ const glossary: Record<TermId, GlossaryEntry> = {
   ffn: {
     plain: 'Thinking step',
     tech: 'Feed-forward network (SwiGLU MLP)',
-    short: 'After looking around, each token goes through a small network of “neurons” on its own. Much of the model’s stored knowledge lives here.',
-    real: 'SwiGLU (a gated version) is used by Llama, Gemma, Mistral and PaLM. In big models this part holds about two thirds of all parameters.',
+    short: 'After looking around, each token goes through a small network of “neurons” on its own. Research suggests a lot of learned knowledge is stored here.',
+    real: 'SwiGLU (a gated version) is used by Llama, Mistral and PaLM; Gemma uses its close cousin GeGLU. In large dense models this part typically holds about two thirds of each layer’s parameters.',
   },
   moe: {
     plain: 'Team of specialists',
     tech: 'Mixture of Experts (MoE)',
-    short: 'Instead of one giant thinking step, the model keeps many smaller “expert” sub-networks and a router that wakes up only the few relevant ones for each token.',
-    analogy: 'A hospital with many specialists: each patient only sees the two doctors they need, not the whole building.',
-    real: 'Used by many modern frontier models to stay fast while holding hundreds of billions to trillions of total parameters.',
+    short: 'Instead of one big thinking step, each layer keeps several “expert” sub-networks and a router that sends each token through only a few of them. Attention and other shared parts still run for every token.',
+    analogy: 'A hospital with many departments: each patient only visits a couple of them. Unlike real doctors, the experts don’t usually have neat, human-readable specialities.',
+    real: 'Used by models such as Mixtral, DeepSeek-V3 (671B total, about 37B used per token) and Gemini 1.5, so they can hold many parameters while doing less work per token.',
   },
   neuron: {
     plain: 'Feature detector',
     tech: 'Neuron / activation',
-    short: 'One number in the feed-forward layer. It “lights up” (becomes large) when the input matches a pattern it has learned.',
+    short: 'One number in the feed-forward layer. It becomes large when the input matches something it has learned to respond to. In practice, many neurons respond to a mix of patterns.',
   },
   layer: {
     plain: 'Floor of the building',
     tech: 'Layer / transformer block',
-    short: 'One attention step followed by one feed-forward step. Models stack many identical layers, each refining the result of the previous one.',
-    real: 'Ours: 2 layers. GPT-3: 96. Large modern models: around 60–130.',
+    short: 'One attention step followed by one feed-forward step. Models stack many layers with the same design, but each has its own dials and refines the result of the previous one.',
+    real: 'Ours: 2 layers. GPT-3: 96. Llama 3 405B: 126.',
   },
   logits: {
     plain: 'Raw scores',
@@ -150,40 +150,40 @@ const glossary: Record<TermId, GlossaryEntry> = {
     short: 'Turns raw scores into chances that are all positive and add up to 100%. Bigger scores get a much bigger share.',
   },
   temperature: {
-    plain: 'Creativity knob',
+    plain: 'Randomness knob',
     tech: 'Temperature',
-    short: 'Divides the scores before softmax. Low = the top choice wins almost always (predictable). High = chances even out (surprising, more mistakes).',
+    short: 'Divides the scores before softmax. Low = sharper chances, so the top choice wins more often (predictable). High = flatter chances, so unlikely pieces get picked more often (more varied, more odd picks). It doesn’t make answers more or less true.',
   },
   topK: {
     plain: 'Shortlist size',
     tech: 'Top-k sampling',
-    short: 'Only the k most likely tokens are allowed; the rest get 0%.',
+    short: 'Only the k most likely tokens are allowed; the rest get 0% and the survivors are rescaled to add up to 100%.',
   },
   topP: {
     plain: 'Shortlist by total chance',
     tech: 'Top-p (nucleus) sampling',
-    short: 'Keep the most likely tokens until their chances add up to p (e.g. 90%); drop the long tail of unlikely ones.',
+    short: 'Keep the most likely tokens until their chances add up to p (e.g. 90%), drop the long tail of unlikely ones, and rescale the rest to 100%.',
   },
   sampling: {
     plain: 'Picking the next piece',
     tech: 'Sampling / decoding',
-    short: 'Choosing one token using the chances, like spinning a wheel where likelier tokens get bigger slices. That is why the same question can get different answers.',
+    short: 'Decoding is choosing the next token from the chances. Sampling does it like spinning a wheel where likelier tokens get bigger slices, which is why the same question can get different answers. Greedy decoding is another way.',
   },
   greedy: {
     plain: 'Always the favourite',
     tech: 'Greedy decoding (temperature 0)',
-    short: 'Skip the wheel and always take the single most likely token. Fully repeatable, but can sound dull or loop.',
+    short: 'Skip the wheel and always take the single most likely token. Repeatable for the same scores (as in this app), but can sound dull or loop. Large servers can still vary slightly because of tiny numerical differences.',
   },
   autoregressive: {
     plain: 'One piece at a time, on repeat',
     tech: 'Autoregressive generation',
-    short: 'The chosen token is added to the text and the whole thing is fed back in to pick the next one. A reply of 100 tokens means 100 laps.',
+    short: 'The chosen token is added to the text and fed back in to pick the next one. A reply of 100 tokens means 100 laps.',
   },
   kvCache: {
     plain: 'Memory of earlier work',
     tech: 'KV cache',
-    short: 'Keys and Values of earlier tokens never change, so they are saved and reused. Each new lap only computes the newest token.',
-    real: 'Every production LLM server uses a KV cache; it is why replies stream quickly after the first token.',
+    short: 'While the earlier text and the weights stay the same, the keys and values of earlier tokens don’t change, so they are saved and reused. Each new lap computes only the newest token, which still looks back at the saved ones.',
+    real: 'Widely used by LLM serving systems: it avoids recomputing the whole text at every step.',
   },
   prefill: {
     plain: 'Reading the prompt',
@@ -194,12 +194,12 @@ const glossary: Record<TermId, GlossaryEntry> = {
     plain: 'Short-term memory size',
     tech: 'Context window',
     short: 'The maximum number of tokens the model can look at at once. Anything beyond it is simply not visible.',
-    real: 'Ours: 32 tokens. Modern models: 128,000 to over 1,000,000.',
+    real: 'Ours: 32 tokens. Llama 3.1: 128,000. Gemini 1.5: 1,000,000 or more.',
   },
   stopToken: {
     plain: '“I’m done” signal',
     tech: 'End-of-sequence / stop token',
-    short: 'A special token the model learns to produce when the answer is complete. Generation stops when it appears.',
+    short: 'A special token the model learns to produce when the answer is complete. The app stops when it appears, or earlier if it hits a length limit.',
   },
   inference: {
     plain: 'Using the model',
@@ -209,7 +209,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
   training: {
     plain: 'Learning from examples',
     tech: 'Training',
-    short: 'Show the model text, let it guess each next token, measure how wrong it was, and nudge every parameter to be a little less wrong. Repeat many times.',
+    short: 'Show the model text, let it guess each next token, measure how wrong it was, and nudge the parameters to be a little less wrong. Repeat many times.',
   },
   loss: {
     plain: 'Wrongness score',
@@ -235,39 +235,39 @@ const glossary: Record<TermId, GlossaryEntry> = {
   optimizer: {
     plain: 'Smart nudger',
     tech: 'Optimizer (AdamW)',
-    short: 'The rule that decides how big each nudge is. AdamW keeps a running average of past gradients so steps are smooth and well-sized.',
-    real: 'AdamW is the standard optimizer for training LLMs.',
+    short: 'The rule that turns gradients into nudges. AdamW keeps running averages of each dial’s past gradients and of their squares, so every dial gets its own smooth step size, and it gently shrinks large weights (weight decay).',
+    real: 'AdamW is the most widely used optimizer for training LLMs.',
   },
   learningRate: {
     plain: 'Step size',
     tech: 'Learning rate (+ schedule)',
-    short: 'How big each nudge is. Real training warms up from small steps, then slowly lowers the step size (a “cosine schedule”).',
+    short: 'How big each nudge is. Many training runs “warm up” by raising it over the first steps, then lower it gradually, often along a cosine curve.',
   },
   batch: {
     plain: 'Practice set',
     tech: 'Batch / training step',
-    short: 'A handful of text snippets graded together; one update of all parameters is one “step”.',
+    short: 'A batch is a handful of text snippets graded together. One training step = one update of the dials using one batch.',
   },
   pretraining: {
     plain: 'Reading everything',
     tech: 'Pre-training',
-    short: 'Stage 1: predict the next token on a huge pile of ordinary text. The model learns language and facts, but not how to be an assistant.',
-    real: 'Frontier models pre-train on trillions of tokens over weeks on thousands of GPUs.',
+    short: 'Usually the first stage: predict the next token on a huge pile of ordinary text. The model picks up language patterns and many facts (not always correctly), but not how to behave as an assistant.',
+    real: 'For example, Llama 3 was pre-trained on over 15 trillion tokens.',
   },
   baseModel: {
     plain: 'Raw text-continuer',
     tech: 'Base (pre-trained) model',
-    short: 'The model after stage 1. It continues any text in the style of its training data, but does not answer questions on purpose.',
+    short: 'The model after pre-training. It continues text in the style of its training data, but was not specifically trained to answer questions.',
   },
   sft: {
     plain: 'Learning to be an assistant',
     tech: 'Instruction tuning / SFT (supervised fine-tuning)',
-    short: 'Stage 2: keep training the base model on example conversations so it learns the chat format and to reply helpfully.',
+    short: 'Usually the next stage: keep training the base model on example conversations so it learns the chat format and to reply helpfully.',
   },
   lossMask: {
     plain: 'Only grade the answer',
     tech: 'Loss masking',
-    short: 'During chat training, only the assistant’s reply is graded; the user’s question is context, not something to imitate.',
+    short: 'In many chat-training recipes, including this app’s, only the assistant’s reply is graded; the user’s question is context, not something to imitate.',
   },
   chatTemplate: {
     plain: 'Script format',
@@ -282,39 +282,39 @@ const glossary: Record<TermId, GlossaryEntry> = {
   preference: {
     plain: 'Learning what people prefer',
     tech: 'Preference tuning (RLHF / DPO)',
-    short: 'Stage 3: show two answers, a person picks the better one, and the model is nudged to make the chosen kind more likely and the rejected kind less likely.',
-    real: 'RLHF (Reinforcement Learning from Human Feedback) and DPO (Direct Preference Optimization) are both used for frontier chat models.',
+    short: 'Often the next stage: show two answers, a person (or sometimes an AI judge) picks the better one, and the model is nudged to make the chosen kind more likely and the rejected kind less likely.',
+    real: 'Classic RLHF (Reinforcement Learning from Human Feedback) first trains a reward model, then uses reinforcement learning; InstructGPT used it. DPO (Direct Preference Optimization) learns straight from the pairs without that extra loop; Llama 3 used it.',
   },
   referenceModel: {
     plain: 'Frozen “before” copy',
     tech: 'Reference model',
-    short: 'A copy of the model before preference tuning. Changes are measured against it so the model shifts gently instead of forgetting everything.',
+    short: 'A copy of the model before preference tuning. Changes are measured against it, which discourages the model from drifting too far (it doesn’t guarantee small changes).',
   },
   hallucination: {
     plain: 'Confident nonsense',
     tech: 'Hallucination',
-    short: 'The model always produces likely-sounding tokens, even when it has no real knowledge. Likely-sounding is not the same as true.',
+    short: 'The model is trained to produce likely continuations, not to check facts, so it can state unsupported things fluently. Models can learn to say “I don’t know”, but not reliably. Likely-sounding is not the same as true.',
   },
   quantization: {
     plain: 'Rounding the dials to save memory',
     tech: 'Quantization (FP32 → INT8 / INT4)',
-    short: 'Storing every parameter with fewer bits (less precision) so a giant model shrinks by 4× to 8× and fits on smaller hardware with almost the same answers.',
-    analogy: 'Saving a photo as a crisp JPEG instead of a huge raw file: tiny differences invisible to the eye, much smaller file.',
-    real: 'Most open models run on laptops or phones at 4-bit or 8-bit quantization; going down to 2-bit usually breaks quality.',
+    short: 'Storing parameters with fewer bits (less precision). Compared with 32-bit, 8-bit weights are about 4× smaller and 4-bit about 8× (plus a little extra for scale factors), so a big model fits on smaller hardware. How much quality is lost depends on the model and the method.',
+    analogy: 'Saving a photo as a compressed JPEG instead of a huge raw file: often hard to tell apart, much smaller file, but squeeze too hard and it gets blocky.',
+    real: '8-bit and 4-bit versions of many open models run on laptops and desktop GPUs. Going down to 2-bit often hurts quality noticeably without special techniques.',
   },
   rag: {
     plain: 'Look it up, then answer',
     tech: 'RAG (Retrieval-Augmented Generation)',
-    short: 'Search an external pile of notes using embedding similarity, paste the best match into the prompt, and let the model answer using that fresh context.',
+    short: 'Search an external pile of notes (by keywords, by embedding similarity, or both), paste the best matches into the prompt, and let the model answer using that fresh context.',
     analogy: 'An open-book exam: instead of memorizing every document, you look up the right page and read it before answering.',
-    real: 'Used everywhere in enterprise search, customer support bots and coding assistants so models can use private or up-to-date facts without retraining.',
+    real: 'Widely used in enterprise search, support bots and coding assistants so models can use private or up-to-date facts without retraining. It can still go wrong if the search finds the wrong note or the model ignores it.',
   },
   toolCalling: {
     plain: 'Letting the model use apps',
     tech: 'Tool calling / AI agents',
-    short: 'The model writes a structured request (like a search or calculation) as ordinary text. The host app runs that tool, pastes the result back into the conversation, and the model continues.',
+    short: 'The model outputs a structured request (a tool name plus arguments, often as JSON). The app, or the provider’s servers, runs that tool and sends the result back, and the model continues.',
     analogy: 'A smart colleague who can’t touch the keyboard, so they write “please run 17 × 24”, you paste “408”, and they finish the email.',
-    real: 'This loop—think, call a tool, read the result, repeat—is how coding agents and web-browsing assistants work.',
+    real: 'Coding and web-browsing agents run this loop—think, call a tool, read the result, repeat—until the task is done or a limit stops them.',
   },
   probability: {
     plain: 'Chance',
@@ -354,9 +354,10 @@ export const en = {
     /** `params` is the formatted parameter count, e.g. “9,552”. */
     footer: (params: string) => (
       <>
-        Every number in this app comes from a real {params}-parameter transformer running in your browser: BPE tokens,
-        RoPE, multi-head attention, RMSNorm, SwiGLU, KV cache. Same recipe as GPT, Claude and Gemini; GPT-3 alone is about
-        18 million times bigger.
+        The live demos run a real {params}-parameter transformer in your browser: BPE tokens, RoPE, multi-head attention,
+        RMSNorm, SwiGLU, KV cache. The three-dial model, real-world figures and the tool-calling walkthrough are separate
+        examples. It shares its core design with open models like Llama; GPT-3 alone has about 18 million times more
+        parameters.
       </>
     ),
     footMeta: 'Made by Opus 5.5, Gemini Neon and Wassim Chegham · MIT',
@@ -371,17 +372,17 @@ export const en = {
     ),
     heroLede: () => (
       <>
-        ChatGPT, Claude, Gemini and Copilot all run on a <Term id="llm">text-predicting program</Term>. Strip away the
-        chat window and one skill remains: given some text, guess what comes next.
+        ChatGPT, Claude, Gemini and Copilot are apps built on <Term id="llm">text-predicting programs</Term>. Strip away
+        the chat window and one core skill remains: given some text, guess what comes next.
         <span className="lede-cta">
           Try it. <a href="#code">This is a real model, running in your browser</a>.
         </span>
       </>
     ),
-    dialsTitle: 'The smallest language model: three dials',
+    dialsTitle: 'A tiny language model: three dials',
     dialsIntro: () => (
       <>
-        Before the big machine, let’s build the tiniest possible one. It has exactly three{' '}
+        Before the big machine, let’s build a very simple one. It has exactly three{' '}
         <Term id="parameter">learned numbers (dials)</Term>, one score for each word that might follow “the cat”.
         Learning means turning the dials until the model’s guesses match the examples it was shown.
       </>
@@ -396,14 +397,15 @@ export const en = {
       </>
     ),
     rulesTitle: 'Five rules of the game',
-    rulesIntro: 'Everything in this app, and inside GPT, Claude or Gemini, follows from these five rules.',
+    rulesIntro:
+      'These five ideas describe this app’s model, and the core of how text LLMs like GPT, Claude or Gemini write. Big systems add much more around them.',
     rules: [
       {
         title: 'Text becomes numbers',
         body: () => (
           <>
             The text is cut into <Term id="token">text pieces</Term>, and every piece is swapped for a list of{' '}
-            <Term id="embedding">meaning numbers</Term>. Models never see letters.
+            <Term id="embedding">meaning numbers</Term>. The model only receives numbers, never letters.
           </>
         ),
       },
@@ -412,8 +414,8 @@ export const en = {
         body: () => (
           <>
             Multiply, add, compare, repeat: <Term id="layer">floors</Term> of <Term id="attention">looking back</Term>{' '}
-            and <Term id="ffn">thinking</Term>, every step using learned dials. There are no hand-written rules or
-            databases inside.
+            and <Term id="ffn">thinking</Term>, every step using learned dials. Its behaviour comes from those dials, not
+            from hand-written rules or a database of facts.
           </>
         ),
       },
@@ -431,7 +433,8 @@ export const en = {
         body: () => (
           <>
             The picked piece is added to the text and the whole game runs again,{' '}
-            <Term id="autoregressive">one piece at a time</Term>, until a <Term id="stopToken">“done” signal</Term>.
+            <Term id="autoregressive">one piece at a time</Term>, until a <Term id="stopToken">“done” signal</Term> or a
+            length limit.
           </>
         ),
       },
@@ -440,8 +443,8 @@ export const en = {
         body: () => (
           <>
             <Term id="training">Training</Term> shows the model real text, measures how <Term id="loss">wrong</Term>{' '}
-            each guess was, and nudges every dial to be a little less wrong. Using the model afterwards (
-            <Term id="inference">inference</Term>) changes nothing inside it.
+            each guess was, and nudges the dials to be a little less wrong. Using the model afterwards (
+            <Term id="inference">inference</Term>) doesn’t change the dials.
           </>
         ),
       },
@@ -452,7 +455,7 @@ export const en = {
     acGuesses: 'Its guesses for the next piece:',
     acHint: () => (
       <>
-        Click a guess to accept it and look at the new guesses. That loop, guess and append, is how every LLM writes. The{' '}
+        Click a guess to accept it and look at the new guesses. That loop, guess and append, is how text LLMs write. The{' '}
         <b>·</b> means “starts a new word”.
       </>
     ),
@@ -462,7 +465,7 @@ export const en = {
       </>
     ),
     /** Keep the model words “sat”, “ate”, “ran” in English. */
-    dialsPerfect: 'A perfect model would say: “sat” 4 times in 7, “ate” 2 in 7, “ran” 1 in 7.',
+    dialsPerfect: 'The best this model can do: give “sat” a 4-in-7 chance, “ate” 2 in 7 and “ran” 1 in 7, the same shares as in the examples.',
     dialsMachine: () => (
       <>
         The model: 3 dials → <Term id="softmax">scores → percentages</Term>
@@ -491,14 +494,16 @@ export const en = {
     reset: 'Reset',
     chartY: 'wrongness over nudges',
     chartX: 'nudges →',
-    dialsOutro: 'That is the whole idea of training. A real LLM does exactly this with billions of dials and trillions of examples.',
+    dialsOutro:
+      'That is the whole idea of training. Training a real LLM follows the same principle, with billions of dials and trillions of example pieces.',
     scaleLabel: 'Number of dials (parameters). Each grid line is 10× more than the one before.',
     scaleThree: 'Three-dial model',
     scaleOurs: 'Our tiny LLM',
     scaleOutro: () => (
       <>
-        Newer frontier models (GPT-4 and later, Claude, Gemini) don’t publish their sizes; public estimates run from
-        hundreds of billions to trillions of dials. The recipe is the one you can play with in this app:{' '}
+        GPT-4 and later, Claude and Gemini don’t publish their sizes, so any figure you see for them is an outside
+        estimate. Open models give a sense of scale: Llama 3’s largest has 405 billion dials. The core idea is the one
+        you can play with here:{' '}
         <Term id="token" tech={false}>
           pieces
         </Term>{' '}
@@ -530,7 +535,7 @@ export const en = {
         <Term id="parameter" tech={false}>
           dial
         </Term>{' '}
-        <Term id="llm">LLM</Term> in your browser.
+        <Term id="llm">language model</Term> in your browser.
       </>
     ),
     modelAria: 'Which model plays',
@@ -565,19 +570,19 @@ export const en = {
   },
 
   stages: {
-    inReal: 'In GPT, Claude, Gemini…',
+    inReal: 'In large LLMs:',
     /** `n` is the square number (1–10), `name` its plain name. */
     squareAria: (n: number, name: string) => `Square ${n}: ${name}`,
     /** `lap` is the current lap number (≥ 2). */
     decodeNote: (lap: number) => (
       <>
-        Lap {lap}: only the <b>newest</b> piece is processed. Earlier pieces were already worked out in previous laps and
-        are reused from the <Term id="kvCache">memory of earlier work</Term>. Faded rows are reused.
+        Lap {lap}: only the <b>newest</b> piece gets fresh work. Earlier pieces’ keys and values were already worked out
+        in previous laps and are reused from the <Term id="kvCache">memory of earlier work</Term>. Faded rows are reused.
       </>
     ),
     prompt: {
       title: 'Your text goes in',
-      real: 'exactly the same: the model receives text and returns scores for the next piece. Nothing else.',
+      real: 'the core step is the same: the model receives tokens and returns scores for the next one. Some models also take images or audio, and the app around them adds much more.',
       body: () => (
         <>
           <p>
@@ -602,20 +607,20 @@ export const en = {
       /** `chars` lists the characters that were removed. */
       dropped: (chars: string) => (
         <>
-          Removed characters this tiny tokenizer cannot read: <b>{chars}</b>. Real tokenizers work on raw bytes, so they
-          can read anything.
+          Removed characters this tiny tokenizer cannot read: <b>{chars}</b>. Byte-level tokenizers (like GPT’s) can
+          encode any text.
         </>
       ),
     },
     tokens: {
       title: 'Cut the text into pieces',
-      real: 'use the same idea (BPE) with 50,000–250,000 pieces learned from bytes, so they can read any language, emoji or code.',
+      real: 'subword tokenizers (often BPE-style) with far bigger dictionaries (GPT-2: 50,257 pieces; Llama 3: 128,256). Byte-level ones can encode any language, emoji or code.',
       body: () => (
         <>
           <p>
             The model cannot read letters. A <Term id="tokenizer">text splitter</Term> cuts the text into{' '}
-            <Term id="token">pieces</Term> and replaces each one with its number in the{' '}
-            <Term id="vocabulary">dictionary of pieces</Term>.
+            <Term id="token">pieces</Term> and replaces each one with its ID number in the{' '}
+            <Term id="vocabulary">dictionary of pieces</Term>. The ID is just a label.
           </p>
           <p>
             The dictionary was built with <Term id="bpe">glue-the-common-pairs</Term>: start from single letters, glue the
@@ -653,8 +658,9 @@ export const en = {
             <Term id="embedding">meaning numbers</Term>. The model simply looks up the row for each piece.
           </p>
           <p>
-            Nobody wrote these numbers by hand. Training nudged them until pieces used the same way got similar rows.
-            That is why animals cluster together on the map.
+            Nobody wrote these numbers by hand. Training nudged them, and pieces used the same way tend to end up with
+            similar rows. That is why animals mostly land near each other on the map (squashing {d} numbers into 2 for
+            drawing distorts some distances).
           </p>
         </>
       ),
@@ -668,13 +674,13 @@ export const en = {
     },
     attention: {
       title: 'Look back at the important pieces',
-      real: 'the same steps, but with dozens of parallel lookers per floor (GPT-3: 96) and 30–130 floors.',
+      real: 'the same steps, with many more parallel lookers and floors (GPT-3: 96 of each). Many newer models let lookers share keys and values to save memory.',
       body: () => (
         <>
           <p>
-            Each piece asks: “which earlier pieces matter for me?” It sends out a{' '}
-            <Term id="qkv">question (query)</Term>, compares it with every earlier piece’s label (key), and mixes in the
-            content (value) of the best matches.
+            Each piece asks: “which pieces so far matter for me?” It sends out a{' '}
+            <Term id="qkv">question (query)</Term>, compares it with the label (key) of every earlier piece and its own,
+            and mixes in the content (value) of the best matches.
           </p>
           <ol className="substeps">
             <li>
@@ -729,14 +735,14 @@ export const en = {
     },
     ffn: {
       title: 'Think it over',
-      real: 'this step holds about two thirds of all the dials. GPT-3 has 49,152 neurons per floor; ours has 32.',
+      real: 'in large dense models this step typically holds about two thirds of each floor’s dials. GPT-3 has 49,152 neurons per floor; ours has 32.',
       /** `hidden` is the number of neurons. */
       body: (hidden: number) => (
         <>
           <p>
             Now each piece is processed on its own by a small network of {hidden}{' '}
-            <Term id="neuron">feature detectors</Term>. Each one lights up when it recognises a pattern it learned in
-            training, like “we are inside a bird sentence”.
+            <Term id="neuron">feature detectors</Term>. Each one responds to patterns it picked up in training, though
+            single neurons are often hard to name.
           </p>
           <p>
             The lit-up neurons write their findings back onto the <Term id="residual">running notes</Term>. A{' '}
@@ -754,13 +760,14 @@ export const en = {
     },
     layers: {
       title: 'Repeat on every floor',
-      real: 'GPT-3 stacks 96 floors; today’s large models use roughly 60–130. Each floor has its own dials.',
+      real: 'GPT-3 stacks 96 floors; Llama 3 405B has 126. Each floor has its own dials.',
       /** `layers` is the number of floors in our model. */
       body: (layers: number) => (
         <>
           <p>
-            “Look back” + “think” together make one <Term id="layer">floor of the building</Term>. Models stack identical
-            floors; each one reads the notes left by the floor below and adds more. Ours has {layers}.
+            “Look back” + “think” together make one <Term id="layer">floor of the building</Term>. Models stack floors with
+            the same design but their own dials; each one reads the notes left by the floor below and adds more. Ours has{' '}
+            {layers}.
           </p>
           <p>
             Peek at the notes after each step: if we forced a guess right there, what would it be? Watch the guess sharpen
@@ -776,11 +783,12 @@ export const en = {
           The <Term id="residual">running notes</Term> for “{word}”, floor by floor, with the guess they would give
         </>
       ),
-      lensNote: 'This peeking trick is called the “logit lens”; researchers use it to study what real models think mid-way.',
+      lensNote:
+        'This peeking trick is called the “logit lens”; researchers use it to study what real models predict part-way through.',
     },
     logits: {
       title: 'Score every possible next piece',
-      real: 'the same, but for every one of 50,000–250,000 pieces, at every single step.',
+      real: 'the same, but for every piece of a much bigger dictionary (Llama 3: 128,256), at every step.',
       /** `vocab` is the vocabulary size. */
       body: (vocab: number) => (
         <>
@@ -801,7 +809,7 @@ export const en = {
     },
     softmax: {
       title: 'Turn scores into chances',
-      real: 'identical. Chat apps usually set the creativity knob between 0.2 and 1.',
+      real: 'the same maths. Many apps and APIs let the temperature be adjusted; defaults vary.',
       body: () => (
         <>
           <p>
@@ -809,7 +817,7 @@ export const en = {
             100%. Bigger scores get a <em>much</em> bigger share.
           </p>
           <p>
-            The <Term id="temperature">creativity knob</Term> divides the scores first. Slide it and watch the chances
+            The <Term id="temperature">randomness knob</Term> divides the scores first. Slide it and watch the chances
             sharpen (low) or flatten (high).
           </p>
         </>
@@ -820,13 +828,13 @@ export const en = {
           All {vocab} chances add up to <b>100%</b>. Top-10 shown here hold <b className="num">{top10}</b>.
         </>
       ),
-      knob: 'Creativity knob',
+      knob: 'Randomness knob',
       low: '0 · always the favourite',
       high: '2 · wild',
     },
     sample: {
       title: 'Spin the wheel, pick one piece',
-      real: 'the same weighted pick. It is why asking twice can give two different answers.',
+      real: 'when sampling is on, the same kind of weighted pick is why asking twice can give two different answers.',
       body: () => (
         <>
           <p>
@@ -835,8 +843,8 @@ export const en = {
           </p>
           <p>
             Two shortlists cut off the long tail first: <Term id="topK">top-k</Term> keeps the k favourites,{' '}
-            <Term id="topP">top-p</Term> keeps favourites until their chances add up to p. Set the knob to 0 for{' '}
-            <Term id="greedy">always the favourite</Term>.
+            <Term id="topP">top-p</Term> keeps favourites until their chances add up to p; the survivors are rescaled to
+            100%. Set the knob to 0 for <Term id="greedy">always the favourite</Term>.
           </p>
         </>
       ),
@@ -857,18 +865,19 @@ export const en = {
     },
     append: {
       title: 'Add the piece and go again',
-      real: 'a 500-word answer is roughly 650 laps. The KV cache is why the words then stream out quickly.',
+      real: 'a 500-word English answer is roughly 650–700 laps. The KV cache saves redoing earlier pieces at every lap.',
       /** `context` is the context-window size in pieces. */
       body: (context: number) => (
         <>
           <p>
-            The picked piece is glued onto the text and the pawn goes back to square 2. Only the new piece needs work: the{' '}
-            <Term id="kvCache">memory of earlier work</Term> keeps every earlier piece’s key and value.
+            The picked piece is glued onto the text and the pawn goes back to square 2. Only the new piece needs fresh
+            work: the <Term id="kvCache">memory of earlier work</Term> keeps every earlier piece’s key and value.
           </p>
           <p>
             The first lap read the whole prompt at once (<Term id="prefill">prefill</Term>); every later lap handles one
-            piece (decode). The game ends when the model picks a <Term id="stopToken">“done” signal</Term> or runs out of{' '}
-            <Term id="context">short-term memory</Term> ({context} pieces here).
+            piece (decode). The game ends when the model picks a <Term id="stopToken">“done” signal</Term> or hits a
+            length limit. Once the <Term id="context">short-term memory</Term> ({context} pieces here) is full, this app
+            drops the oldest pieces and rebuilds the cache.
           </p>
         </>
       ),
@@ -891,8 +900,8 @@ export const en = {
     title: 'How chat assistants are made',
     lede: () => (
       <>
-        ChatGPT, Claude, Gemini and Copilot are apps built around an LLM: the same kind of next-piece guesser you met on
-        the board. Two ingredients turn that guesser into an assistant: the conversation is{' '}
+        ChatGPT, Claude, Gemini and Copilot are apps built around LLMs: much bigger next-piece guessers of the same basic
+        kind you met on the board. Two key ingredients turn that guesser into an assistant: the conversation is{' '}
         <b>formatted as one long text</b>, and the model gets <b>extra training</b> to play the assistant’s part. Here
         is each ingredient, live.
       </>
@@ -914,35 +923,38 @@ export const en = {
       </>
     ),
     stagesTitle: 'Three stages of training',
-    stagesIntro: 'Every modern chat assistant is trained in roughly these three stages.',
+    stagesIntro:
+      'A common recipe for chat assistants has these three stages. Details vary between labs, and many aren’t public.',
     prefTitle: 'Teach it your taste: preference tuning, live',
     prefIntro: () => (
       <>
         Stage 3 in action. The model shows two answers, you pick the one you prefer, and the model is nudged towards it
-        with <Term id="preference">DPO</Term>, a method used on real chat models.
+        with <Term id="preference">DPO</Term>, a method used to train open chat models such as Llama 3. Answer A is the
+        model’s own reply; B is its reply about another animal, with the animal swapped in.
       </>
     ),
     extrasTitle: 'What big assistants add on top',
     extrasIntro:
-      'Everything above works the same way at scale. Frontier assistants add a few more layers, all built from the same next-piece game.',
+      'The ideas above carry over to big systems, which add more on top. Many details aren’t public, so these are common, documented examples.',
     extras: {
       scale: {
         title: 'Far more of everything',
         /** `stories` is the number of training sentences in our toy dataset. */
         body: (stories: number) => (
           <>
-            Trillions of training pieces instead of {stories} sentences, many more <Term id="layer">floors</Term>, and a{' '}
-            <Term id="context">short-term memory</Term> of hundreds of thousands of pieces, so whole books fit in one
-            conversation.
+            Trillions of training pieces (Llama 3: over 15 trillion) instead of {stories} sentences, many more{' '}
+            <Term id="layer">floors</Term>, and a <Term id="context">short-term memory</Term> of 128,000 pieces or more,
+            enough for a long book.
           </>
         ),
       },
       moe: {
-        title: 'Only waking up the specialists needed',
+        title: 'Only waking up the experts needed',
         body: () => (
           <>
-            Many frontier models use a <Term id="moe">team of specialists</Term>: a small router sends each piece to
-            just a few sub-networks instead of running every dial, keeping huge models fast.
+            Some models, such as Mixtral, DeepSeek-V3 and Gemini 1.5, use a <Term id="moe">team of specialists</Term>: a
+            router sends each piece through only a few expert sub-networks per floor, so only part of the dials work on
+            any one piece. That saves computation per piece.
           </>
         ),
       },
@@ -950,8 +962,9 @@ export const en = {
         title: 'Thinking before answering',
         body: () => (
           <>
-            “Reasoning” models first write scratch notes, then the answer. The notes are ordinary pieces, generated lap by
-            lap; they simply give the model more laps to work things out.
+            “Reasoning” models are trained to work through a problem in extra pieces before answering. These are
+            generated lap by lap like any other piece, giving the model more laps to work things out. Some apps show
+            them, others hide or summarise them, and they aren’t a complete record of the model’s calculation.
           </>
         ),
       },
@@ -959,8 +972,9 @@ export const en = {
         title: 'Using tools',
         body: () => (
           <>
-            To search the web or run code, the model writes a specially formatted request in its reply. The app runs it,
-            pastes the result back into the text, and the model continues from there.
+            To search the web or run code, the model outputs a structured request (a tool name plus arguments) instead
+            of a normal reply. The app, or the provider’s servers, runs it and sends the result back, and the model
+            continues from there.
           </>
         ),
       },
@@ -968,19 +982,20 @@ export const en = {
         title: 'Pictures and sound',
         body: () => (
           <>
-            Images and audio are cut into patches, turned into <Term id="embedding">meaning numbers</Term> too, and placed
-            in the same stream as the text pieces.
+            Multimodal models turn images or audio into lists of numbers too, often with a separate encoder (for
+            example, cutting an image into small patches), so the model can attend to them alongside the text. The exact
+            method varies between models.
           </>
         ),
       },
       safety: {
-        title: 'Safety training',
+        title: 'Safety measures',
         body: () => (
           <>
-            More <Term id="preference">preference tuning</Term> and rules in the{' '}
-            <Term id="systemPrompt">behind-the-scenes instructions</Term> teach the model to refuse harmful requests and
-            admit uncertainty. It is still only shifting chances, which is why{' '}
-            <Term id="hallucination">confident nonsense</Term> can still happen.
+            Labs combine extra training such as <Term id="preference">preference tuning</Term>,{' '}
+            <Term id="systemPrompt">behind-the-scenes instructions</Term>, separate safety filters and limits on what
+            tools may do. These help models refuse harmful requests and admit uncertainty, but don’t make mistakes
+            impossible, so <Term id="hallucination">confident nonsense</Term> can still happen.
           </>
         ),
       },
@@ -1019,7 +1034,7 @@ export const en = {
       `It never learned the chat format, so it continues the text like a story and never says it is done. The app cut it off after ${n} pieces.`,
     stages: {
       preTerm: 'Reading everything',
-      preBody: 'Guess the next piece of ordinary text, over and over. The model learns words, grammar and facts.',
+      preBody: 'Guess the next piece of ordinary text, over and over. The model picks up words, grammar and many facts.',
       /** `n` is the number of sentences, `example` an English example sentence. */
       preOurs: (n: number, example: string) => (
         <>
@@ -1028,7 +1043,8 @@ export const en = {
       ),
       preReal: () => (
         <>
-          <b>Real:</b> trillions of pieces of web pages, books and code, for weeks on thousands of GPUs.
+          <b>Real:</b> for example, Llama 3 read over 15 trillion pieces of web pages, code and more, on up to 16,000
+          GPUs.
         </>
       ),
       sftTerm: 'Learning to be an assistant',
@@ -1041,19 +1057,21 @@ export const en = {
       /** `n` is the number of example conversations. */
       sftData: (n: number) => (
         <>
-          <b>Ours:</b> {n} conversations. <b>Real:</b> hundreds of thousands or more, many written or checked by people.
+          <b>Ours:</b> {n} conversations. <b>Real:</b> usually far more, mixing examples written or checked by people
+          with examples generated by other models.
         </>
       ),
       prefTerm: 'Learning what people prefer',
       prefBody: () => (
         <>
           People compare two answers and pick the better one. The model is nudged toward the winners, measured against a{' '}
-          <Term id="referenceModel">frozen “before” copy</Term> so it doesn’t drift too far.
+          <Term id="referenceModel">frozen “before” copy</Term> that discourages drifting too far.
         </>
       ),
       prefData: () => (
         <>
-          <b>Ours:</b> your clicks, just below. <b>Real:</b> very large numbers of comparisons (RLHF, DPO and similar).
+          <b>Ours:</b> your clicks, just below. <b>Real:</b> many comparisons from people or AI judges, used with RLHF
+          (a reward model plus reinforcement learning), DPO or similar methods.
         </>
       ),
     },
@@ -1063,39 +1081,41 @@ export const en = {
       /** `step` is the current nudge (0–16). */
       nudging: (step: number) => (
         <>
-          Nudging: step <b className="num">{step}</b> of 16. Each step makes your pick more likely and the other less
-          likely, compared with the frozen copy.
+          Nudging: step <b className="num">{step}</b> of 16. Each step pushes your pick up and the other down, compared
+          with the frozen copy.
         </>
       ),
       undo: 'Undo tuning',
-      chanceLabel: 'Chance the model writes each exact answer',
+      chanceLabel: 'Chance the model writes each exact answer, then stops',
       aBefore: 'A before',
       aNow: 'A now',
       bBefore: 'B before',
       bNow: 'B now',
       askNow: 'Ask it now and it answers:',
       realNote:
-        'In real models, preference tuning runs over thousands of comparisons to shape style, helpfulness and safety—not to edit facts.',
+        'In real models, preference tuning uses many comparisons and mainly targets style, helpfulness and safety, though it can also change which facts a model states.',
     },
     hallucTitle: 'Why LLMs hallucinate, live',
     hallucIntro: () => (
       <>
-        Ask the chat model about something it never saw in training. Because <Term id="softmax">softmax</Term> always
-        forces all chances to add up to 100%, the model has no built-in “I don’t know” button—it still picks the
-        highest-scoring pieces and writes <Term id="hallucination">confident nonsense</Term>.
+        Ask the chat model about something it never saw in training. It was only trained to continue text plausibly, and
+        none of its examples ever said “I don’t know”, so it answers anyway with a pet it does know:{' '}
+        <Term id="hallucination">confident nonsense</Term>.
       </>
     ),
     halluc: {
       pickLabel: 'Ask about an animal it never trained on',
       inputAria: 'Unknown question',
       splitLabel: (n: number) => `How the tokenizer splits your question (${n} pieces · yellow = shattered into single letters)`,
-      splitNote: 'Words outside its pet stories are chopped into tiny pieces it barely knows how to connect.',
+      splitNote:
+        'Here, words outside its pet stories are chopped into tiny pieces it never learned to connect. Big models also split rare words but can often still handle them.',
       replyLabel: 'What the real chat model answers anyway',
       probsLabel: 'Its real top-5 chances for the very first token of the reply',
       whyNote: () => (
         <>
-          Every lap must pick <em>some</em> piece from the dictionary. High probability means “most likely given the
-          patterns I saw”, never “verified fact”.
+          Softmax only makes the chances add up to 100%; it doesn’t stop a model from saying “I don’t know”. Bigger
+          models can learn to say it, though not reliably. A high chance means “most likely given my training”, never
+          “verified fact”.
         </>
       ),
     },
@@ -1103,8 +1123,9 @@ export const en = {
     ctxIntro: (max: number) => (
       <>
         A model can only look at its <Term id="context">short-term memory</Term> ({max} pieces here). Add turns to this
-        conversation and watch the earliest messages slide off the left edge—once they fall out of view, the model
-        literally cannot see them.
+        conversation: once there are more than {max} pieces, this demo cuts the oldest ones off the left edge, and the
+        model can no longer see them. Real apps may instead refuse, trim, summarise or search old messages, and even
+        inside the window a model doesn’t always use every detail.
       </>
     ),
     ctxLab: {
@@ -1114,36 +1135,38 @@ export const en = {
         `${total} / ${max} tokens${dropped > 0 ? ` · ${dropped} dropped` : ' · all in view'}`,
       droppedTitle: 'outside the context window: invisible to the model',
       overflowNote: (dropped: number) =>
-        `The first ${dropped} pieces (crossed out) fell out of the 32-token window—including the system prompt and early turns.`,
+        `The first ${dropped} pieces (crossed out) fell out of the 32-token window, including the system prompt and early turns.`,
       fitsNote: (max: number) => `Everything fits inside the ${max}-token window, so the model sees the full history.`,
       replyLabel: 'Model’s live reply (seeing only the visible tiles):',
     },
     ragTitle: 'External memory: search first, then answer',
     ragIntro: () => (
       <>
-        You don’t need to retrain a model to give it new notes. <Term id="rag">RAG</Term> turns your query into{' '}
-        <Term id="embedding">meaning numbers</Term>, finds the closest note by similarity, pastes it into the prompt,
-        and lets the model continue.
+        You don’t need to retrain a model to give it new notes. <Term id="rag">RAG</Term> searches a pile of notes,
+        pastes the best match into the prompt, and lets the model continue. This demo searches by averaging the{' '}
+        <Term id="embedding">meaning numbers</Term> of each word and comparing their direction, so it mostly matches
+        shared words; real systems use dedicated embedding models, keyword search, or both.
       </>
     ),
     ragLab: {
       queryLabel: 'Search query (embedded with the real model weights)',
       scoresLabel: 'Real cosine similarity between your query and each note',
       topMatch: 'top match → pasted into prompt',
-      injectedLabel: 'The augmented prompt (blue = retrieved note, yellow = model’s live continuation)',
+      injectedLabel: 'The augmented prompt (blue = retrieved note, yellow = the base model’s live continuation)',
       howNote: () => (
         <>
-          Because the matching note is now sitting right inside the <Term id="context">context window</Term>, attention
-          can read it directly—no weights changed.
+          Because the matching note now sits inside the <Term id="context">context window</Term>, attention can use it,
+          with no weights changed. A similar note isn’t necessarily a true or relevant one, and a model can still ignore
+          it.
         </>
       ),
     },
     toolTitle: 'Tool calling: how AI agents act',
     toolIntro: () => (
       <>
-        An LLM cannot run code or search the web on its own. Instead, <Term id="toolCalling">tool calling</Term> turns
-        actions into text: the model writes a request, the app runs it and pastes the result back into the same stream,
-        and the model keeps writing.
+        An LLM can’t run code or search the web by itself. With <Term id="toolCalling">tool calling</Term>, the model
+        outputs a structured request, the app runs the tool, and the result is added to the conversation so the model
+        can continue. This walkthrough is scripted, since our tiny model was never trained to use tools.
       </>
     ),
     toolLab: {
@@ -1153,12 +1176,17 @@ export const en = {
       steps: ['User asks', 'Model calls tool', 'App runs tool', 'Model answers'],
       stepNotes: [
         () => <>The user asks something the model shouldn’t guess from memory.</>,
-        () => <>Instead of guessing, the model writes a structured tool request—just ordinary tokens in the stream.</>,
-        () => <>The host app spots <code>&lt;tool_call&gt;</code>, runs the real tool, and pastes the result back in.</>,
-        () => <>Now the answer is in the context window, so the model reads it and writes a grounded reply.</>,
+        () => (
+          <>
+            Instead of guessing, the model outputs a structured tool request. It is still generated as tokens, but the
+            app receives it as a tool call rather than as reply text.
+          </>
+        ),
+        () => <>The app spots <code>&lt;tool_call&gt;</code>, runs the tool, and adds the result to the stream.</>,
+        () => <>Now the answer is in the context window, so the model can read it and write a reply based on it.</>,
       ],
       streamTokens: (n: number) => `${n} pieces in the flattened stream so far`,
-      note: 'Agents simply repeat this loop—call a tool, read the result, decide the next step—until the task is done.',
+      note: 'Agents repeat this loop—call a tool, read the result, decide the next step—until the task is done or a limit stops them.',
     },
   },
 
@@ -1195,7 +1223,7 @@ export const en = {
     cycle: (params: string) => (
       <>
         <li>
-          <b>Grab a handful</b> of 8 snippets from the sentences (<Term id="batch">practice set</Term>).
+          <b>Grab a handful</b> of 8 snippets from the sentences (<Term id="batch">a batch</Term>).
         </li>
         <li>
           <b>Guess</b> every next piece in them, exactly like on the board.
@@ -1208,7 +1236,8 @@ export const en = {
           <Term id="backprop">backpropagation</Term>).
         </li>
         <li>
-          <b>Nudge all {params} dials</b> a little (<Term id="optimizer">AdamW</Term>). Repeat.
+          <b>Nudge the {params} dials</b> a little (<Term id="optimizer">AdamW</Term>): that is one training step.
+          Repeat.
         </li>
       </>
     ),
@@ -1227,7 +1256,7 @@ export const en = {
     chartX: 'training steps →',
     /** `vocab` is the vocabulary size, `value` the formatted blind-guess loss. */
     blind: (vocab: number, value: string) =>
-      `Blind guessing among ${vocab} pieces would score about ${value}; random dials start even worse. It never reaches 0, because many sentences really do have several possible next words.`,
+      `Blind guessing among ${vocab} pieces would score about ${value}; random dials start even worse. It can’t reach 0 on these sentences, because the same words are often followed by different next words.`,
     watchTitle: 'Watch it learn: its top guesses right now',
     watchEmpty: 'Press “Start training”. Before any step, the guesses are random noise.',
     mapTitle: () => (
@@ -1238,8 +1267,8 @@ export const en = {
     mapLegend: () => (
       <>
         <span className="key-dot g-a" /> animals <span className="key-dot g-f" /> food <span className="key-dot g-v" />{' '}
-        actions <span className="key-dot g-p" /> places. Similar words drift together as training goes on, though nobody
-        told the model they were similar.
+        actions <span className="key-dot g-p" /> places. Words used in similar ways tend to drift together as training
+        goes on, though nobody told the model they were similar. Squashing to 2D distorts some distances.
       </>
     ),
     mapEmpty: 'The map appears when training starts.',
@@ -1253,8 +1282,8 @@ export const en = {
     /** `grad` is the formatted gradient size (or “—”). */
     lrNote: (grad: string) => (
       <>
-        Real LLM training does this too: small steps while warming up, big steps, then gradually smaller steps to settle
-        in. Gradient size right now: <span className="num">{grad}</span>.
+        Many real LLM training runs do something similar: smaller steps while warming up, the biggest steps, then
+        gradually smaller steps to settle in. Gradient size right now: <span className="num">{grad}</span>.
       </>
     ),
   },
@@ -1264,9 +1293,10 @@ export const en = {
     /** `total` is the formatted parameter count. */
     lede: (total: string) => (
       <>
-        This is the entire model. {total} numbers, nothing else: no word lists, no rules, no database. Each square below
+        These are all {total} learned numbers of the model. To run, they also need the tokenizer’s dictionary of pieces
+        and the code for each step, but there is no hand-written rule list and no database of facts. Each square below
         is one <Term id="parameter">learned number</Term>; magenta is positive, teal is negative. Everything the model
-        “knows” is in these patterns.
+        learned in training is in these patterns.
       </>
     ),
     modelAria: 'Model',
@@ -1278,17 +1308,18 @@ export const en = {
     quantTitle: 'Shrink the model: quantization, live',
     quantIntro: () => (
       <>
-        Try <Term id="quantization">rounding the dials</Term> to fewer bits. Every grid below updates in real time—watch
-        the smooth shades snap into chunky stripes while the prediction stays intact… until 2-bit.
+        Try <Term id="quantization">rounding the dials</Term> to fewer bits. This demo rounds each table to a few levels
+        and runs the usual maths on the rounded values: a simulation, since real low-bit formats also pack the bits and
+        use special code. Watch the smooth shades snap into chunky stripes, and see whether the prediction survives.
       </>
     ),
     quantAria: 'Weight precision',
     quantBits: (b: number) => (b === 32 ? '32-bit (full)' : `${b}-bit`),
-    quantMemLabel: 'Memory for all weights',
-    quant70b: (gb: string) => `At 70B scale: ~${gb} GB`,
+    quantMemLabel: 'Weight storage if packed (theoretical)',
+    quant70b: (gb: string) => `A 70B-parameter model’s weights: ~${gb} GB, plus scale factors and runtime memory`,
     quantTestLabel: (prompt: string) => `Live test: “${prompt} …” (expected: bone)`,
-    quantOk: 'Still predicts the right word—smaller model, same answer.',
-    quantBroken: 'Too coarse: rounding destroyed the subtle patterns and broke the prediction.',
+    quantOk: 'This probe still predicts the same word.',
+    quantBroken: 'Too coarse for this tiny model: the prediction changed. Real results depend on the model and the method.',
     sectionIn: 'Reading in: the dictionary of meaning numbers',
     sectionFloor: (floor: number) => `Floor ${floor}: looking back, then thinking`,
     sectionOut: 'Writing out: final leveller and the scorer',
@@ -1318,7 +1349,7 @@ export const en = {
 
   glossaryPage: {
     title: 'Glossary',
-    lede: 'Every word used in this app, in plain language first, with the term engineers use beside it. You will meet these exact terms in articles about GPT, Claude, Gemini or Llama.',
+    lede: 'Every word used in this app, in plain language first, with the term engineers use beside it. You will meet these terms in articles about GPT, Claude, Gemini or Llama.',
     find: 'Find a word',
     placeholder: 'e.g. attention, token, temperature',
     none: (q: string) => `No word matches “${q}”. Try a shorter search.`,
@@ -1342,7 +1373,7 @@ export const en = {
     title: 'The real LLM running in your browser',
     lede: (params: string) => (
       <>
-        Every number in this app is computed live by a real {params}-parameter Llama-style{' '}
+        The live demos in this app are computed by a real {params}-parameter Llama-style{' '}
         <Term id="transformer">decoder-only transformer</Term> written from scratch in TypeScript—no backend, no API
         keys, no ML libraries. Here is its architecture and its actual source code.
       </>
@@ -1350,7 +1381,8 @@ export const en = {
     archTitle: 'Architecture at a glance',
     archIntro: () => (
       <>
-        Same pipeline as GPT, Claude, Gemini and Llama, just shrunk so every matrix fits on screen:
+        The same basic pipeline as open models like Llama, just shrunk so every matrix fits on screen. GPT, Claude and
+        Gemini don’t publish all their details.
       </>
     ),
     steps: {
@@ -1387,10 +1419,18 @@ export const en = {
       model: 'The transformer forward pass, KV cache, weight initialization and serialization.',
       tokenizer: 'Byte-Pair Encoding (BPE) tokenizer learned from the toy corpus, with special tokens.',
       autograd: 'Hand-written reverse-mode automatic differentiation engine (Tensor + backward passes).',
-      generate: 'Inference server: prefill, cached decode, temperature, top-k and top-p sampling.',
+      generate: 'Inference: prefill, cached decode, temperature, top-k and top-p sampling.',
       training: 'AdamW optimizer, cosine LR schedule, pre-training, loss-masked SFT and DPO preference tuning.',
-      labs: 'Per-tensor symmetric quantization (32/8/4/2-bit) and embedding cosine similarity for RAG.',
+      labs: 'Simulated per-tensor symmetric quantization (32/8/4/2-bit) and averaged-embedding cosine similarity for RAG.',
     },
+    limitsTitle: 'What this demo is, and isn’t',
+    limits: [
+      'A tiny, text-only, Llama-style model trained on a few dozen English pet sentences. It shows widely used ideas, not a copy of any commercial system.',
+      'Live from the model: the autocomplete, the board, chat replies, the hallucination, context-window and RAG continuations, training, preference tuning and quantization probe.',
+      'Not from the model: the three-dial exercise (its own 3-number model), real-world figures (from published papers) and the tool-calling walkthrough (scripted).',
+      'Big systems differ in size, data, training recipes, modalities and serving, and many of their details are not public.',
+    ],
+    sourcesTitle: 'Sources for the real-world figures',
   },
 
   /** `tech` stays the English technical term in every language. */

@@ -14,6 +14,29 @@ import './code.css'
 
 const REPO_BLOB = 'https://github.com/manekinekko/learn-ai/blob/main/src/model'
 
+// Primary sources for the real-world figures quoted across the app (paper titles stay in English).
+const SOURCES: { title: string; url: string }[] = [
+  { title: 'Attention Is All You Need (Transformer, 2017)', url: 'https://arxiv.org/abs/1706.03762' },
+  {
+    title: 'Language Models are Unsupervised Multitask Learners (GPT-2, 2019)',
+    url: 'https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf',
+  },
+  { title: 'Language Models are Few-Shot Learners (GPT-3, 2020)', url: 'https://arxiv.org/abs/2005.14165' },
+  { title: 'GPT-4 Technical Report (2023)', url: 'https://arxiv.org/abs/2303.08774' },
+  { title: 'The Llama 3 Herd of Models (2024)', url: 'https://arxiv.org/abs/2407.21783' },
+  { title: 'Gemma: Open Models Based on Gemini Research and Technology (2024)', url: 'https://arxiv.org/abs/2403.08295' },
+  { title: 'Gemini 1.5: Unlocking multimodal understanding across millions of tokens (2024)', url: 'https://arxiv.org/abs/2403.05530' },
+  { title: 'Mixtral of Experts (2024)', url: 'https://arxiv.org/abs/2401.04088' },
+  { title: 'DeepSeek-V3 Technical Report (2024)', url: 'https://arxiv.org/abs/2412.19437' },
+  { title: 'RoFormer: Rotary Position Embedding (RoPE, 2021)', url: 'https://arxiv.org/abs/2104.09864' },
+  { title: 'Training language models to follow instructions with human feedback (InstructGPT, 2022)', url: 'https://arxiv.org/abs/2203.02155' },
+  { title: 'Direct Preference Optimization (DPO, 2023)', url: 'https://arxiv.org/abs/2305.18290' },
+  { title: 'Retrieval-Augmented Generation (RAG, 2020)', url: 'https://arxiv.org/abs/2005.11401' },
+  { title: 'OpenAI: What are tokens and how to count them', url: 'https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them' },
+  { title: 'Anthropic: How tool use works', url: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works' },
+  { title: 'Hugging Face: Quantization concepts', url: 'https://huggingface.co/docs/transformers/v5.0.0/quantization/concept_guide' },
+]
+
 type FileId = 'model' | 'tokenizer' | 'autograd' | 'generate' | 'training' | 'labs'
 
 const FILES: { id: FileId; filename: string; source: string }[] = [
@@ -231,6 +254,29 @@ export function CodeChapter() {
               ))}
             </code>
           </pre>
+        </div>
+      </section>
+
+      <section className="code-limits card">
+        <div>
+          <h2>{tc.limitsTitle}</h2>
+          <ul className="code-limits-list">
+            {tc.limits.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>{tc.sourcesTitle}</h3>
+          <ul className="code-sources small">
+            {SOURCES.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

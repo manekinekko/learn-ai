@@ -57,7 +57,7 @@ export function pick(probs: number[], r = Math.random()): number {
   return probs.findLastIndex((p) => p > 0)
 }
 
-/** Keeps the KV cache between steps, exactly like a real inference server. */
+/** Keeps the KV cache between steps, as LLM inference servers commonly do. */
 export class Generator {
   cache: KVCache
   ids: number[] = []
@@ -80,7 +80,7 @@ export class Generator {
   /** Feed one new token, reusing the cache for all earlier ones. */
   decode(id: number): { trace: Trace; logits: number[] } {
     if (this.cache.length >= this.cfg.context) {
-      // context window full: slide it (real models simply stop or drop old messages)
+      // context window full: drop the oldest token and rebuild the cache (real apps may instead stop, trim or summarise)
       return this.prefill([...this.ids, id])
     }
     this.ids.push(id)

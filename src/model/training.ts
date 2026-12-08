@@ -1,7 +1,7 @@
 // How the numbers inside the model get their values: training.
 //  1. Pre-training     – predict the next token of plain text (stories).
 //  2. Instruction / supervised fine-tuning (SFT) – learn to answer in the chat format.
-//  3. Preference tuning (DPO, a simpler cousin of RLHF) – prefer the answers humans pick.
+//  3. Preference tuning (DPO, an alternative to reward-model-based RLHF) – prefer the answers humans pick.
 
 import { logSigmoid, scale, sumScalars, targetLogProbs, Tensor, weightedSum } from './autograd'
 import { CHATS, STORIES } from './corpus'
@@ -25,7 +25,7 @@ export function exampleLoss(p: Params, cfg: Config, ex: Example): Tensor {
 }
 
 /**
- * AdamW: the standard optimizer for training LLMs.
+ * AdamW: the most widely used optimizer for training LLMs.
  * Tracks per-parameter momentum (m = smoothed gradient) and adaptive step scale
  * (v = smoothed squared gradient), plus decoupled weight decay and gradient clipping.
  */

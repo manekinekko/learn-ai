@@ -14,12 +14,14 @@ Guidelines and lessons learned for anyone (human or AI) working on this reposito
 
 ## Non-negotiable product rules
 
-1. **Every number is real.** Never mock or hardcode activations, attention weights, logits, probabilities, or training losses. Everything displayed must come from `src/model/`.
+1. **Live numbers are real.** Never mock or hardcode activations, attention weights, logits, probabilities, or training losses. Live model output must come from `src/model/`. Anything that isn't (the separate 3-dial model, real-world figures, the scripted tool-calling walkthrough) must be labelled as such.
 2. **Plain language first, technical term visible.** Use `<Term id="…" />` so every concept shows its everyday name beside the English technical term chip, with a popover explanation.
 3. **Stay technically accurate without jargon bloat.**
    - Distinguish assistant *apps* (ChatGPT, Claude, Gemini, Copilot) from the *LLMs* powering them.
-   - Be precise where mechanics matter (e.g., RoPE rotates Query and Key vectors, not token embeddings; real-world DPO shapes style, helpfulness, and safety across many pairs rather than editing facts).
-   - Keep explanations beginner-friendly; skip low-level optimizations (like GQA or GPU non-determinism) unless they strengthen the core mental model.
+   - Never claim the toy model uses "the same recipe" as GPT, Claude or Gemini: their details are largely undisclosed. Compare with published open models (Llama, Gemma, Mistral…) and cite specific figures from primary sources (listed on the `#code` page).
+   - Be precise where mechanics matter (e.g., RoPE rotates Query and Key vectors, not token embeddings; softmax normalizes chances but does not cause hallucinations; preference tuning mainly shapes style, helpfulness and safety but can also change stated facts; RLHF and DPO are different methods).
+   - Avoid universal claims ("every", "always", "exactly the same") unless they are literally true; prefer "in this demo", "commonly", or a named example.
+   - Keep explanations beginner-friendly; skip low-level optimizations unless they strengthen the core mental model.
 
 ## i18n rules
 

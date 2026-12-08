@@ -111,6 +111,7 @@
   padding: var(--s7) 0;
   border-top: 2px dashed var(--board-line);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s5);
 }
 .b-intro {
@@ -333,11 +334,16 @@
 }
 .rules li {
   display: grid;
-  grid-template-columns: 84px 1fr;
+  grid-template-columns: 84px minmax(0, 1fr);
   gap: var(--s4);
   padding: var(--s4) var(--s5);
   border-bottom: 2px dashed var(--board-line);
   align-items: start;
+}
+.rules li > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .rules li:last-child {
   border-bottom: 0;
@@ -362,10 +368,15 @@
   flex-wrap: wrap;
   gap: var(--s3);
 }
+/* Long FR/DE labels must wrap instead of widening the page on phones. */
+.b-next .btn {
+  white-space: normal;
+  max-width: 100%;
+}
 
 @media (max-width: 1100px) {
   .dials-lab {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .dials-train {
     grid-column: 1 / -1;
@@ -373,10 +384,10 @@
 }
 @media (max-width: 720px) {
   .dials-lab {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .rules li {
-    grid-template-columns: 48px 1fr;
+    grid-template-columns: 48px minmax(0, 1fr);
     padding: var(--s3);
   }
   .rule-num {

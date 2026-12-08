@@ -95,7 +95,7 @@ export function Inside() {
   }, [activeParams])
 
   const bytes = (total * bits) / 8
-  const gb70b = (70 * bits) / 8 // 70B parameters in gigabytes
+  const gb70b = (70 * bits) / 8 // 70B parameters × bits ÷ 8 = decimal gigabytes (weights only)
   const shrink = 32 / bits
 
   return (
@@ -153,7 +153,7 @@ export function Inside() {
           <div className="i-stat">
             <span className="label">{ti.quantMemLabel}</span>
             <span className="i-stat-val num">
-              {(bytes / 1024).toFixed(1)} KB {shrink > 1 && <span className="i-badge">{shrink}×</span>}
+              {(bytes / 1024).toFixed(1)} KiB {shrink > 1 && <span className="i-badge">{shrink}×</span>}
             </span>
             <span className="muted small">{ti.quant70b(gb70b.toFixed(1))}</span>
           </div>

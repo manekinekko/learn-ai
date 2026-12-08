@@ -1,5 +1,5 @@
-// A real decoder-only transformer, the architecture behind GPT, Claude, Gemini,
-// Llama… shrunk until every number fits on a screen. Same recipe, tiny sizes:
+// A real decoder-only transformer in the style of Llama, shrunk until every number fits on
+// a screen. Same published design as open models, tiny sizes:
 //
 //   text ─► BPE tokens ─► embeddings ─► [ RMSNorm ─► multi-head attention (RoPE, causal) ─► + residual
 //                                        RMSNorm ─► SwiGLU feed-forward ─► + residual ] × layers

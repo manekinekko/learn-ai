@@ -1,6 +1,6 @@
 # Learn AI with Wassim — LLMs explained visually
 
-An open-source, interactive playground that shows **what a large language model (LLM) does, step by step**, using a real (tiny) model that runs entirely in your browser. Every number on screen is computed live.
+An open-source, interactive playground that shows **what a large language model (LLM) does, step by step**, using a real (tiny) model that runs entirely in your browser. The live demos are computed by that model; the 3-dial exercise, real-world figures and the tool-calling walkthrough are labelled as separate examples.
 
 It is built for people who use ChatGPT, Claude, Gemini or Copilot but have never seen inside one. Plain words come first; the technical term is always shown next to it, and clicking any term explains it.
 
@@ -8,7 +8,7 @@ It is built for people who use ChatGPT, Claude, Gemini or Copilot but have never
 
 | Chapter | What you learn |
 |---|---|
-| **1 · Basics** | An LLM is a next-piece guesser. Live autocomplete, a literal **3-parameter language model** you can tune by hand or train with gradient descent, the scale of real models, and the five rules everything follows. |
+| **1 · Basics** | An LLM is a next-piece guesser. Live autocomplete, a literal **3-parameter language model** you can tune by hand or train with gradient descent, the scale of real models, and five core rules of text generation. |
 | **2 · The board** | The full inference pipeline as a 10-square board game. One lap = one new token: prompt → BPE tokenizer → embeddings → multi-head causal attention (RoPE, RMSNorm) → SwiGLU feed-forward → stacked layers (with a logit-lens view) → logits → softmax/temperature → sampling (top-k, top-p, spinner wheel) → append + KV cache. |
 | **3 · Chat models** | How chat assistants are made: the chat template and special tokens, a base model vs. a chat-tuned model answering the same prompt, system prompts, the three training stages (pre-training → SFT with loss masking → preference tuning), and **live DPO** where your clicks change the model. |
 | **4 · Training lab** | Train a model from random weights in a Web Worker: loss curve, warm-up + cosine learning-rate schedule, predictions improving, and the embedding map organising itself. Then play with your model on the board. |
@@ -17,7 +17,7 @@ It is built for people who use ChatGPT, Claude, Gemini or Copilot but have never
 
 ## The model is real
 
-`src/model/` contains a complete decoder-only transformer, written from scratch in TypeScript with no ML libraries, following the same recipe as modern frontier models, just shrunk:
+`src/model/` contains a complete decoder-only transformer, written from scratch in TypeScript with no ML libraries. It follows the published design of open models like Llama, just shrunk (proprietary models such as GPT, Claude and Gemini don't disclose all their details):
 
 - **Tokenizer:** byte-pair encoding (BPE) learned from the training text, with SentencePiece-style word markers and special tokens (`<sys>`, `<user>`, `<bot>`, `<end>`).
 - **Architecture (Llama-style):** token embeddings, 2 layers, 2 attention heads, 16-dim model, rotary position embeddings (RoPE), pre-norm RMSNorm, causal multi-head self-attention with output projection, SwiGLU feed-forward, residual connections, final norm, LM head. 9,552 parameters, 32-token context.

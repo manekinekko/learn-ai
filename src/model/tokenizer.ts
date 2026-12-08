@@ -1,5 +1,5 @@
-// Byte-Pair Encoding (BPE): the tokenizer family used by GPT, Llama, Claude,
-// Gemini… It starts from single characters and repeatedly glues together the
+// Byte-Pair Encoding (BPE): the tokenizer family behind GPT models and Llama 3
+// (which run it on raw bytes; ours runs on letters). It starts from single characters and repeatedly glues together the
 // pair that appears most often in the training text. The result: common words
 // become one token, rare words are spelled with several smaller pieces.
 

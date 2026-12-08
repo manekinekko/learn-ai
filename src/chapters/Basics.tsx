@@ -284,7 +284,7 @@ function Knob({ value, onChange, label }: { value: number; onChange: (v: number)
 const SCALE = [
   { id: 'three', params: 3 },
   { id: 'ours', params: PARAM_COUNT },
-  { id: 'GPT-2 (2019)', params: 1.5e9 },
+  { id: 'GPT-2 XL (2019)', params: 1.5e9 },
   { id: 'GPT-3 (2020)', params: 175e9 },
 ]
 
