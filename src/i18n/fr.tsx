@@ -842,7 +842,7 @@ export const fr: Messages = {
   },
 
   chat: {
-    title: 'Comment sont fabriqués les assistants de discussion',
+    title: 'Comment sont conçus les assistants de discussion',
     lede: () => (
       <>
         ChatGPT, Claude, Gemini et Copilot sont le même devineur de morceau suivant que vous avez rencontré sur le plateau,
