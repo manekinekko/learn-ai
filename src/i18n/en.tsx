@@ -338,7 +338,7 @@ export const en = {
   app: {
     skip: 'Skip to content',
     brandAria: 'Learn AI with Wassim, home',
-    brandName: 'Learn AI with Wassim',
+    brandName: 'Learn AI w/ Wassim',
     chaptersAria: 'Chapters',
     chapters: {
       basics: { label: 'Basics', hint: 'start here' },
