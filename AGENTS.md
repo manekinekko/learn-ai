@@ -4,13 +4,20 @@ Guidelines and lessons learned for anyone (human or AI) working on this reposito
 
 ## Project overview
 
-**Learn AI with Wassim** (`https://learn-ai.wassim.dev`) is a static React + Vite + TypeScript playground that teaches how LLMs work using a real 9,552-parameter Llama-style transformer running client-side in the browser.
+**Learn AI with Wassim** (`https://learn-ai.wassim.dev`) is a static React + Vite + TypeScript playground that teaches how LLMs work using a real 9,552-parameter Llama-style transformer running client-side in the browser. The header brand reads "Learn AI"; the page title, aria label and docs use "Learn AI with Wassim". Keep the slug/domain `learn-ai`.
 
 - Product context: `PRODUCT.md`
 - Design system: `DESIGN.md` and `.impeccable/design.json`
-- Model engine (no ML libraries): `src/model/`
-- Six chapters: `src/chapters/` (`Basics`, `play/`, `Chat`, `Train`, `Inside`, `Glossary`)
-- Translations: `src/i18n/` (`en.tsx`, `fr.tsx`, `es.tsx`, `de.tsx`)
+- Model engine (no ML libraries): `src/model/` (`model`, `tokenizer`, `autograd`, `generate`, `training`, `labs`, `corpus`, `pretrained/*.json`)
+- Six chapters + a code page: `src/chapters/` (`Basics`, `play/`, `Chat` + `ChatLabs`, `Train`, `Inside`, `Glossary`, `Code`). Hash routes: `#basics`, `#play`, `#chat`, `#train`, `#inside`, `#glossary`, `#code` (not in the nav; linked from the Basics hero).
+- Translations: `src/i18n/` (`en.tsx`, `fr.tsx`, `es.tsx`, `de.tsx`); language persisted in `localStorage` key `learn-ai-lang`.
+- Sources for every real-world figure: the `SOURCES` list in `src/chapters/Code.tsx`, rendered on `#code`.
+
+### What is live vs. not
+
+| Live from the real model | Not from the model (must stay labelled) |
+|---|---|
+| Autocomplete, the board, chat replies, hallucination / context-window / RAG continuations, training lab, DPO lab, quantization probe, all heatmaps | The 3-dial exercise (its own 3-number model), real-world figures (from papers), the tool-calling walkthrough (scripted in `ChatLabs.tsx`) |
 
 ## Non-negotiable product rules
 
@@ -31,13 +38,16 @@ Guidelines and lessons learned for anyone (human or AI) working on this reposito
   - All glossary `tech` labels and board square `tech` subtitles (they are the standard terms learners search for).
   - Everything the toy model reads or writes (prompts, example chips, chat questions, system prompts, story words, token text, and the 3-dial words `sat`/`ate`/`ran`).
 - **Locale formatting:** Use `fmtNum(n, lang)` from `src/i18n` instead of `toLocaleString('en')`.
-- **Layout check:** French and German strings are significantly longer than English. After UI or copy changes, verify zero horizontal overflow in all four languages at desktop (`1440px`, `1260px`) and mobile (`390px`).
+- **Layout check:** French and German strings are significantly longer than English. After UI or copy changes, verify zero horizontal overflow in all four languages at desktop (`1440px`, `1260px`) and mobile (`390px`), on every route.
+- **Grid tracks must be able to shrink:** use `minmax(0, 1fr)` rather than bare `1fr` for single-column/mobile grids, and let long-label buttons wrap (`.btn` is `white-space: nowrap` by default). A bare `1fr` track grows to its longest unbreakable word or button, which caused FR/DE overflow on Basics at 390px.
 
 ## Model & TypeScript pitfalls
 
 - **`erasableSyntaxOnly: true`** is enabled in `tsconfig.app.json`. Never use TypeScript constructor parameter properties (`constructor(public x: number)`).
 - **Pretrained weights:** `src/store.tsx` validates the tokenizer vocabulary against `src/model/pretrained/{base,chat}.json`. After changing `corpus.ts`, `tokenizer.ts`, or `CONFIG` in `model.ts`, run `npm run pretrain` (~20 s) to regenerate both JSON files.
 - **Autograd & KV cache:** Always run `npm test` after touching `src/model/`. The test suite checks analytical gradients against numerical gradients and verifies prefill + decode matches a full forward pass.
+- **Code viewer:** `src/chapters/Code.tsx` imports `src/model/*.ts` with Vite `?raw`, so comments in those files are user-facing. Keep them accurate and free of "same as GPT/Claude/Gemini" claims.
+- **Build hash:** `vite.config.ts` defines `__BUILD_HASH__` (declared in `src/vite-env.d.ts`) from `WORKERS_CI_COMMIT_SHA || CF_PAGES_COMMIT_SHA || GITHUB_SHA || git rev-parse --short HEAD`; the footer links it to the GitHub commit.
 
 ## UI & CSS lessons learned
 
@@ -54,15 +64,17 @@ Guidelines and lessons learned for anyone (human or AI) working on this reposito
 
 ```bash
 npm run dev       # local dev server
-npm test          # Vitest (autograd, KV cache, BPE, sampling)
+npm test          # Vitest (BPE, autograd, KV cache, sampling, quantization, cosine similarity)
 npm run lint      # oxlint
 npm run build     # tsc -b && vite build (static output in dist/)
 npm run pretrain  # retrain shipped base.json and chat.json
-npm run deploy    # build + wrangler pages deploy
+npm run deploy    # build + wrangler deploy (manual; normally Cloudflare's Git integration deploys)
 ```
 
 ## Deployment
 
-- Automated via `.github/workflows/deploy.yml` (Cloudflare Pages, `wrangler.toml`, `public/_headers`).
-- `main` deploys to `https://learn-ai.wassim.dev` after running `scripts/cloudflare-setup.sh` (idempotently creates the Pages project, custom domain, and CNAME).
-- Pull requests get preview deployments (skipped for forks without secrets).
+- **Cloudflare Workers Static Assets**, not Pages. `wrangler.toml` serves `./dist` and maps the `learn-ai.wassim.dev` custom domain. The top-level `routes = [...]` must stay **before** the `[assets]` table, or TOML scopes it inside `[assets]`.
+- **Cloudflare's Git integration** builds and deploys every push to `main` (`npm run build` then `npx wrangler deploy`). There is no deploy workflow in GitHub Actions.
+- **`.github/workflows/ci.yml`** runs `npm test` + `npm run build` on pushes and PRs. On `main` its `production` job records a GitHub deployment (environment `production`, URL `https://learn-ai.wassim.dev`). It must not `curl` the site: Bot Fight Mode on `wassim.dev` returns 403 challenges to GitHub's datacenter IPs, which previously marked deployments as failed.
+- `scripts/cloudflare-setup.sh` (`npm run cf:setup`) is a leftover from the old Pages setup and isn't used by the current deployment.
+- Cache and security headers: `public/_headers`.
