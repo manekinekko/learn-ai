@@ -3,6 +3,7 @@ import { CONFIG, forward, initParams } from '../model'
 import { exampleLoss, chatExample } from '../training'
 import { encodeIds, TOKENIZER, decode } from '../tokenizer'
 import { Generator, samplingProbs, pick } from '../generate'
+import { cosineSimilarity, embedSentence, quantizeParams } from '../labs'
 import { CHATS } from '../corpus'
 
 const cfg = { ...CONFIG, vocab: TOKENIZER.vocab.length }
@@ -58,5 +59,22 @@ describe('sampling', () => {
     const nucleus = samplingProbs([5, 0, 0, 0], { temperature: 1, topK: 0, topP: 0.5 })
     expect(nucleus.kept).toEqual([true, false, false, false])
     expect(pick([0.2, 0.5, 0.3], 0.65)).toBe(1)
+  })
+})
+
+describe('labs helpers', () => {
+  it('quantizes weights to fewer distinct levels and keeps 32-bit exact', () => {
+    const p = initParams(cfg, 4)
+    expect(quantizeParams(p, 32)).toBe(p)
+    const q2 = quantizeParams(p, 2)
+    // 2-bit symmetric has at most 3 distinct values (-scale, 0, +scale) per tensor
+    const unique = new Set(Array.from(q2.tok_emb.data).map((v) => v.toFixed(6)))
+    expect(unique.size).toBeLessThanOrEqual(3)
+  })
+
+  it('computes cosine similarity = 1 for identical texts', () => {
+    const p = initParams(cfg, 4)
+    const v = embedSentence(p, 'the cat sat on the mat.')
+    expect(cosineSimilarity(v, v)).toBeCloseTo(1, 6)
   })
 })

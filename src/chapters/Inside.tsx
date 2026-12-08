@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Term } from '../components/Term'
-import { valueColor } from '../components/viz'
+import { pct, valueColor } from '../components/viz'
 import type { TermId } from '../glossary'
 import { fmtNum, useI18n, type Messages } from '../i18n'
-import { layerKeys, lk, type LayerKey } from '../model/model'
+import { softmax } from '../model/generate'
+import { topN } from '../model/inspect'
+import { quantizeParams, type Precision } from '../model/labs'
+import { forward, layerKeys, lk, type LayerKey } from '../model/model'
 import type { Tensor } from '../model/autograd'
-import { showToken, TOKENIZER } from '../model/tokenizer'
+import { encodeIds, showToken, TOKENIZER } from '../model/tokenizer'
 import { CFG, useModels, type ModelId } from '../store'
 import './inside.css'
 
@@ -63,18 +66,37 @@ const GROUPS: Group[] = [
   { id: 'head', term: 'logits', color: 'var(--choose)' },
 ]
 
+const PRECISIONS: Precision[] = [32, 8, 4, 2]
+const QUANT_PROMPT = 'the dog ate the'
+const QUANT_EXPECTED = '▁bone'
+
 export function Inside() {
   const { lang, t } = useI18n()
   const ti = t.inside
   const { models } = useModels()
   const [modelId, setModelId] = useState<ModelId>('base')
+  const [bits, setBits] = useState<Precision>(32)
   const model = models[modelId] ?? models.base!
+  const activeParams = useMemo(() => quantizeParams(model.params, bits), [model, bits])
   const counts = useMemo(() => {
     const c: Record<string, number> = {}
-    for (const tn of TENSORS) c[tn.group] = (c[tn.group] ?? 0) + model.params[tn.key].data.length
+    for (const tn of TENSORS) c[tn.group] = (c[tn.group] ?? 0) + activeParams[tn.key].data.length
     return c
-  }, [model])
+  }, [activeParams])
   const total = Object.values(counts).reduce((a, b) => a + b, 0)
+
+  const quantProbe = useMemo(() => {
+    const ids = encodeIds(TOKENIZER, QUANT_PROMPT)
+    const { logits } = forward(activeParams, CFG, ids)
+    const probs = softmax(logits.row(logits.rows - 1))
+    const best = topN(probs, 1)[0]
+    const word = TOKENIZER.vocab[best.i]
+    return { word, p: best.p, right: word === QUANT_EXPECTED }
+  }, [activeParams])
+
+  const bytes = (total * bits) / 8
+  const gb70b = (70 * bits) / 8 // 70B parameters in gigabytes
+  const shrink = 32 / bits
 
   return (
     <div className="page inside">
@@ -113,12 +135,44 @@ export function Inside() {
         <p className="muted small">{ti.legendNote}</p>
       </section>
 
+      <section className="i-quant card">
+        <div className="i-quant-head">
+          <div>
+            <h2>{ti.quantTitle}</h2>
+            <p className="muted small">{ti.quantIntro()}</p>
+          </div>
+          <div className="segmented" role="group" aria-label={ti.quantAria}>
+            {PRECISIONS.map((b) => (
+              <button key={b} type="button" aria-pressed={bits === b} onClick={() => setBits(b)}>
+                {ti.quantBits(b)}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="i-quant-stats">
+          <div className="i-stat">
+            <span className="label">{ti.quantMemLabel}</span>
+            <span className="i-stat-val num">
+              {(bytes / 1024).toFixed(1)} KB {shrink > 1 && <span className="i-badge">{shrink}×</span>}
+            </span>
+            <span className="muted small">{ti.quant70b(gb70b.toFixed(1))}</span>
+          </div>
+          <div className="i-stat">
+            <span className="label">{ti.quantTestLabel(QUANT_PROMPT)}</span>
+            <span className={`i-stat-val ${quantProbe.right ? 'ok' : 'bad'}`}>
+              {showToken(quantProbe.word)} <span className="num">{pct(quantProbe.p)}</span>
+            </span>
+            <span className="muted small">{quantProbe.right ? ti.quantOk : ti.quantBroken}</span>
+          </div>
+        </div>
+      </section>
+
       {SECTIONS.map((sec) => (
         <section key={sec.id} className="i-section">
           <h2>{sec.floor ? ti.sectionFloor(sec.floor) : sec.id === 'in' ? ti.sectionIn : ti.sectionOut}</h2>
           {sec.rows.map((keys) => {
             const items = TENSORS.filter((tn) => keys.includes(tn.key))
-            const slim = items.every((tn) => model.params[tn.key].rows === 1)
+            const slim = items.every((tn) => activeParams[tn.key].rows === 1)
             return (
               <div key={keys.join()} className={`i-tensors ${slim ? 'slim' : `cols-${items.length}`}`}>
                 {items.map((tn) => (
@@ -127,7 +181,7 @@ export function Inside() {
                     name={tn.key}
                     plain={ti.tensors[tn.name]}
                     tech={tn.tech}
-                    tensor={model.params[tn.key]}
+                    tensor={activeParams[tn.key]}
                     color={GROUPS.find((g) => g.id === tn.group)!.color}
                   />
                 ))}

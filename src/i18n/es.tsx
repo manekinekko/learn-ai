@@ -289,6 +289,27 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'Hallucination',
     short: 'El modelo siempre produce tokens que suenan probables, incluso cuando no tiene ningún conocimiento real. Sonar probable no es lo mismo que ser verdad.',
   },
+  quantization: {
+    plain: 'Redondear las perillas para ahorrar memoria',
+    tech: 'Quantization (FP32 → INT8 / INT4)',
+    short: 'Guardar cada parámetro con menos bits (menos precisión) para que un modelo gigante se reduzca de 4× a 8× y quepa en equipos más pequeños con casi las mismas respuestas.',
+    analogy: 'Guardar una foto como un JPEG nítido en lugar de un archivo RAW gigante: diferencias invisibles al ojo, archivo mucho menor.',
+    real: 'La mayoría de los modelos abiertos corren en portátiles o móviles en 4 u 8 bits; bajar a 2 bits suele romper la calidad.',
+  },
+  rag: {
+    plain: 'Buscar primero, responder después',
+    tech: 'RAG (Retrieval-Augmented Generation)',
+    short: 'Buscar en notas externas usando similitud de embeddings, pegar la mejor coincidencia en el prompt y dejar que el modelo responda con ese contexto nuevo.',
+    analogy: 'Un examen a libro abierto: en vez de memorizar cada documento, buscas la página correcta antes de responder.',
+    real: 'Se usa en búsqueda empresarial, soporte y asistentes de código para aprovechar datos privados o recientes sin reentrenar.',
+  },
+  toolCalling: {
+    plain: 'Dejar que el modelo use herramientas',
+    tech: 'Tool calling / AI agents',
+    short: 'El modelo escribe una petición estructurada (buscar, calcular…) como texto normal. La app ejecuta la herramienta, pega el resultado en la conversación y el modelo sigue.',
+    analogy: 'Un colega brillante sin teclado: escribe “calcula 17 × 24”, tú pegas “408” y él termina el correo.',
+    real: 'Este bucle —pensar, llamar a una herramienta, leer el resultado, repetir— es como funcionan los agentes de código y navegación.',
+  },
   probability: {
     plain: 'Probabilidad',
     tech: 'Probability',
@@ -1033,6 +1054,89 @@ export const es: Messages = {
       realNote:
         'En los modelos reales, el ajuste por preferencias usa miles de comparaciones para moldear el estilo, la utilidad y la seguridad, no para cambiar hechos.',
     },
+    hallucTitle: 'Por qué alucinan los LLM, en directo',
+    hallucIntro: () => (
+      <>
+        Pregúntale al modelo de chat algo que nunca vio al entrenarse. Como <Term id="softmax">softmax</Term> obliga
+        siempre a que todas las probabilidades sumen 100 %, el modelo no tiene un botón de “no lo sé”: aun así elige los
+        trozos con mayor puntuación y escribe <Term id="hallucination">disparates dichos con seguridad</Term>.
+      </>
+    ),
+    halluc: {
+      pickLabel: 'Pregunta por un animal que nunca estuvo en sus datos',
+      inputAria: 'Pregunta desconocida',
+      splitLabel: (n: number) => `Cómo trocea el tokenizer tu pregunta (${n} trozos · amarillo = roto en letras sueltas)`,
+      splitNote: 'Las palabras fuera de sus historias de mascotas se parten en trocitos que apenas sabe conectar.',
+      replyLabel: 'Lo que el modelo de chat real responde de todos modos',
+      probsLabel: 'Sus 5 probabilidades reales más altas para el primer token de la respuesta',
+      whyNote: () => (
+        <>
+          Cada vuelta tiene que elegir <em>algún</em> trozo del diccionario. Alta probabilidad significa “lo más probable
+          según los patrones que vi”, nunca “hecho verificado”.
+        </>
+      ),
+    },
+    ctxTitle: 'La ventana de contexto: por qué los chats largos “olvidan”',
+    ctxIntro: (max: number) => (
+      <>
+        Un modelo solo puede mirar su <Term id="context">memoria a corto plazo</Term> ({max} trozos aquí). Añade turnos a
+        esta conversación y mira cómo los primeros mensajes se salen por la izquierda: una vez fuera de vista, el modelo
+        literalmente ya no puede verlos.
+      </>
+    ),
+    ctxLab: {
+      fewer: 'Menos turnos',
+      addTurn: 'Añadir turno',
+      count: (total: number, max: number, dropped: number) =>
+        `${total} / ${max} tokens${dropped > 0 ? ` · ${dropped} fuera` : ' · todos visibles'}`,
+      droppedTitle: 'fuera de la ventana de contexto: invisible para el modelo',
+      overflowNote: (dropped: number) =>
+        `Los primeros ${dropped} trozos (tachados) quedaron fuera de la ventana de 32 tokens, incluidas las instrucciones del sistema y los primeros turnos.`,
+      fitsNote: (max: number) => `Todo cabe en la ventana de ${max} tokens, así que el modelo ve todo el historial.`,
+      replyLabel: 'Respuesta en directo del modelo (viendo solo las fichas visibles):',
+    },
+    ragTitle: 'Memoria externa: buscar primero, responder después',
+    ragIntro: () => (
+      <>
+        No hace falta reentrenar un modelo para darle notas nuevas. <Term id="rag">RAG</Term> convierte tu consulta en{' '}
+        <Term id="embedding">números de significado</Term>, encuentra la nota más parecida, la pega en el prompt y deja
+        que el modelo continúe.
+      </>
+    ),
+    ragLab: {
+      queryLabel: 'Consulta de búsqueda (codificada con los pesos reales del modelo)',
+      scoresLabel: 'Similitud coseno real entre tu consulta y cada nota',
+      topMatch: 'mejor coincidencia → pegada en el prompt',
+      injectedLabel: 'El prompt aumentado (azul = nota recuperada, amarillo = continuación real del modelo)',
+      howNote: () => (
+        <>
+          Como la nota correcta está ahora dentro de la <Term id="context">ventana de contexto</Term>, la atención puede
+          leerla directamente sin cambiar ningún peso.
+        </>
+      ),
+    },
+    toolTitle: 'Llamada a herramientas: cómo actúan los agentes de IA',
+    toolIntro: () => (
+      <>
+        Un LLM no puede ejecutar código ni buscar en la web por sí solo. En su lugar, la{' '}
+        <Term id="toolCalling">llamada a herramientas</Term> convierte las acciones en texto: el modelo escribe una
+        petición, la app la ejecuta y pega el resultado en el mismo flujo, y el modelo sigue escribiendo.
+      </>
+    ),
+    toolLab: {
+      scenarioAria: 'Escenario de agente',
+      scenarios: { pet: 'Buscar un dato de mascota', calc: 'Usar una calculadora' },
+      nextStep: 'Siguiente paso',
+      steps: ['Usuario pregunta', 'Llama herramienta', 'La app ejecuta', 'Modelo responde'],
+      stepNotes: [
+        () => <>El usuario pregunta algo que el modelo no debería adivinar de memoria.</>,
+        () => <>En lugar de adivinar, el modelo escribe una petición estructurada: solo tokens normales en el flujo.</>,
+        () => <>La app detecta <code>&lt;tool_call&gt;</code>, ejecuta la herramienta real y pega el resultado.</>,
+        () => <>Ahora la respuesta está en el contexto: el modelo la lee y escribe una contestación fundamentada.</>,
+      ],
+      streamTokens: (n: number) => `${n} trozos en el flujo hasta ahora`,
+      note: 'Los agentes simplemente repiten este bucle —llamar a una herramienta, leer el resultado, decidir el siguiente paso— hasta terminar.',
+    },
   },
 
   train: {
@@ -1149,6 +1253,20 @@ export const es: Messages = {
     },
     legendNote:
       'En un modelo pequeñito, las tablas del diccionario (números de significado y puntuador) ocupan una gran parte. En los modelos grandes es al revés: las partes de pensar y mirar atrás contienen la inmensa mayoría de las perillas.',
+    quantTitle: 'Encoger el modelo: cuantización, en directo',
+    quantIntro: () => (
+      <>
+        Prueba a <Term id="quantization">redondear las perillas</Term> a menos bits. Cada cuadrícula de abajo se actualiza
+        al instante: observa cómo los tonos suaves pasan a franjas gruesas mientras la predicción aguanta… hasta 2 bits.
+      </>
+    ),
+    quantAria: 'Precisión de pesos',
+    quantBits: (b: number) => (b === 32 ? '32 bits (completo)' : `${b} bits`),
+    quantMemLabel: 'Memoria para todos los pesos',
+    quant70b: (gb: string) => `A escala 70B: ~${gb} GB`,
+    quantTestLabel: (prompt: string) => `Prueba en directo: “${prompt} …” (esperado: bone)`,
+    quantOk: 'Sigue prediciendo la palabra correcta: modelo más pequeño, misma respuesta.',
+    quantBroken: 'Demasiado tosco: el redondeo destruyó los patrones sutiles y rompió la predicción.',
     sectionIn: 'Entrada: el diccionario de números de significado',
     sectionFloor: (floor: number) => `Piso ${floor}: mirar atrás y luego pensar`,
     sectionOut: 'Salida: nivelador final y puntuador',

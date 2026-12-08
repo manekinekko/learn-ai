@@ -288,6 +288,27 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'Hallucination',
     short: 'Das Modell erzeugt immer plausibel klingende Tokens, auch wenn es kein echtes Wissen hat. Plausibel klingend ist nicht dasselbe wie wahr.',
   },
+  quantization: {
+    plain: 'Regler runden, um Speicher zu sparen',
+    tech: 'Quantization (FP32 → INT8 / INT4)',
+    short: 'Jeden Parameter mit weniger Bits (geringerer Genauigkeit) speichern, sodass ein riesiges Modell 4× bis 8× kleiner wird und mit fast gleichen Antworten auf kleinere Hardware passt.',
+    analogy: 'Ein Foto als scharfes JPEG statt als riesige Rohdatei speichern: kaum sichtbar, viel kleiner.',
+    real: 'Die meisten offenen Modelle laufen auf Laptops oder Handys mit 4- oder 8-Bit-Quantisierung; 2 Bit zerstört meist die Qualität.',
+  },
+  rag: {
+    plain: 'Erst nachschlagen, dann antworten',
+    tech: 'RAG (Retrieval-Augmented Generation)',
+    short: 'Per Embedding-Ähnlichkeit in externen Notizen suchen, den besten Treffer in den Prompt einfügen und das Modell mit diesem frischen Kontext antworten lassen.',
+    analogy: 'Eine Prüfung mit offenem Buch: Statt alles auswendig zu lernen, schlägst du die passende Seite auf.',
+    real: 'Überall in Firmensuche, Support-Bots und Coding-Assistenten genutzt, um private oder aktuelle Infos ohne Neutraining einzubinden.',
+  },
+  toolCalling: {
+    plain: 'Das Modell Apps benutzen lassen',
+    tech: 'Tool calling / AI agents',
+    short: 'Das Modell schreibt eine strukturierte Anfrage (z. B. Suche oder Rechnung) als normalen Text. Die App führt das Werkzeug aus, fügt das Ergebnis wieder ein und das Modell schreibt weiter.',
+    analogy: 'Ein kluger Kollege ohne Tastatur: Er schreibt „rechne bitte 17 × 24“, du fügst „408“ ein, und er beendet die Mail.',
+    real: 'Diese Schleife – denken, Werkzeug aufrufen, Ergebnis lesen, wiederholen – steckt hinter Coding- und Web-Agenten.',
+  },
   probability: {
     plain: 'Chance',
     tech: 'Probability',
@@ -1027,6 +1048,89 @@ export const de: Messages = {
       realNote:
         'Bei echten Modellen läuft Preference Tuning über Tausende Vergleiche, um Stil, Hilfsbereitschaft und Sicherheit zu formen – nicht um Fakten umzuschreiben.',
     },
+    hallucTitle: 'Warum LLMs halluzinieren, live',
+    hallucIntro: () => (
+      <>
+        Frag das Chatmodell nach etwas, das es im Training nie gesehen hat. Weil <Term id="softmax">Softmax</Term> alle
+        Chancen immer auf 100 % zwingt, hat das Modell keinen „Ich weiß es nicht“-Knopf – es wählt trotzdem die höchsten
+        Stücke und schreibt <Term id="hallucination">selbstbewussten Unsinn</Term>.
+      </>
+    ),
+    halluc: {
+      pickLabel: 'Frag nach einem Tier, das nie im Training vorkam',
+      inputAria: 'Unbekannte Frage',
+      splitLabel: (n: number) => `Wie der Tokenizer deine Frage zerteilt (${n} Stücke · gelb = in einzelne Buchstaben zerlegt)`,
+      splitNote: 'Wörter außerhalb der Haustier-Sätze zerfallen in winzige Stücke, die es kaum verknüpfen kann.',
+      replyLabel: 'Was das echte Chatmodell trotzdem antwortet',
+      probsLabel: 'Seine echten Top-5-Chancen für das allererste Token der Antwort',
+      whyNote: () => (
+        <>
+          Jede Runde muss <em>irgendein</em> Stück aus dem Wörterbuch wählen. Hohe Wahrscheinlichkeit heißt „am
+          plausibelsten laut meinen Mustern“, niemals „geprüfte Tatsache“.
+        </>
+      ),
+    },
+    ctxTitle: 'Das Kontextfenster: warum lange Chats „vergessen“',
+    ctxIntro: (max: number) => (
+      <>
+        Ein Modell sieht immer nur sein <Term id="context">Kurzzeitgedächtnis</Term> ({max} Stücke hier). Füge diesem
+        Gespräch weitere Runden hinzu und beobachte, wie die ältesten Nachrichten links herausrutschen – danach kann das
+        Modell sie buchstäblich nicht mehr sehen.
+      </>
+    ),
+    ctxLab: {
+      fewer: 'Weniger Runden',
+      addTurn: 'Runde hinzufügen',
+      count: (total: number, max: number, dropped: number) =>
+        `${total} / ${max} Tokens${dropped > 0 ? ` · ${dropped} herausgefallen` : ' · alle sichtbar'}`,
+      droppedTitle: 'außerhalb des Kontextfensters: fürs Modell unsichtbar',
+      overflowNote: (dropped: number) =>
+        `Die ersten ${dropped} Stücke (durchgestrichen) sind aus dem 32-Token-Fenster gefallen – inklusive System-Prompt und früherer Fragen.`,
+      fitsNote: (max: number) => `Alles passt ins ${max}-Token-Fenster; das Modell sieht den gesamten Verlauf.`,
+      replyLabel: 'Live-Antwort des Modells (nur mit den sichtbaren Kacheln):',
+    },
+    ragTitle: 'Externes Gedächtnis: erst suchen, dann antworten',
+    ragIntro: () => (
+      <>
+        Man muss ein Modell nicht neu trainieren, um ihm neue Notizen zu geben. <Term id="rag">RAG</Term> verwandelt
+        deine Anfrage in <Term id="embedding">Bedeutungszahlen</Term>, findet die ähnlichste Notiz, fügt sie in den
+        Prompt ein und lässt das Modell weiterschreiben.
+      </>
+    ),
+    ragLab: {
+      queryLabel: 'Suchanfrage (mit den echten Modellgewichten kodiert)',
+      scoresLabel: 'Echte Kosinus-Ähnlichkeit zwischen deiner Anfrage und jeder Notiz',
+      topMatch: 'bester Treffer → in den Prompt eingefügt',
+      injectedLabel: 'Der erweiterte Prompt (blau = gefundene Notiz, gelb = Live-Fortsetzung des Modells)',
+      howNote: () => (
+        <>
+          Weil die passende Notiz jetzt direkt im <Term id="context">Kontextfenster</Term> steht, kann Attention sie
+          einfach ablesen – ohne ein einziges Gewicht zu ändern.
+        </>
+      ),
+    },
+    toolTitle: 'Tool Calling: wie KI-Agenten handeln',
+    toolIntro: () => (
+      <>
+        Ein LLM kann von sich aus weder Code ausführen noch im Web suchen. Stattdessen macht{' '}
+        <Term id="toolCalling">Tool Calling</Term> Handlungen zu Text: Das Modell schreibt eine Anfrage, die App führt
+        sie aus, fügt das Ergebnis in denselben Strom ein und das Modell schreibt weiter.
+      </>
+    ),
+    toolLab: {
+      scenarioAria: 'Agenten-Szenario',
+      scenarios: { pet: 'Haustier-Fakt nachschlagen', calc: 'Taschenrechner nutzen' },
+      nextStep: 'Nächster Schritt',
+      steps: ['Nutzer fragt', 'Tool-Aufruf', 'App führt aus', 'Modell antwortet'],
+      stepNotes: [
+        () => <>Der Nutzer fragt etwas, das das Modell nicht aus dem Gedächtnis raten sollte.</>,
+        () => <>Statt zu raten, schreibt das Modell einen strukturierten Aufruf – ganz normale Tokens im Strom.</>,
+        () => <>Die App erkennt <code>&lt;tool_call&gt;</code>, führt das echte Werkzeug aus und fügt das Ergebnis ein.</>,
+        () => <>Jetzt steht die Antwort im Kontextfenster: Das Modell liest sie ab und antwortet fundiert.</>,
+      ],
+      streamTokens: (n: number) => `${n} Stücke im flachen Strom bisher`,
+      note: 'Agenten wiederholen diese Schleife einfach – Werkzeug aufrufen, Ergebnis lesen, nächsten Schritt wählen – bis die Aufgabe erledigt ist.',
+    },
   },
 
   train: {
@@ -1137,6 +1241,21 @@ export const de: Messages = {
     groups: { emb: 'Bedeutungszahlen', attn: 'Zurückblicken', ffn: 'Nachdenken', norm: 'Ausgleicher', head: 'Bewerter' },
     legendNote:
       'In einem winzigen Modell nehmen die Wörterbuchtabellen (Bedeutungszahlen und Bewerter) einen großen Anteil ein. In großen Modellen kehrt sich das um: Die Teile fürs Nachdenken und Zurückblicken halten die überwältigende Mehrheit der Regler.',
+    quantTitle: 'Modell schrumpfen: Quantisierung, live',
+    quantIntro: () => (
+      <>
+        Probier aus, die <Term id="quantization">Regler auf weniger Bits zu runden</Term>. Jedes Raster unten aktualisiert
+        sich live – sieh zu, wie weiche Verläufe zu groben Streifen werden, während die Vorhersage stabil bleibt… bis 2
+        Bit.
+      </>
+    ),
+    quantAria: 'Gewichtsgenauigkeit',
+    quantBits: (b: number) => (b === 32 ? '32 Bit (voll)' : `${b} Bit`),
+    quantMemLabel: 'Speicher für alle Gewichte',
+    quant70b: (gb: string) => `Bei 70B-Größe: ~${gb} GB`,
+    quantTestLabel: (prompt: string) => `Live-Test: „${prompt} …“ (erwartet: bone)`,
+    quantOk: 'Sagt immer noch das richtige Wort voraus – kleineres Modell, gleiche Antwort.',
+    quantBroken: 'Zu grob: Das Runden hat die feinen Muster zerstört und die Vorhersage kaputtgemacht.',
     sectionIn: 'Einlesen: das Wörterbuch der Bedeutungszahlen',
     sectionFloor: (floor: number) => `Stockwerk ${floor}: zurückblicken, dann nachdenken`,
     sectionOut: 'Ausgeben: letzter Ausgleicher und der Bewerter',

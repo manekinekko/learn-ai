@@ -10,6 +10,7 @@ import type { Params } from '../model/model'
 import { decode, encode, encodeIds, showToken, TOKENIZER } from '../model/tokenizer'
 import { answerLogProb, chatExample, PreferenceTrainer } from '../model/training'
 import { CFG, useModels } from '../store'
+import { ContextWindowLab, HallucinationLab, RagLab, ToolCallingLab } from './ChatLabs'
 import './chat.css'
 
 const END = TOKENIZER.ids.get('<end>')!
@@ -82,6 +83,46 @@ export function ChatChapter() {
           </div>
         </header>
         <PreferenceLab />
+      </section>
+
+      <section className="c-section">
+        <header className="c-head">
+          <div>
+            <h2>{t.chat.hallucTitle}</h2>
+            <p className="muted">{t.chat.hallucIntro()}</p>
+          </div>
+        </header>
+        <HallucinationLab />
+      </section>
+
+      <section className="c-section">
+        <header className="c-head">
+          <div>
+            <h2>{t.chat.ctxTitle}</h2>
+            <p className="muted">{t.chat.ctxIntro(CFG.context)}</p>
+          </div>
+        </header>
+        <ContextWindowLab />
+      </section>
+
+      <section className="c-section">
+        <header className="c-head">
+          <div>
+            <h2>{t.chat.ragTitle}</h2>
+            <p className="muted">{t.chat.ragIntro()}</p>
+          </div>
+        </header>
+        <RagLab />
+      </section>
+
+      <section className="c-section">
+        <header className="c-head">
+          <div>
+            <h2>{t.chat.toolTitle}</h2>
+            <p className="muted">{t.chat.toolIntro()}</p>
+          </div>
+        </header>
+        <ToolCallingLab />
       </section>
 
       <section className="c-section">

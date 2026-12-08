@@ -295,6 +295,27 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'Hallucination',
     short: 'The model always produces likely-sounding tokens, even when it has no real knowledge. Likely-sounding is not the same as true.',
   },
+  quantization: {
+    plain: 'Rounding the dials to save memory',
+    tech: 'Quantization (FP32 → INT8 / INT4)',
+    short: 'Storing every parameter with fewer bits (less precision) so a giant model shrinks by 4× to 8× and fits on smaller hardware with almost the same answers.',
+    analogy: 'Saving a photo as a crisp JPEG instead of a huge raw file: tiny differences invisible to the eye, much smaller file.',
+    real: 'Most open models run on laptops or phones at 4-bit or 8-bit quantization; going down to 2-bit usually breaks quality.',
+  },
+  rag: {
+    plain: 'Look it up, then answer',
+    tech: 'RAG (Retrieval-Augmented Generation)',
+    short: 'Search an external pile of notes using embedding similarity, paste the best match into the prompt, and let the model answer using that fresh context.',
+    analogy: 'An open-book exam: instead of memorizing every document, you look up the right page and read it before answering.',
+    real: 'Used everywhere in enterprise search, customer support bots and coding assistants so models can use private or up-to-date facts without retraining.',
+  },
+  toolCalling: {
+    plain: 'Letting the model use apps',
+    tech: 'Tool calling / AI agents',
+    short: 'The model writes a structured request (like a search or calculation) as ordinary text. The host app runs that tool, pastes the result back into the conversation, and the model continues.',
+    analogy: 'A smart colleague who can’t touch the keyboard, so they write “please run 17 × 24”, you paste “408”, and they finish the email.',
+    real: 'This loop—think, call a tool, read the result, repeat—is how coding agents and web-browsing assistants work.',
+  },
   probability: {
     plain: 'Chance',
     tech: 'Probability',
@@ -1055,6 +1076,89 @@ export const en = {
       realNote:
         'In real models, preference tuning runs over thousands of comparisons to shape style, helpfulness and safety—not to edit facts.',
     },
+    hallucTitle: 'Why LLMs hallucinate, live',
+    hallucIntro: () => (
+      <>
+        Ask the chat model about something it never saw in training. Because <Term id="softmax">softmax</Term> always
+        forces all chances to add up to 100%, the model has no built-in “I don’t know” button—it still picks the
+        highest-scoring pieces and writes <Term id="hallucination">confident nonsense</Term>.
+      </>
+    ),
+    halluc: {
+      pickLabel: 'Ask about an animal it never trained on',
+      inputAria: 'Unknown question',
+      splitLabel: (n: number) => `How the tokenizer splits your question (${n} pieces · yellow = shattered into single letters)`,
+      splitNote: 'Words outside its pet stories are chopped into tiny pieces it barely knows how to connect.',
+      replyLabel: 'What the real chat model answers anyway',
+      probsLabel: 'Its real top-5 chances for the very first token of the reply',
+      whyNote: () => (
+        <>
+          Every lap must pick <em>some</em> piece from the dictionary. High probability means “most likely given the
+          patterns I saw”, never “verified fact”.
+        </>
+      ),
+    },
+    ctxTitle: 'The context window: why long chats “forget”',
+    ctxIntro: (max: number) => (
+      <>
+        A model can only look at its <Term id="context">short-term memory</Term> ({max} pieces here). Add turns to this
+        conversation and watch the earliest messages slide off the left edge—once they fall out of view, the model
+        literally cannot see them.
+      </>
+    ),
+    ctxLab: {
+      fewer: 'Fewer turns',
+      addTurn: 'Add a turn',
+      count: (total: number, max: number, dropped: number) =>
+        `${total} / ${max} tokens${dropped > 0 ? ` · ${dropped} dropped` : ' · all in view'}`,
+      droppedTitle: 'outside the context window: invisible to the model',
+      overflowNote: (dropped: number) =>
+        `The first ${dropped} pieces (crossed out) fell out of the 32-token window—including the system prompt and early turns.`,
+      fitsNote: (max: number) => `Everything fits inside the ${max}-token window, so the model sees the full history.`,
+      replyLabel: 'Model’s live reply (seeing only the visible tiles):',
+    },
+    ragTitle: 'External memory: search first, then answer',
+    ragIntro: () => (
+      <>
+        You don’t need to retrain a model to give it new notes. <Term id="rag">RAG</Term> turns your query into{' '}
+        <Term id="embedding">meaning numbers</Term>, finds the closest note by similarity, pastes it into the prompt,
+        and lets the model continue.
+      </>
+    ),
+    ragLab: {
+      queryLabel: 'Search query (embedded with the real model weights)',
+      scoresLabel: 'Real cosine similarity between your query and each note',
+      topMatch: 'top match → pasted into prompt',
+      injectedLabel: 'The augmented prompt (blue = retrieved note, yellow = model’s live continuation)',
+      howNote: () => (
+        <>
+          Because the matching note is now sitting right inside the <Term id="context">context window</Term>, attention
+          can read it directly—no weights changed.
+        </>
+      ),
+    },
+    toolTitle: 'Tool calling: how AI agents act',
+    toolIntro: () => (
+      <>
+        An LLM cannot run code or search the web on its own. Instead, <Term id="toolCalling">tool calling</Term> turns
+        actions into text: the model writes a request, the app runs it and pastes the result back into the same stream,
+        and the model keeps writing.
+      </>
+    ),
+    toolLab: {
+      scenarioAria: 'Agent scenario',
+      scenarios: { pet: 'Look up a pet fact', calc: 'Use a calculator' },
+      nextStep: 'Next step',
+      steps: ['User asks', 'Model calls tool', 'App runs tool', 'Model answers'],
+      stepNotes: [
+        () => <>The user asks something the model shouldn’t guess from memory.</>,
+        () => <>Instead of guessing, the model writes a structured tool request—just ordinary tokens in the stream.</>,
+        () => <>The host app spots <code>&lt;tool_call&gt;</code>, runs the real tool, and pastes the result back in.</>,
+        () => <>Now the answer is in the context window, so the model reads it and writes a grounded reply.</>,
+      ],
+      streamTokens: (n: number) => `${n} pieces in the flattened stream so far`,
+      note: 'Agents simply repeat this loop—call a tool, read the result, decide the next step—until the task is done.',
+    },
   },
 
   train: {
@@ -1170,6 +1274,20 @@ export const en = {
     groups: { emb: 'Meaning numbers', attn: 'Looking back', ffn: 'Thinking', norm: 'Levellers', head: 'Scorer' },
     legendNote:
       'In a tiny model the dictionary tables (meaning numbers and scorer) take a big share. In large models it flips: the thinking and looking-back parts hold the vast majority of the dials.',
+    quantTitle: 'Shrink the model: quantization, live',
+    quantIntro: () => (
+      <>
+        Try <Term id="quantization">rounding the dials</Term> to fewer bits. Every grid below updates in real time—watch
+        the smooth shades snap into chunky stripes while the prediction stays intact… until 2-bit.
+      </>
+    ),
+    quantAria: 'Weight precision',
+    quantBits: (b: number) => (b === 32 ? '32-bit (full)' : `${b}-bit`),
+    quantMemLabel: 'Memory for all weights',
+    quant70b: (gb: string) => `At 70B scale: ~${gb} GB`,
+    quantTestLabel: (prompt: string) => `Live test: “${prompt} …” (expected: bone)`,
+    quantOk: 'Still predicts the right word—smaller model, same answer.',
+    quantBroken: 'Too coarse: rounding destroyed the subtle patterns and broke the prediction.',
     sectionIn: 'Reading in: the dictionary of meaning numbers',
     sectionFloor: (floor: number) => `Floor ${floor}: looking back, then thinking`,
     sectionOut: 'Writing out: final leveller and the scorer',

@@ -288,6 +288,27 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'Hallucination',
     short: 'Le modèle produit toujours des tokens qui semblent plausibles, même quand il ne sait rien de réel. Plausible ne veut pas dire vrai.',
   },
+  quantization: {
+    plain: 'Arrondir les molettes pour gagner de la mémoire',
+    tech: 'Quantization (FP32 → INT8 / INT4)',
+    short: 'Stocker chaque paramètre avec moins de bits (moins de précision) pour réduire la taille d’un grand modèle de 4× à 8× et le faire tenir sur du matériel plus petit avec presque les mêmes réponses.',
+    analogy: 'Enregistrer une photo en JPEG net plutôt qu’en fichier brut géant : des écarts invisibles à l’œil, un fichier bien plus léger.',
+    real: 'La plupart des modèles ouverts tournent sur ordinateur portable ou téléphone en 4 ou 8 bits ; descendre à 2 bits casse souvent la qualité.',
+  },
+  rag: {
+    plain: 'Chercher d’abord, puis répondre',
+    tech: 'RAG (Retrieval-Augmented Generation)',
+    short: 'Chercher dans des notes externes par similarité d’embeddings, coller le meilleur passage dans le prompt, et laisser le modèle répondre avec ce contexte frais.',
+    analogy: 'Un examen à livre ouvert : au lieu de tout retenir par cœur, on ouvre la bonne page avant de répondre.',
+    real: 'Utilisé partout en recherche d’entreprise, support client et assistants de code pour exploiter des données privées ou récentes sans réentraîner le modèle.',
+  },
+  toolCalling: {
+    plain: 'Laisser le modèle utiliser des outils',
+    tech: 'Tool calling / AI agents',
+    short: 'Le modèle écrit une demande structurée (recherche, calcul…) comme du texte ordinaire. L’appli exécute l’outil, recolle le résultat dans la conversation, et le modèle continue.',
+    analogy: 'Un collègue brillant sans clavier : il écrit « calcule 17 × 24 », vous collez « 408 », et il termine le message.',
+    real: 'Cette boucle — réfléchir, appeler un outil, lire le résultat, recommencer — est le cœur des agents de code et de navigation.',
+  },
   probability: {
     plain: 'Chance',
     tech: 'Probability',
@@ -1038,6 +1059,90 @@ export const fr: Messages = {
       realNote:
         'Dans les vrais modèles, l’ajustement par préférences s’appuie sur des milliers de comparaisons pour façonner le style, l’utilité et la sécurité — pas pour modifier des faits.',
     },
+    hallucTitle: 'Pourquoi les LLM hallucinent, en direct',
+    hallucIntro: () => (
+      <>
+        Posez au modèle une question sur un sujet qu’il n’a jamais vu à l’entraînement. Comme{' '}
+        <Term id="softmax">softmax</Term> oblige toujours les chances à totaliser 100 %, le modèle n’a pas de bouton « je
+        ne sais pas » : il choisit quand même les morceaux les mieux notés et écrit des{' '}
+        <Term id="hallucination">erreurs dites avec aplomb</Term>.
+      </>
+    ),
+    halluc: {
+      pickLabel: 'Posez une question sur un animal absent de ses données',
+      inputAria: 'Question inconnue',
+      splitLabel: (n: number) => `Comment le tokenizer découpe votre question (${n} morceaux · jaune = éclaté en lettres)`,
+      splitNote: 'Les mots absents des histoires d’animaux sont coupés en tout petits morceaux qu’il sait mal relier.',
+      replyLabel: 'Ce que le vrai modèle de discussion répond quand même',
+      probsLabel: 'Ses 5 vraies plus grandes chances pour le tout premier token de la réponse',
+      whyNote: () => (
+        <>
+          Chaque tour doit choisir <em>un</em> morceau du dictionnaire. Une forte probabilité signifie « le plus plausible
+          d’après mes motifs », jamais « fait vérifié ».
+        </>
+      ),
+    },
+    ctxTitle: 'La fenêtre de contexte : pourquoi un long chat « oublie »',
+    ctxIntro: (max: number) => (
+      <>
+        Un modèle ne voit que sa <Term id="context">mémoire à court terme</Term> ({max} morceaux ici). Ajoutez des tours à
+        cette conversation et regardez les premiers messages glisser hors du cadre à gauche : une fois sortis, le modèle ne
+        peut littéralement plus les voir.
+      </>
+    ),
+    ctxLab: {
+      fewer: 'Moins de tours',
+      addTurn: 'Ajouter un tour',
+      count: (total: number, max: number, dropped: number) =>
+        `${total} / ${max} tokens${dropped > 0 ? ` · ${dropped} sortis` : ' · tous visibles'}`,
+      droppedTitle: 'hors de la fenêtre de contexte : invisible pour le modèle',
+      overflowNote: (dropped: number) =>
+        `Les ${dropped} premiers morceaux (barrés) sont sortis de la fenêtre de 32 tokens — y compris les instructions système et les premiers échanges.`,
+      fitsNote: (max: number) => `Tout tient dans la fenêtre de ${max} tokens : le modèle voit tout l’historique.`,
+      replyLabel: 'Réponse en direct du modèle (en ne voyant que les tuiles visibles) :',
+    },
+    ragTitle: 'Mémoire externe : chercher d’abord, puis répondre',
+    ragIntro: () => (
+      <>
+        Pas besoin de réentraîner un modèle pour lui donner de nouvelles notes. Le <Term id="rag">RAG</Term> transforme
+        votre requête en <Term id="embedding">nombres de sens</Term>, trouve la note la plus proche par similarité, la
+        colle dans le prompt, et laisse le modèle continuer.
+      </>
+    ),
+    ragLab: {
+      queryLabel: 'Requête de recherche (encodée avec les vrais poids du modèle)',
+      scoresLabel: 'Vraie similarité cosinus entre votre requête et chaque note',
+      topMatch: 'meilleure note → collée dans le prompt',
+      injectedLabel: 'Le prompt enrichi (bleu = note récupérée, jaune = suite en direct du modèle)',
+      howNote: () => (
+        <>
+          Comme la bonne note est maintenant placée directement dans la <Term id="context">fenêtre de contexte</Term>,
+          l’attention peut la lire aussitôt — sans changer un seul poids.
+        </>
+      ),
+    },
+    toolTitle: 'Appels d’outils : comment les agents IA agissent',
+    toolIntro: () => (
+      <>
+        Un LLM ne peut pas exécuter de code ni chercher sur le web tout seul. À la place, l’
+        <Term id="toolCalling">appel d’outils</Term> transforme l’action en texte : le modèle écrit une requête, l’appli
+        l’exécute et colle le résultat dans le même flux, et le modèle poursuit sa réponse.
+      </>
+    ),
+    toolLab: {
+      scenarioAria: 'Scénario d’agent',
+      scenarios: { pet: 'Chercher une fiche animal', calc: 'Utiliser une calculatrice' },
+      nextStep: 'Étape suivante',
+      steps: ['Question', 'Appel d’outil', 'Exécution', 'Réponse finale'],
+      stepNotes: [
+        () => <>L’utilisateur pose une question que le modèle ne devrait pas deviner de mémoire.</>,
+        () => <>Au lieu de deviner, le modèle écrit un appel d’outil structuré — de simples tokens dans le flux.</>,
+        () => <>L’appli repère <code>&lt;tool_call&gt;</code>, exécute le vrai outil et recolle le résultat.</>,
+        () => <>La réponse est maintenant dans le contexte : le modèle la lit et formule une réponse fiable.</>,
+      ],
+      streamTokens: (n: number) => `${n} morceaux dans le flux aplati jusqu’ici`,
+      note: 'Les agents répètent simplement cette boucle — appeler un outil, lire le résultat, décider la suite — jusqu’à finir la tâche.',
+    },
   },
 
   train: {
@@ -1154,6 +1259,21 @@ export const fr: Messages = {
     },
     legendNote:
       'Dans un petit modèle, les tables du dictionnaire (nombres de sens et noteur) occupent une grande part. Dans les grands modèles, c’est l’inverse : les parties réflexion et regard en arrière contiennent l’immense majorité des molettes.',
+    quantTitle: 'Réduire le modèle : la quantification, en direct',
+    quantIntro: () => (
+      <>
+        Essayez d’<Term id="quantization">arrondir les molettes</Term> sur moins de bits. Chaque grille ci-dessous se met à
+        jour en direct : observez les nuances lisses devenir des bandes grossières tandis que la prédiction tient bon…
+        jusqu’à 2 bits.
+      </>
+    ),
+    quantAria: 'Précision des poids',
+    quantBits: (b: number) => (b === 32 ? '32 bits (plein)' : `${b} bits`),
+    quantMemLabel: 'Mémoire pour tous les poids',
+    quant70b: (gb: string) => `À l’échelle 70B : ~${gb} Go`,
+    quantTestLabel: (prompt: string) => `Test en direct : « ${prompt} … » (attendu : bone)`,
+    quantOk: 'Prédit toujours le bon mot — modèle plus petit, même réponse.',
+    quantBroken: 'Trop grossier : l’arrondi a détruit les motifs subtils et cassé la prédiction.',
     sectionIn: 'En entrée : le dictionnaire des nombres de sens',
     sectionFloor: (floor: number) => `Étage ${floor} : regarder en arrière, puis réfléchir`,
     sectionOut: 'En sortie : régulateur final et noteur',

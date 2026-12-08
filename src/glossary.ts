@@ -62,6 +62,9 @@ export const TERM_IDS = [
   'preference',
   'referenceModel',
   'hallucination',
+  'quantization',
+  'rag',
+  'toolCalling',
   'probability',
 ] as const
 
