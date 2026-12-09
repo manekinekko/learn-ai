@@ -350,7 +350,14 @@ export const de: Messages = {
     footIssue: 'Fehler melden',
     footLicense: 'MIT-Lizenz',
     footBuild: 'Build',
-    footMeta: 'Gemacht von Opus 5.5, Gemini Neon und Wassim Chegham',
+    footMeta: () => (
+      <>
+        Gemacht von Opus 5.5, Gemini Neon und{' '}
+        <a href="https://wassim.dev" target="_blank" rel="noopener noreferrer">
+          Wassim Chegham
+        </a>
+      </>
+    ),
     sourceCode: 'Quellcode auf GitHub',
   },
 

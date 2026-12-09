@@ -351,7 +351,14 @@ export const es: Messages = {
     footIssue: 'Informar de un error',
     footLicense: 'Licencia MIT',
     footBuild: 'Build',
-    footMeta: 'Hecho por Opus 5.5, Gemini Neon y Wassim Chegham',
+    footMeta: () => (
+      <>
+        Hecho por Opus 5.5, Gemini Neon y{' '}
+        <a href="https://wassim.dev" target="_blank" rel="noopener noreferrer">
+          Wassim Chegham
+        </a>
+      </>
+    ),
     sourceCode: 'Código fuente en GitHub',
   },
 

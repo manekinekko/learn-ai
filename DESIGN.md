@@ -329,7 +329,7 @@ Printed game pieces you press.
 - **Disclosure:** native details with a rotating keyline chevron.
 
 ### Navigation
-Sticky paper header with an ink bottom keyline: the logo mark, "Learn AI" at 24px display 800 (19px on phones), then chapter tabs, then the EN/FR/ES/DE language switcher (a small segmented pill, 13px) at the right. The logo mark spells "AI" as two letter tiles: a paper **A** tile (the text so far) and a yellow **I** tile tilted 8° and lifted (the token just placed), both with 2.5px ink keylines. On hover or keyboard focus the yellow tile hops 2px and tilts to 12°. The favicon is the same pair on a board-mint rounded square. Each tab is a numbered keyline badge plus label and small hint; hover takes paper-wash with a board-line border, the current page takes board mint with an ink border and an ink-filled number. Under 860px the header stacks and tabs become a 3-column grid; hints hide under 1180px. The Code page (`#code`) is not a tab; it is reached from the Basics hero and has its own "Back to Basics" button.
+Sticky paper header with an ink bottom keyline: the logo lockup, then chapter tabs, then the EN/FR/ES/DE language switcher (a small segmented pill, 13px) at the right. The lockup is "Learn" at 24px display 800 (19px on phones) followed by "AI" spelled as two letter tiles: a paper **A** tile (the text so far) and a yellow **I** tile (the token just placed), with 2.5px ink keylines and glyph strokes heavy enough to match the 800 word. The tiles are sized in em (0.86em, about 1.2× the cap height) and sit on the text baseline. At rest both tiles sit level; on hover or keyboard focus the yellow tile hops 2px and tilts 10°. The favicon is the same pair on a board-mint rounded square. Each tab is a numbered keyline badge plus label and small hint; hover takes paper-wash with a board-line border, the current page takes board mint with an ink border and an ink-filled number. Under 860px the header stacks and tabs become a 3-column grid; hints hide under 1180px. The Code page (`#code`) is not a tab; it is reached from the Basics hero and has its own "Back to Basics" button.
 
 ### Hero highlight and call-to-action
 The Basics title highlights one word ("visually") as a yellow, keylined, slightly rotated (−1.5°) sticker with the Lift shadow. The lede ends on its own line with "Try it." followed by a link styled as a choose-soft tile (ink keyline, 7px radius, bold ink text) that turns full yellow on hover; it opens the Code page.
@@ -339,10 +339,10 @@ The Code page's source viewer is the one dark surface: an ink panel with a 2px k
 
 ### Footer
 "The back of the game box": a paper strip with an ink top keyline, laid out in three columns inside the 1320px container (two under 980px with the brand spanning both, one under 560px).
-- **Brand column:** the logo mark plus "Learn AI" at 22px display 800, a one-line honest pitch (15px ink-2, max 48ch), and a choose-soft tile link, "What's live, what isn't, and our sources →", to the Code page. The link turns full yellow on hover and its arrow nudges right.
+- **Brand column:** the same logo lockup at 22px, a one-line honest pitch (15px ink-2, max 48ch), and a choose-soft tile link, "What's live, what isn't, and our sources →", to the Code page. The link turns full yellow on hover and its arrow nudges right.
 - **Chapters column:** a 19px display heading, then every chapter with its numbered keyline badge (the current page's badge inks in) plus the Code page with a code-icon badge.
 - **Project column:** source code, "Report a mistake" (opens the GitHub issue-template chooser) and the MIT license, each with a drawn lucide icon.
-- **Bottom row:** under a dashed board-line rule, the 13px credits line and the build hash (mono) linking to that commit.
+- **Bottom row:** under a dashed board-line rule, the 13px credits line (Wassim Chegham links to wassim.dev) and the build hash (mono) linking to that commit.
 
 ### Board Square (signature)
 A paper card with a 14px phase band across the top (ink rule beneath), a 38px numeral, a bold plain name and a small technical name. Visited squares turn paper-wash with an ink-3 numeral and a stamped tick; the current square takes its phase's soft tint, rises 3px to Lift High and gets a 3px ink outline. Square 1 carries the board's own small "START" print in its band. Printed ink arrows connect neighbours.
