@@ -328,7 +328,7 @@ export const fr: Messages = {
 
   app: {
     skip: 'Aller au contenu',
-    brandAria: 'Learn AI with Wassim, accueil',
+    brandAria: 'Learn AI, accueil',
     brandName: 'Learn AI',
     chaptersAria: 'Chapitres',
     chapters: {
@@ -339,7 +339,7 @@ export const fr: Messages = {
       inside: { label: 'Dans la boîte', hint: 'chaque molette' },
       glossary: { label: 'Glossaire', hint: 'tous les mots' },
     },
-    docTitle: (chapter: string) => `${chapter} · Learn AI with Wassim`,
+    docTitle: (chapter: string) => `${chapter} · Learn AI`,
     langAria: 'Langue',
     footPitch: (params: string) => <>Un vrai modèle de langage de {params} paramètres, qui tourne dans votre navigateur. Construit comme des modèles ouverts tels que Llama, en minuscule : GPT-3 a environ 18 millions de fois plus de paramètres.</>,
     footCode: 'Ce qui est en direct, ce qui ne l’est pas, et nos sources',

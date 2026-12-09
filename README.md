@@ -2,7 +2,7 @@
   <a href="https://learn-ai.wassim.dev"><img src="public/favicon.svg" alt="Learn AI logo: the letters A and I as two game tiles" width="88"></a>
 </p>
 
-<h1 align="center">Learn AI with Wassim</h1>
+<h1 align="center">Learn AI</h1>
 
 <p align="center"><b>LLMs explained visually</b>, with a real, tiny language model that runs entirely in your browser.</p>
 

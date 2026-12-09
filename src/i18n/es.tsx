@@ -329,7 +329,7 @@ export const es: Messages = {
 
   app: {
     skip: 'Saltar al contenido',
-    brandAria: 'Learn AI with Wassim, inicio',
+    brandAria: 'Learn AI, inicio',
     brandName: 'Learn AI',
     chaptersAria: 'Capítulos',
     chapters: {
@@ -340,7 +340,7 @@ export const es: Messages = {
       inside: { label: 'Dentro de la caja', hint: 'cada perilla' },
       glossary: { label: 'Glosario', hint: 'todas las palabras' },
     },
-    docTitle: (chapter: string) => `${chapter} · Learn AI with Wassim`,
+    docTitle: (chapter: string) => `${chapter} · Learn AI`,
     langAria: 'Idioma',
     footPitch: (params: string) => <>Un modelo de lenguaje real de {params} parámetros, ejecutándose en tu navegador. Construido como modelos abiertos tipo Llama, pero diminuto: GPT-3 tiene unos 18 millones de veces más parámetros.</>,
     footCode: 'Qué se calcula en directo, qué no, y nuestras fuentes',
