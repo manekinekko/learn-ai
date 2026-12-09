@@ -276,7 +276,9 @@ function FunctionMap({ current }: { current: MathId }) {
           </li>
         ))}
       </ol>
-      <p className="small muted">{m.note(CFG.layers)}</p>
+      <p className="small muted">
+        {m.note(CFG.layers)} {t.math.honesty()}
+      </p>
     </nav>
   )
 }
@@ -315,14 +317,9 @@ export function MathPlayground() {
 
   return (
     <div className="page math">
-      <section className="m-hero">
-        <div className="m-hero-copy">
-          <h1 className="page-title">{tm.title}</h1>
-          <p className="lede">{tm.lede}</p>
-          <p className="m-honesty small">{tm.honesty()}</p>
-        </div>
-        <FunctionMap current={fn} />
-      </section>
+      <h1 className="page-title">{tm.title}</h1>
+      <p className="lede">{tm.lede}</p>
+      <FunctionMap current={fn} />
 
       <div className="m-layout">
         <nav className="m-index" aria-label={tm.listAria}>
