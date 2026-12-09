@@ -351,6 +351,10 @@ export const es: Messages = {
     footIssue: 'Informar de un error',
     footLicense: 'Licencia MIT',
     footBuild: 'Build',
+    fix: {
+      label: 'Proponer una corrección',
+      title: '¿Has visto un error? Edita el texto de esta página en GitHub: se abre en tu propia copia del proyecto (un fork) y puedes proponer el cambio con una pull request.',
+    },
     footMeta: () => (
       <>
         Hecho por{' '}

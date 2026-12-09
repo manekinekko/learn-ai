@@ -18,9 +18,9 @@ import {
   SiluPanel,
   SoftmaxPanel,
 } from './panels'
+import { REPO_URL } from '../../repo'
 import './math.css'
 
-const REPO_URL = 'https://github.com/manekinekko/learn-ai'
 
 /** `#math/<id>`; also accepts any letter case and dashes (e.g. #math/cross-entropy). */
 const fromHash = (): MathId => {

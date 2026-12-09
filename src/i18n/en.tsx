@@ -361,6 +361,10 @@ export const en = {
     footIssue: 'Report a mistake',
     footLicense: 'MIT license',
     footBuild: 'Build',
+    fix: {
+      label: 'Suggest a fix',
+      title: 'Spotted a mistake? Edit this page’s text on GitHub: it opens in your own copy of the project (a fork), and you can propose the change as a pull request.',
+    },
     footMeta: () => (
       <>
         Made by{' '}

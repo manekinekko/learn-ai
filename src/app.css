@@ -39,7 +39,9 @@
   aspect-ratio: 44 / 36;
   flex: none;
   overflow: visible;
-  margin-bottom: -0.26em;
+  /* the A tile ends 4/36 above the box bottom: drop it so its outline meets the baseline */
+  position: relative;
+  top: 0.11em;
 }
 .bm-tile {
   fill: var(--paper);
@@ -420,3 +422,61 @@
   color: var(--ink-2);
 }
 
+
+/* “Suggest a fix”: a quiet pill in the corner that opens this page's text on GitHub */
+.suggest-fix {
+  position: fixed;
+  right: var(--s4);
+  bottom: var(--s4);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--lift);
+  opacity: 0.8;
+  transition:
+    opacity 160ms,
+    transform 160ms var(--ease-out),
+    background 160ms;
+}
+.suggest-fix:hover,
+.suggest-fix:focus-visible {
+  opacity: 1;
+  color: var(--ink);
+  background: var(--choose-soft);
+  transform: translateY(-2px);
+}
+.suggest-fix svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+/* phones: icon only, so it never covers content */
+@media (max-width: 560px) {
+  .suggest-fix {
+    padding: 9px;
+    right: var(--s3);
+    bottom: var(--s3);
+  }
+  .suggest-fix-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media print {
+  .suggest-fix {
+    display: none;
+  }
+}

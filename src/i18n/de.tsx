@@ -350,6 +350,10 @@ export const de: Messages = {
     footIssue: 'Fehler melden',
     footLicense: 'MIT-Lizenz',
     footBuild: 'Build',
+    fix: {
+      label: 'Korrektur vorschlagen',
+      title: 'Fehler entdeckt? Bearbeite den Text dieser Seite auf GitHub: Er öffnet sich in deiner eigenen Kopie des Projekts (einem Fork), und du kannst die Änderung als Pull Request vorschlagen.',
+    },
     footMeta: () => (
       <>
         Gemacht von{' '}

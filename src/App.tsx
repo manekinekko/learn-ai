@@ -10,9 +10,10 @@ import { Play } from './chapters/play/Play'
 import { TrainLab } from './chapters/Train'
 import './app.css'
 import { fmtNum, LANGS, useI18n } from './i18n'
+import { SuggestFix } from './components/SuggestFix'
+import { REPO_URL } from './repo'
 import { PARAM_COUNT } from './store'
 
-const REPO_URL = 'https://github.com/manekinekko/learn-ai'
 
 /**
  * Logo lockup: “Learn” followed by “AI” spelled as two letter tiles, the text so far (paper)
@@ -113,6 +114,7 @@ export default function App() {
         {chapter === 'glossary' && <Glossary />}
         {chapter === 'code' && <CodeChapter />}
       </main>
+      <SuggestFix />
       <footer className="site-foot">
         <div className="foot-inner">
           <div className="foot-brand">
