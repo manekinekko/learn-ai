@@ -239,7 +239,7 @@ export function RagLab() {
           {lang !== 'en' && <p className="muted small">{t.common.englishOnly}</p>}
         </div>
 
-        <p className="label">{tr.scoresLabel}</p>
+        <p className="label">{tr.scoresLabel()}</p>
         <Bars
           mode="signed"
           items={ranked.map((r, i) => ({

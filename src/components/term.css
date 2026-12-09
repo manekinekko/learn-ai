@@ -84,3 +84,39 @@
     transform: translateY(-4px) scale(0.98);
   }
 }
+
+/* ---------- math playground links ---------- */
+.mathlink {
+  cursor: help;
+  text-decoration: underline dotted var(--ink-3);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.mathlink:hover,
+.term.has-math:hover .term-plain {
+  text-decoration-color: var(--read);
+}
+.pop-math {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s1);
+  padding: 8px 12px;
+  border: var(--keyline);
+  border-radius: 999px;
+  background: var(--choose-soft);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background 160ms;
+}
+.pop-math:hover {
+  background: var(--choose);
+}
+.pop-math svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}

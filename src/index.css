@@ -28,6 +28,8 @@
   --display: 'Bricolage Grotesque', 'Atkinson Hyperlegible Next', sans-serif;
   --body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  /* formulas only: a math text face, with system math fonts for operators (∑ √ ∂) */
+  --math: 'STIX Two Text', 'STIX Two Math', 'Cambria Math', math, serif;
 
   --r-sq: 12px;
   --r-tile: 7px;

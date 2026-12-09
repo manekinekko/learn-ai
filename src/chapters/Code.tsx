@@ -1,7 +1,7 @@
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 import { goTo } from '../App'
-import { Term } from '../components/Term'
+import { MathLink, Term } from '../components/Term'
 import { fmtNum, useI18n } from '../i18n'
 import { CFG, PARAM_COUNT } from '../store'
 import autogradSrc from '../model/autograd.ts?raw'
@@ -141,14 +141,18 @@ export function CodeChapter() {
             <span className="arch-band" />
             <h3>{tc.steps.attn.title(CFG.layers)}</h3>
             <p className="small">{tc.steps.attn.desc(CFG.heads, CFG.dModel / CFG.heads)}</p>
-            <span className="arch-shape num">RMSNorm → RoPE(Q,K) → MHA + res</span>
+            <span className="arch-shape num">
+              <MathLink fn="rmsnorm">RMSNorm</MathLink> → <MathLink fn="rope">RoPE</MathLink>(Q,K) →{' '}
+              <MathLink fn="attention">MHA</MathLink> + res
+            </span>
           </li>
           <li className="arch-step phase-think">
             <span className="arch-band" />
             <h3>{tc.steps.ffn.title}</h3>
             <p className="small">{tc.steps.ffn.desc(CFG.dModel, CFG.hidden)}</p>
             <span className="arch-shape num">
-              RMSNorm → SwiGLU [{CFG.dModel}→{CFG.hidden}→{CFG.dModel}] + res
+              <MathLink fn="rmsnorm">RMSNorm</MathLink> → <MathLink fn="silu">SwiGLU</MathLink> [{CFG.dModel}→{CFG.hidden}→
+              {CFG.dModel}] + res
             </span>
           </li>
           <li className="arch-step phase-choose">
@@ -156,7 +160,7 @@ export function CodeChapter() {
             <h3>{tc.steps.out.title}</h3>
             <p className="small">{tc.steps.out.desc(CFG.vocab)}</p>
             <span className="arch-shape num">
-              lm_head [{CFG.dModel} × {CFG.vocab}] → softmax
+              <MathLink fn="matmul">lm_head</MathLink> [{CFG.dModel} × {CFG.vocab}] → <MathLink fn="softmax">softmax</MathLink>
             </span>
           </li>
         </ol>
@@ -203,7 +207,7 @@ export function CodeChapter() {
         <div className="code-viewer-head">
           <div>
             <h2>{tc.sourceTitle}</h2>
-            <p className="muted small">{tc.files[file.id]}</p>
+            <p className="muted small">{tc.files[file.id]()}</p>
           </div>
           <a
             className="btn small"

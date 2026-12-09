@@ -8,8 +8,9 @@
 // - Model data stays English everywhere (prompts, tokens, story words, system prompts),
 //   because the tiny model only knows English. `tech` names in the glossary and on the
 //   board squares also stay English.
-import { Term } from '../components/Term'
+import { MathLink, Term } from '../components/Term'
 import type { Term as GlossaryEntry, TermId } from '../glossary'
+import type { MathCtx } from '../mathFns'
 
 const glossary: Record<TermId, GlossaryEntry> = {
   llm: {
@@ -346,6 +347,7 @@ export const en = {
       chat: { label: 'Chat models', hint: 'like ChatGPT, Claude' },
       train: { label: 'Training lab', hint: 'teach it yourself' },
       inside: { label: 'Inside the box', hint: 'every dial' },
+      math: { label: 'Math playground', hint: 'the functions, hands-on' },
       glossary: { label: 'Glossary', hint: 'all the words' },
     },
     /** `chapter` is the chapter label above. */
@@ -745,7 +747,7 @@ export const en = {
           </p>
           <p>
             The lit-up neurons write their findings back onto the <Term id="residual">running notes</Term>. A{' '}
-            <em>gate</em> decides how much of each neuron gets through (that is the “GLU” in SwiGLU).
+            <em>gate</em> decides how much of each neuron gets through (that is the “GLU” in <MathLink fn="silu">SwiGLU</MathLink>).
           </p>
         </>
       ),
@@ -1161,7 +1163,7 @@ export const en = {
       probsLabel: 'Its real top-5 chances for the very first token of the reply',
       whyNote: () => (
         <>
-          Softmax only makes the chances add up to 100%; it doesn’t stop a model from saying “I don’t know”. Bigger
+          <MathLink fn="softmax">Softmax</MathLink> only makes the chances add up to 100%; it doesn’t stop a model from saying “I don’t know”. Bigger
           models can learn to say it, though not reliably. A high chance means “most likely given my training”, never
           “verified fact”.
         </>
@@ -1198,7 +1200,7 @@ export const en = {
     ),
     ragLab: {
       queryLabel: 'Search query (embedded with the real model weights)',
-      scoresLabel: 'Real cosine similarity between your query and each note',
+      scoresLabel: () => <>Real <MathLink fn="dot">cosine similarity</MathLink> between your query and each note</>,
       topMatch: 'top match → pasted into prompt',
       injectedLabel: 'The augmented prompt (blue = retrieved note, yellow = the base model’s live continuation)',
       howNote: () => (
@@ -1395,6 +1397,469 @@ export const en = {
     hoverHint: 'Hover the grid to read a dial.',
   },
 
+  math: {
+    title: 'Math playground',
+    lede: 'The handful of math functions an LLM is built from, one at a time. Drag, slide and watch every number change.',
+    honesty: () => (
+      <>
+        The inputs are toy numbers you choose (the quantization weights are the exception: they come from the real model).
+        The functions are the same TypeScript the model runs, imported from <code>src/model</code>. Anything shown only for
+        comparison says so.
+      </>
+    ),
+    listAria: 'Math functions',
+    formula: 'The formula',
+    how: 'How it works',
+    where: 'Where this model uses it',
+    tryIt: 'Try this',
+    runs: 'Runs the model’s own code:',
+    prev: 'Previous',
+    next: 'Next',
+    reset: 'Reset',
+    copyLink: 'Copy link',
+    copied: 'Link copied',
+    groups: {
+      vectors: 'Mixing numbers',
+      attention: 'Attention',
+      layer: 'Inside a layer',
+      training: 'Training',
+      smaller: 'Making it smaller',
+    },
+    link: {
+      /** `name` is the function’s name, e.g. “Softmax”. */
+      open: (name: string) => `Open “${name}” in the math playground`,
+    },
+    fns: {
+      dot: {
+        name: 'Dot product',
+        short: 'Multiply two lists number by number and add it all up. Large when they point the same way, negative when they point opposite ways.',
+        where: (c: MathCtx) => (
+          <>
+            Every <Term id="attention">attention</Term> match score is a dot product of a Query and a Key. Each of the {c.vocab}{' '}
+            <Term id="logits">raw scores</Term> is a dot product of the final {c.d}-number vector with that piece’s own
+            output weights. The RAG lab compares <Term id="embedding">meaning numbers</Term> with cosine similarity.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              Take two vectors of the same length. Multiply the first numbers together, then the second numbers, and so on,
+              then add up the products. That single number is the dot product.
+            </p>
+            <p>
+              It mixes two things: how long the arrows are, and how much they point the same way. Cosine similarity divides
+              the lengths out and keeps only the direction: +1 for the same direction, 0 at a right angle, −1 for opposite.
+            </p>
+          </>
+        ),
+        tips: [
+          'Point the arrows the same way, then at a right angle, then opposite. Watch the sign of the dot product.',
+          'Make one arrow twice as long: the dot product doubles, the cosine similarity doesn’t move.',
+        ],
+        ui: {
+          planeAria: 'Two draggable arrows, a and b',
+          drag: 'Drag the arrow tips, or focus one and use the arrow keys.',
+          dot: 'Dot product a · b',
+          cos: 'Cosine similarity',
+          angle: 'Angle between them',
+          len: (v: string) => `Length of ${v}`,
+          presets: { same: 'Same way', right: 'Right angle', opposite: 'Opposite' },
+        },
+      },
+      matmul: {
+        name: 'Matrix multiplication',
+        short: 'Each output number is a weighted sum of all the input numbers. The weights are learned parameters.',
+        where: (c: MathCtx) => (
+          <>
+            The Query, Key and Value projections ({c.d} → {c.d} numbers), the feed-forward step ({c.d} → {c.hidden} →{' '}
+            {c.d}) and the final output table ({c.d} → {c.vocab} scores). Most of the model’s {c.params}{' '}
+            <Term id="parameter">learned numbers</Term> are weights in tables like this one; most of the rest sit in the
+            embedding table.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              Each output is a dot product between the input vector and one column of the weight table. With 3 inputs and 2
+              outputs, the table holds 3 × 2 = 6 learned numbers.
+            </p>
+            <p>
+              The output can have a different length from the input, so a matrix can widen a vector, shrink it, or just mix
+              its numbers. Training only changes the weights; the multiplication itself never changes.
+            </p>
+          </>
+        ),
+        tips: [
+          'Pick “Copy”: the outputs simply repeat the first two inputs.',
+          'Edit one weight: only its own output changes.',
+          'Set an input to 0: its whole row of weights stops mattering.',
+        ],
+        ui: {
+          input: 'Input x',
+          weights: 'Weights W (learned)',
+          output: 'Output y = x · W',
+          presets: { copy: 'Copy', mix: 'Mix', random: 'Random' },
+          cellAria: (i: number, j: number) => `Weight from input ${i} to output ${j}`,
+        },
+      },
+      softmax: {
+        name: 'Softmax',
+        short: 'Turns any list of scores into chances that are positive and add up to 100%. Temperature sets how sharp they are.',
+        where: (c: MathCtx) => (
+          <>
+            It turns the {c.vocab} <Term id="logits">raw scores</Term> into next-piece chances on every lap. Inside{' '}
+            <Term id="attention">attention</Term>, it turns match scores into attention weights that add up to 100%.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              <b>1.</b> Subtract the biggest score, so the top one becomes 0. This keeps e<sup>x</sup> from overflowing and
+              doesn’t change the result. <b>2.</b> Divide by the temperature. <b>3.</b> Raise e (≈ 2.718) to each number:
+              everything becomes positive, and each extra point of score multiplies the weight by about 2.7. <b>4.</b> Divide
+              by the total so the shares add up to 100%.
+            </p>
+            <p>Only the gaps between scores matter, never their absolute values.</p>
+          </>
+        ),
+        tips: [
+          'Press “+1 to every score”: the chances don’t change at all.',
+          'Slide the temperature to 0: the top score takes 100% (greedy). Slide it to 2: the chances flatten.',
+          'Press “×2 every score”: the same effect as halving the temperature.',
+        ],
+        ui: {
+          scores: 'Scores',
+          scoreAria: (l: string) => `Score of ${l}`,
+          temperature: 'Temperature T',
+          shift: '+1 to every score',
+          double: '×2 every score',
+          colItem: 'Item',
+          colScore: 'Score',
+          colShifted: '(score − top) ÷ T',
+          colExp: 'e to that power',
+          colShare: 'Chance',
+          total: 'Total',
+          greedy: 'Temperature 0: the top score gets 100% (greedy decoding).',
+        },
+      },
+      attention: {
+        name: 'Attention weights',
+        short: 'Compare one Query with every Key, scale, apply softmax, then blend the Values with those weights.',
+        where: (c: MathCtx) => (
+          <>
+            In each of the {c.layers} layers, each of the {c.heads} <Term id="head">heads</Term> does this for every token
+            with {c.headDim}-number Queries and Keys, so it divides by √{c.headDim}. This panel uses 2 numbers, so √2.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              Score = Query · Key ÷ √d. Dividing by √d keeps scores from growing just because the vectors have more numbers,
+              which would make softmax too sharp.
+            </p>
+            <p>
+              The <Term id="causalMask">causal mask</Term> skips every later token before softmax, so a token can only look at
+              itself and earlier ones. The output is the weighted average of the Values.
+            </p>
+          </>
+        ),
+        tips: [
+          'Turn the query towards “cat”: its weight grows and the output moves towards cat’s value.',
+          'Switch the mask off to let “sat” peek at “on”, which comes later. The model is never allowed to do this.',
+          'Make the query longer: the weights get sharper, like a lower temperature.',
+        ],
+        ui: {
+          planeAria: 'A draggable query arrow and four key arrows',
+          drag: 'Drag any arrow tip, or focus one and use the arrow keys.',
+          query: 'query',
+          mask: 'Causal mask (no peeking ahead)',
+          colToken: 'Token',
+          colScore: 'q · k',
+          colScaled: '÷ √2',
+          colWeight: 'Weight',
+          colValue: 'Value',
+          masked: 'hidden: comes later',
+          output: 'Output = Σ weight × value',
+        },
+      },
+      rope: {
+        name: 'Rotary positions',
+        short: 'Rotates each pair of numbers in a Query or Key by an angle that grows with the token’s position.',
+        where: (c: MathCtx) => (
+          <>
+            In every layer, right before attention compares Queries and Keys. Each head’s {c.headDim} numbers form{' '}
+            {c.headDim / 2} pairs, each turning at its own speed.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              Pair i turns by position ÷ 10000<sup>2i/d</sup> radians. The first pair turns fast (1 radian per position),
+              later pairs slower and slower. Rotation never changes a pair’s length.
+            </p>
+            <p>
+              Because the Query and the Key are both rotated, their dot product depends on how far apart they are (m − n), not
+              on where they sit in the text. Only Queries and Keys are rotated, never the Values or the embeddings.
+            </p>
+          </>
+        ),
+        tips: [
+          'Press “Move both +5”: the angles change, but the dot product stays the same because the distance didn’t change.',
+          'Move only the key: the dot product changes, so attention can tell near from far.',
+          'Pick the slowest pair: positions 0 to 31 barely turn it.',
+        ],
+        ui: {
+          planeAria: 'Query and key arrows, before and after rotation',
+          qPos: 'Query position m',
+          kPos: 'Key position n',
+          pair: 'Pair',
+          speed: (r: string) => `${r} rad per position`,
+          before: 'before',
+          distance: 'Distance m − n',
+          angle: (v: string) => `Rotation of ${v}`,
+          dot: 'Rotated q · rotated k',
+          shift: 'Move both +5',
+        },
+      },
+      rmsnorm: {
+        name: 'RMSNorm',
+        short: 'Divides a vector by its root-mean-square size so it comes out at a steady scale, then applies learned gains.',
+        where: (c: MathCtx) => (
+          <>
+            Before every attention step and every feed-forward step, and once more before the final scores:{' '}
+            {c.layers * 2 + 1} times per token in this model.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              RMS (root mean square) = the square root of the average of the squares. Dividing by it makes the output’s RMS
+              about 1, whatever the input’s size. A tiny ε = 0.00001 avoids dividing by zero.
+            </p>
+            <p>
+              Then each number is multiplied by its own learned gain. LayerNorm, used by GPT-2, also subtracts the average
+              first.
+            </p>
+          </>
+        ),
+        tips: [
+          'Press “×2 everything”: the input doubles, the output doesn’t move.',
+          'Make one number much bigger: the others shrink in the output, because they share the same divisor.',
+          'Change the gain: it lets the model choose the final size.',
+        ],
+        ui: {
+          input: 'Input x',
+          output: 'Output',
+          meanSq: 'Average of squares',
+          rms: 'RMS',
+          gain: 'Gain g (learned; one shared value here)',
+          double: '×2 everything',
+          shrink: '÷10 everything',
+        },
+      },
+      sigmoid: {
+        name: 'Sigmoid',
+        short: 'Squashes any number into the range 0 to 1: large positive → near 1, large negative → near 0, and 0 → exactly 0.5.',
+        where: () => (
+          <>
+            Inside SiLU, in every <Term id="ffn">feed-forward step</Term>. <Term id="preference">Preference tuning</Term>{' '}
+            (DPO) uses its logarithm, log σ, on the gap between the chosen and the rejected answer.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              σ(x) = 1 ÷ (1 + e<sup>−x</sup>). It is symmetric: σ(−x) = 1 − σ(x). For two scores, softmax gives the first one
+              exactly σ(first − second).
+            </p>
+            <p>
+              log σ(x) is always negative and gets close to 0 as x grows. DPO training increases the gap so that this value
+              climbs towards 0.
+            </p>
+          </>
+        ),
+        tips: ['Slide x to 0: exactly 0.5.', 'Compare +4 and −4: about 0.98 and 0.02, mirror images.', 'Show log σ: the curve DPO climbs.'],
+        ui: {
+          showLog: 'Show log σ(x), used by DPO',
+          value: 'σ(x)',
+          logValue: 'log σ(x)',
+        },
+      },
+      silu: {
+        name: 'SiLU & SwiGLU',
+        short: 'SiLU(x) = x · σ(x) lets positive values through and mostly blocks negative ones, with a smooth bend. SwiGLU multiplies it by a second value.',
+        where: (c: MathCtx) => (
+          <>
+            In each <Term id="ffn">feed-forward step</Term>: the {c.d} numbers become {c.hidden} “gate” and {c.hidden} “up”
+            numbers, each <Term id="neuron">neuron</Term> outputs SiLU(gate) × up, and the result is mixed back down to{' '}
+            {c.d}.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              Without a bend like this, stacked matrix multiplications would collapse into a single one. Activation functions
+              let a network represent curved, if-then-like patterns.
+            </p>
+            <p>
+              ReLU (cut negatives to 0) was the classic choice; GPT-2 used GELU; Llama and Mistral use SiLU inside SwiGLU. In
+              SwiGLU, the gate decides how much of “up” gets through.
+            </p>
+          </>
+        ),
+        tips: [
+          'Slide x to −1: SiLU gives about −0.27, a small dip below 0 that ReLU doesn’t have.',
+          'Set the gate to −4: almost none of “up” gets through, whatever its value.',
+          'Set the gate to 3 and flip the sign of up: the output flips too.',
+        ],
+        ui: {
+          compare: 'Compare with',
+          note: 'ReLU and GELU are only shown for comparison: this model uses SiLU.',
+          neuron: 'One SwiGLU neuron',
+          gate: 'Gate',
+          up: 'Up',
+          out: 'SiLU(gate) × up',
+        },
+      },
+      crossEntropy: {
+        name: 'Cross-entropy loss',
+        short: 'The loss for one token is −log(the chance the model gave the right next piece). Certain and right → 0. Confidently wrong → large.',
+        where: (c: MathCtx) => (
+          <>
+            It’s the number <Term id="training">training</Term> pushes down, averaged over every predicted token (only the
+            answer’s tokens in chat tuning). Guessing evenly among all {c.vocab} pieces gives ln {c.vocab} ≈{' '}
+            {Math.log(c.vocab).toFixed(2)}.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              The logarithm turns chances into an additive score: halving the chance always adds ln 2 ≈ 0.69, wherever you
+              start. Near 100% the loss barely moves; near 0% it shoots up, so confident mistakes cost the most.
+            </p>
+            <p>e to the power of the loss (perplexity) reads as “as unsure as picking among this many equally likely pieces”.</p>
+          </>
+        ),
+        tips: [
+          'Set the chance to 50%: loss 0.69, like a coin flip.',
+          'Drag towards 0%: the loss keeps climbing without limit.',
+          'Compare with the random-guess line: a trained model should sit well below it.',
+        ],
+        ui: {
+          p: 'Chance given to the right piece',
+          loss: 'Loss',
+          ppl: 'Perplexity (e^loss)',
+          random: (v: number) => `random guess among ${v} pieces`,
+        },
+      },
+      gradient: {
+        name: 'Gradient descent',
+        short: 'The slope says which way the loss goes up. Take a small step the other way, sized by the learning rate.',
+        where: (c: MathCtx) => (
+          <>
+            Training computes the slope for all {c.params} parameters at once with <Term id="backprop">backpropagation</Term>,
+            then the <Term id="optimizer">optimizer</Term> turns slopes into steps. Here there is a single dial, so you can
+            watch every step.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              The slope at w is how fast the loss changes when w moves a tiny bit. New w = w − η × slope, where η (eta) is
+              the learning rate, so a steeper slope means a bigger step.
+            </p>
+            <p>
+              Too small a learning rate crawls. Too big a learning rate overshoots the bottom and can land further away each
+              time.
+            </p>
+          </>
+        ),
+        tips: [
+          'Step a few times at 0.1: the steps shrink as the slope flattens.',
+          'Try 0.9: it overshoots and zig-zags, but still settles.',
+          'Try more than 1: each step lands further away and the loss explodes.',
+        ],
+        ui: {
+          toy: 'Toy loss f(w) = (w − 2)² + 0.5, not the model’s. The slope comes from the model’s real backpropagation code.',
+          w: 'Dial w',
+          loss: 'Loss f(w)',
+          slope: 'Slope f′(w)',
+          lr: 'Learning rate',
+          step: 'Step',
+          run: '10 steps',
+          next: 'Next w',
+        },
+      },
+      schedule: {
+        name: 'Learning-rate schedule',
+        short: 'Raise the step size in a straight line during warm-up, then glide down along half a cosine wave to 10% of the peak.',
+        where: () => <>The Training lab uses this exact schedule, with 30 warm-up steps.</>,
+        how: () => (
+          <>
+            <p>
+              At the start the dials are random and the slopes are noisy, so small steps are safer (warm-up). Near the end,
+              small steps help settle into a low spot instead of bouncing around it.
+            </p>
+            <p>
+              In the formula, t is the step, t<sub>w</sub> the number of warm-up steps, N the total number of steps and η the
+              learning rate. The cosine curve falls slowly at first, fastest in the middle, and slowly again at the end.
+            </p>
+          </>
+        ),
+        tips: [
+          'Set warm-up to 0: the schedule starts at the peak.',
+          'Slide the step past the warm-up: that’s where the cosine decay begins.',
+          'Look at the end: it stops at 10% of the peak, not at 0.',
+        ],
+        ui: {
+          warmup: 'Warm-up steps',
+          total: 'Total steps',
+          step: 'Step',
+          lr: 'Learning rate',
+          ofPeak: (p: string) => `${p} of the peak`,
+        },
+      },
+      quantize: {
+        name: 'Quantization',
+        short: 'Store each weight as a small whole number times one shared scale: fewer bits, less memory, a little rounding error.',
+        where: () => (
+          <>
+            The Inside the box chapter <Term id="quantization">quantizes</Term> every table of the real model this way and
+            shows what happens to its predictions.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              With b bits, L = 2<sup>b − 1</sup> − 1 (127 for 8-bit, 7 for 4-bit, 1 for 2-bit), and the scale s is the
+              biggest |weight| ÷ L. Each weight w is stored as round(w ÷ s), a whole number between −L and L, and read back
+              as that number × s.
+            </p>
+            <p>Fewer bits means fewer levels, so the rounding errors get bigger.</p>
+          </>
+        ),
+        tips: [
+          'Switch to 2-bit: every weight snaps to −scale, 0 or +scale.',
+          'Compare the average error at 8-bit and at 4-bit.',
+          'The biggest weight is always stored exactly: it sets the scale.',
+        ],
+        ui: {
+          source: (name: string) => `8 real weights from the base model (${name}), treated as one tiny table`,
+          bits: 'Bits per weight',
+          lineAria: 'Each weight and where it is rounded to',
+          colW: 'Weight',
+          colQ: 'Stored whole number',
+          colBack: 'Read back',
+          colErr: 'Error',
+          scale: 'Scale',
+          avgErr: 'Average error',
+          memory: 'Memory',
+          smaller: (x: number) => `${x}× smaller than 32-bit`,
+        },
+      },
+    },
+  },
+
   glossaryPage: {
     title: 'Glossary',
     lede: 'Every word used in this app, in plain language first, with the term engineers use beside it. You will meet these terms in articles about GPT, Claude, Gemini or Llama.',
@@ -1444,15 +1909,21 @@ export const en = {
       },
       attn: {
         title: (l: number) => `3. Attention (×${l} layers)`,
-        desc: (h: number, hd: number) => `Pre-norm RMSNorm, RoPE on Q/K, ${h} causal heads (dim ${hd}), KV cache + residual.`,
+        desc: (h: number, hd: number) => (
+          <>Pre-norm <MathLink fn="rmsnorm">RMSNorm</MathLink>, <MathLink fn="rope">RoPE</MathLink> on Q/K, {h} causal heads (dim {hd}), KV cache + residual.</>
+        ),
       },
       ffn: {
         title: '4. SwiGLU Feed-Forward',
-        desc: (d: number, h: number) => `Pre-norm RMSNorm, gated MLP (${d} → ${h} → ${d}) + residual.`,
+        desc: (d: number, h: number) => (
+          <>Pre-norm <MathLink fn="rmsnorm">RMSNorm</MathLink>, <MathLink fn="silu">gated MLP</MathLink> ({d} → {h} → {d}) + residual.</>
+        ),
       },
       out: {
         title: '5. LM Head & Sampling',
-        desc: (v: number) => `Final RMSNorm, score all ${v} pieces, softmax + top-k/top-p pick.`,
+        desc: (v: number) => (
+          <>Final <MathLink fn="rmsnorm">RMSNorm</MathLink>, score all {v} pieces, <MathLink fn="softmax">softmax</MathLink> + top-k/top-p pick.</>
+        ),
       },
     },
     specParams: 'Parameters',
@@ -1464,12 +1935,12 @@ export const en = {
     openGithub: 'Open on GitHub',
     filesAria: 'Model source files',
     files: {
-      model: 'The transformer forward pass, KV cache, weight initialization and serialization.',
-      tokenizer: 'Byte-Pair Encoding (BPE) tokenizer learned from the toy corpus, with special tokens.',
-      autograd: 'Hand-written reverse-mode automatic differentiation engine (Tensor + backward passes).',
-      generate: 'Inference: prefill, cached decode, temperature, top-k and top-p sampling.',
-      training: 'AdamW optimizer, cosine LR schedule, pre-training, loss-masked SFT and DPO preference tuning.',
-      labs: 'Simulated per-tensor symmetric quantization (32/8/4/2-bit) and averaged-embedding cosine similarity for RAG.',
+      model: () => <>The transformer forward pass, KV cache, weight initialization and serialization.</>,
+      tokenizer: () => <>Byte-Pair Encoding (BPE) tokenizer learned from the toy corpus, with special tokens.</>,
+      autograd: () => <>Hand-written reverse-mode automatic differentiation engine (Tensor + backward passes).</>,
+      generate: () => <>Inference: prefill, cached decode, temperature, top-k and top-p sampling.</>,
+      training: () => <>AdamW optimizer, <MathLink fn="schedule">cosine LR schedule</MathLink>, pre-training, loss-masked SFT and DPO preference tuning.</>,
+      labs: () => <>Simulated per-tensor <MathLink fn="quantize">symmetric quantization</MathLink> (32/8/4/2-bit) and averaged-embedding <MathLink fn="dot">cosine similarity</MathLink> for RAG.</>,
     },
     limitsTitle: 'What this demo is, and isn’t',
     limits: [

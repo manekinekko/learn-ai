@@ -5,6 +5,7 @@ import { ChatChapter } from './chapters/Chat'
 import { CodeChapter } from './chapters/Code'
 import { Glossary } from './chapters/Glossary'
 import { Inside } from './chapters/Inside'
+import { MathPlayground } from './chapters/math/Math'
 import { Play } from './chapters/play/Play'
 import { TrainLab } from './chapters/Train'
 import './app.css'
@@ -27,11 +28,12 @@ function BrandMark() {
   )
 }
 
-const CHAPTERS = [{ id: 'basics' }, { id: 'play' }, { id: 'chat' }, { id: 'train' }, { id: 'inside' }, { id: 'glossary' }] as const
+const CHAPTERS = [{ id: 'basics' }, { id: 'play' }, { id: 'chat' }, { id: 'train' }, { id: 'inside' }, { id: 'math' }, { id: 'glossary' }] as const
 export type ChapterId = (typeof CHAPTERS)[number]['id'] | 'code'
 
 const fromHash = (): ChapterId => {
-  const h = window.location.hash.slice(1)
+  // sub-routes like #math/softmax belong to their chapter
+  const h = window.location.hash.slice(1).split('/')[0]
   if (h === 'code') return 'code'
   return (CHAPTERS.find((c) => c.id === h)?.id ?? 'basics') as ChapterId
 }
@@ -99,6 +101,7 @@ export default function App() {
         {chapter === 'chat' && <ChatChapter />}
         {chapter === 'train' && <TrainLab />}
         {chapter === 'inside' && <Inside />}
+        {chapter === 'math' && <MathPlayground />}
         {chapter === 'glossary' && <Glossary />}
         {chapter === 'code' && <CodeChapter />}
       </main>

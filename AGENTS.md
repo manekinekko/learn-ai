@@ -9,7 +9,8 @@ Guidelines and lessons learned for anyone (human or AI) working on this reposito
 - Product context: `PRODUCT.md`
 - Design system: `DESIGN.md` and `.impeccable/design.json`
 - Model engine (no ML libraries): `src/model/` (`model`, `tokenizer`, `autograd`, `generate`, `training`, `labs`, `corpus`, `pretrained/*.json`)
-- Six chapters + a code page: `src/chapters/` (`Basics`, `play/`, `Chat` + `ChatLabs`, `Train`, `Inside`, `Glossary`, `Code`). Hash routes: `#basics`, `#play`, `#chat`, `#train`, `#inside`, `#glossary`, `#code` (not in the nav; linked from the Basics hero).
+- Seven chapters + a code page: `src/chapters/` (`Basics`, `play/`, `Chat` + `ChatLabs`, `Train`, `Inside`, `math/`, `Glossary`, `Code`). Hash routes: `#basics`, `#play`, `#chat`, `#train`, `#inside`, `#math` (deep links `#math/<id>`), `#glossary`, `#code` (not in the nav; linked from the Basics hero).
+- Math playground: the function registry (ids, groups, English `tech` names, code references, glossary-term → function map `TERM_MATH`) lives in `src/mathFns.ts`; texts in `t.math` (i18n); panels in `src/chapters/math/panels.tsx` call the real functions from `src/model/`. A `<Term>` whose id is in `TERM_MATH` opens on hover and links to its panel; wrap bare mentions of a math function in running text with `<MathLink fn="…">` (from `src/components/Term.tsx`).
 - Translations: `src/i18n/` (`en.tsx`, `fr.tsx`, `es.tsx`, `de.tsx`); language persisted in `localStorage` key `learn-ai-lang`.
 - Sources for every real-world figure: the `SOURCES` list in `src/chapters/Code.tsx`, rendered on `#code`.
 
@@ -17,7 +18,7 @@ Guidelines and lessons learned for anyone (human or AI) working on this reposito
 
 | Live from the real model | Not from the model (must stay labelled) |
 |---|---|
-| Autocomplete, the board, chat replies, hallucination / context-window / RAG continuations, training lab, DPO lab, quantization probe, all heatmaps | The 3-dial exercise (its own 3-number model), real-world figures (from papers), the tool-calling walkthrough (scripted in `ChatLabs.tsx`) |
+| Autocomplete, the board, chat replies, hallucination / context-window / RAG continuations, training lab, DPO lab, quantization probe, all heatmaps, every math-playground function (the model's own code on user-chosen toy inputs; the quantization panel uses real weights) | The 3-dial exercise (its own 3-number model), real-world figures (from papers), the tool-calling walkthrough (scripted in `ChatLabs.tsx`), the ReLU/GELU comparison curves and the toy loss in the gradient-descent panel (labelled) |
 
 ## Non-negotiable product rules
 

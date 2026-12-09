@@ -33,7 +33,8 @@
       "body": { "displayName": "Body", "purpose": "Explanation copy, 66–70ch; 16px under 720px." },
       "lede": { "displayName": "Lede", "purpose": "Chapter intro paragraph in ink-2." },
       "label": { "displayName": "Label", "purpose": "Field labels, captions, chip text; sentence case." },
-      "mono": { "displayName": "Mono", "purpose": "Only real computed numbers: probabilities, values, token ids, counts." }
+      "mono": { "displayName": "Mono", "purpose": "Only real computed numbers: probabilities, values, token ids, counts." },
+      "formula": { "displayName": "Formula", "purpose": "STIX Two Text math face for typeset equations in the Math playground only." }
     },
     "shadows": [
       { "name": "lift", "value": "0 2px 0 rgba(20, 32, 27, 0.08), 0 6px 16px -6px rgba(20, 32, 27, 0.28)", "purpose": "Every resting card, square, tile, button." },

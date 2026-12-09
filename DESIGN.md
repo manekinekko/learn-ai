@@ -73,6 +73,11 @@ typography:
     fontSize: "13px"
     fontWeight: 400
     fontFeature: "'tnum'"
+  formula:
+    fontFamily: "'STIX Two Text', 'STIX Two Math', 'Cambria Math', math, serif"
+    fontSize: "25px"
+    fontWeight: 400
+    lineHeight: 1.6
 rounded:
   mark: "4px"
   chip: "5px"
@@ -244,8 +249,9 @@ A pale mint board, white paper, near-black ink, and four saturated phase hues th
 **Display Font:** Bricolage Grotesque 500/800 (with Atkinson Hyperlegible Next)
 **Body Font:** Atkinson Hyperlegible Next 400/700 (with system-ui)
 **Label/Mono Font:** Atkinson Hyperlegible Mono 400/600 (with ui-monospace)
+**Math Font:** STIX Two Text 400 + italic (with STIX Two Math, Cambria Math, `math`), formulas in the Math playground only
 
-All three are self-hosted via @fontsource, Latin subset only.
+All four are self-hosted via @fontsource, Latin subset only (STIX Two Text also loads its Greek subset for σ, θ, η, ε, π).
 
 **Character:** A chunky, slightly quirky grotesk prints the numbers and titles like a game box; a hyperlegible humanist sans carries the teaching so a newcomer never squints.
 
@@ -259,6 +265,7 @@ All three are self-hosted via @fontsource, Latin subset only.
 - **Body** (400, 17px / 16px under 720px, 1.5): explanation copy, max 66–70ch; lede at 19px in ink-2.
 - **Label** (700, 13px, ink-2, sentence case): field labels, captions, chip text.
 - **Mono** (400/600, tabular numerals): only real computed numbers — probabilities, values, token ids, counts.
+- **Formula** (STIX Two Text 400, 25px / 20px under 720px, 1.6): typeset equations in the Math playground's formula box; variables italic, function names (softmax, cos, ln) upright. Never for prose or computed numbers.
 
 ### Named Rules
 **The Numbers Are Real Rule.** Mono appears only where a value was computed by the model. Never set prose, labels or UI chrome in mono.

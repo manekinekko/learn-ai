@@ -34,7 +34,7 @@ Self-paced learning in a desktop browser (mobile must still work). Used in works
 - "Three parameters" in the original brief became two things: a separate, literal 3-parameter model on the Basics page (one score per word after "the cat"), and the real 9,552-parameter transformer that powers everything else.
 - Everything runs client-side; training finishes in seconds in a Web Worker.
 - UI in four languages (EN, FR, ES, DE). Everything the toy model reads or writes stays English.
-- Chapters: Basics, The board, Chat models (with hallucination, context-window, RAG and tool-calling labs), Training lab, Inside the box (with live quantization), Glossary, and a Code page.
+- Chapters: Basics, The board, Chat models (with hallucination, context-window, RAG and tool-calling labs), Training lab, Inside the box (with live quantization), Math playground (interactive panels for the functions the model uses), Glossary, and a Code page.
 - License: MIT.
 
 ## Evidence on Hand

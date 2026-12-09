@@ -1,8 +1,9 @@
 // Diccionario español (internacional neutro). Refleja exactamente en.tsx: mismas claves,
 // mismas firmas de funciones. Los datos del modelo (prompts, tokens, palabras de las
 // historias, system prompts) y los nombres `tech` del glosario se quedan en inglés.
-import { Term } from '../components/Term'
+import { MathLink, Term } from '../components/Term'
 import type { Term as GlossaryEntry, TermId } from '../glossary'
+import type { MathCtx } from '../mathFns'
 import type { Messages } from './en'
 
 const glossary: Record<TermId, GlossaryEntry> = {
@@ -338,6 +339,7 @@ export const es: Messages = {
       chat: { label: 'Modelos de chat', hint: 'como ChatGPT, Claude' },
       train: { label: 'Laboratorio', hint: 'entrénalo tú' },
       inside: { label: 'Dentro de la caja', hint: 'cada perilla' },
+      math: { label: 'Lab de mates', hint: 'las funciones, a mano' },
       glossary: { label: 'Glosario', hint: 'todas las palabras' },
     },
     docTitle: (chapter: string) => `${chapter} · Learn AI`,
@@ -722,7 +724,7 @@ export const es: Messages = {
           </p>
           <p>
             Las neuronas encendidas escriben sus hallazgos en las <Term id="residual">notas acumuladas</Term>. Una{' '}
-            <em>compuerta</em> decide cuánto de cada neurona pasa (esa es la “GLU” de SwiGLU).
+            <em>compuerta</em> decide cuánto de cada neurona pasa (esa es la “GLU” de <MathLink fn="silu">SwiGLU</MathLink>).
           </p>
         </>
       ),
@@ -1135,7 +1137,7 @@ export const es: Messages = {
       probsLabel: 'Sus 5 probabilidades reales más altas para el primer token de la respuesta',
       whyNote: () => (
         <>
-          El softmax solo hace que las probabilidades sumen 100 %; no impide que un modelo diga “no lo sé”. Los modelos
+          El <MathLink fn="softmax">softmax</MathLink> solo hace que las probabilidades sumen 100 %; no impide que un modelo diga “no lo sé”. Los modelos
           más grandes pueden aprender a decirlo, aunque no de forma fiable. Una probabilidad alta significa “lo más
           probable según mi entrenamiento”, nunca “hecho verificado”.
         </>
@@ -1173,7 +1175,7 @@ export const es: Messages = {
     ),
     ragLab: {
       queryLabel: 'Consulta de búsqueda (codificada con los pesos reales del modelo)',
-      scoresLabel: 'Similitud coseno real entre tu consulta y cada nota',
+      scoresLabel: () => <><MathLink fn="dot">Similitud coseno</MathLink> real entre tu consulta y cada nota</>,
       topMatch: 'mejor coincidencia → pegada en el prompt',
       injectedLabel: 'El prompt aumentado (azul = nota recuperada, amarillo = continuación en directo del modelo base)',
       howNote: () => (
@@ -1371,6 +1373,479 @@ export const es: Messages = {
     hoverHint: 'Pasa el cursor por la cuadrícula para leer una perilla.',
   },
 
+  math: {
+    title: 'Lab de mates',
+    lede: 'Las pocas funciones matemáticas con las que se construye un LLM, una a una. Arrastra, desliza y mira cómo cambia cada número.',
+    honesty: () => (
+      <>
+        Las entradas son números de juguete que eliges tú (la excepción son los pesos de cuantización: vienen del modelo
+        real). Las funciones son el mismo TypeScript que ejecuta el modelo, importado de <code>src/model</code>. Todo lo que
+        se muestra solo para comparar lo indica.
+      </>
+    ),
+    listAria: 'Funciones matemáticas',
+    formula: 'La fórmula',
+    how: 'Cómo funciona',
+    where: 'Dónde lo usa este modelo',
+    tryIt: 'Prueba esto',
+    runs: 'Ejecuta el código del propio modelo:',
+    prev: 'Anterior',
+    next: 'Siguiente',
+    reset: 'Reiniciar',
+    copyLink: 'Copiar enlace',
+    copied: 'Enlace copiado',
+    groups: {
+      vectors: 'Mezclar números',
+      attention: 'Atención',
+      layer: 'Dentro de una capa',
+      training: 'Entrenamiento',
+      smaller: 'Hacerlo más pequeño',
+    },
+    link: {
+      /** `name` es el nombre de la función, p. ej. “Softmax”. */
+      open: (name: string) => `Abrir “${name}” en el lab de mates`,
+    },
+    fns: {
+      dot: {
+        name: 'Producto escalar',
+        short: 'Multiplica dos listas número a número y súmalo todo. Grande cuando apuntan en la misma dirección, negativo cuando apuntan en direcciones opuestas.',
+        where: (c: MathCtx) => (
+          <>
+            Cada puntuación de coincidencia de la <Term id="attention">atención</Term> es un producto escalar de una Query y
+            una Key. Cada una de las {c.vocab} <Term id="logits">puntuaciones brutas</Term> es un producto escalar del vector
+            final de {c.d} números con los pesos de salida propios de ese trozo. El laboratorio de RAG compara{' '}
+            <Term id="embedding">números de significado</Term> con la similitud coseno.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              Toma dos vectores de la misma longitud. Multiplica los primeros números entre sí, luego los segundos, y así
+              sucesivamente; después suma los productos. Ese único número es el producto escalar.
+            </p>
+            <p>
+              Mezcla dos cosas: lo largas que son las flechas y cuánto apuntan en la misma dirección. La similitud coseno
+              divide entre las longitudes y se queda solo con la dirección: +1 para la misma dirección, 0 en ángulo recto,
+              −1 para direcciones opuestas.
+            </p>
+          </>
+        ),
+        tips: [
+          'Apunta las flechas en la misma dirección, luego en ángulo recto y luego en sentido opuesto. Mira el signo del producto escalar.',
+          'Haz una flecha el doble de larga: el producto escalar se duplica, la similitud coseno no se mueve.',
+        ],
+        ui: {
+          planeAria: 'Dos flechas arrastrables, a y b',
+          drag: 'Arrastra las puntas de las flechas, o selecciona una y usa las teclas de flecha.',
+          dot: 'Producto escalar a · b',
+          cos: 'Similitud coseno',
+          angle: 'Ángulo entre ellas',
+          len: (v: string) => `Longitud de ${v}`,
+          presets: { same: 'Misma dirección', right: 'Ángulo recto', opposite: 'Opuestas' },
+        },
+      },
+      matmul: {
+        name: 'Multiplicación de matrices',
+        short: 'Cada número de salida es una suma ponderada de todos los números de entrada. Los pesos son parámetros aprendidos.',
+        where: (c: MathCtx) => (
+          <>
+            Las proyecciones de Query, Key y Value ({c.d} → {c.d} números), el paso feed-forward ({c.d} → {c.hidden} →{' '}
+            {c.d}) y la tabla de salida final ({c.d} → {c.vocab} puntuaciones). La mayoría de los {c.params}{' '}
+            <Term id="parameter">números aprendidos</Term> del modelo son pesos en tablas como esta; casi todos los demás
+            están en la tabla de embeddings.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              Cada salida es un producto escalar entre el vector de entrada y una columna de la tabla de pesos. Con 3 entradas
+              y 2 salidas, la tabla guarda 3 × 2 = 6 números aprendidos.
+            </p>
+            <p>
+              La salida puede tener una longitud distinta de la entrada, así que una matriz puede ensanchar un vector,
+              encogerlo o simplemente mezclar sus números. El entrenamiento solo cambia los pesos; la multiplicación en sí
+              nunca cambia.
+            </p>
+          </>
+        ),
+        tips: [
+          'Elige “Copiar”: las salidas simplemente repiten las dos primeras entradas.',
+          'Edita un peso: solo cambia su propia salida.',
+          'Pon una entrada a 0: toda su fila de pesos deja de importar.',
+        ],
+        ui: {
+          input: 'Entrada x',
+          weights: 'Pesos W (aprendidos)',
+          output: 'Salida y = x · W',
+          presets: { copy: 'Copiar', mix: 'Mezclar', random: 'Aleatorio' },
+          cellAria: (i: number, j: number) => `Peso de la entrada ${i} a la salida ${j}`,
+        },
+      },
+      softmax: {
+        name: 'Softmax',
+        short: 'Convierte cualquier lista de puntuaciones en probabilidades positivas que suman 100 %. La temperatura decide lo marcadas que son.',
+        where: (c: MathCtx) => (
+          <>
+            Convierte las {c.vocab} <Term id="logits">puntuaciones brutas</Term> en probabilidades del siguiente trozo en
+            cada vuelta. Dentro de la <Term id="attention">atención</Term>, convierte las puntuaciones de coincidencia en
+            pesos de atención que suman 100 %.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              <b>1.</b> Resta la puntuación más alta, así la mayor pasa a ser 0. Esto evita que e<sup>x</sup> se desborde y
+              no cambia el resultado. <b>2.</b> Divide entre la temperatura. <b>3.</b> Eleva e (≈ 2,718) a cada número: todo
+              se vuelve positivo, y cada punto extra de puntuación multiplica el peso por unos 2,7. <b>4.</b> Divide entre el
+              total para que las partes sumen 100 %.
+            </p>
+            <p>Solo importan las diferencias entre puntuaciones, nunca sus valores absolutos.</p>
+          </>
+        ),
+        tips: [
+          'Pulsa “+1 a todas”: las probabilidades no cambian nada.',
+          'Desliza la temperatura a 0: la puntuación más alta se lleva el 100 % (greedy). Deslízala a 2: las probabilidades se aplanan.',
+          'Pulsa “×2 a todas”: el mismo efecto que dividir la temperatura a la mitad.',
+        ],
+        ui: {
+          scores: 'Puntuaciones',
+          scoreAria: (l: string) => `Puntuación de ${l}`,
+          temperature: 'Temperatura T',
+          shift: '+1 a todas',
+          double: '×2 a todas',
+          colItem: 'Elemento',
+          colScore: 'Puntuación',
+          colShifted: '(punt. − máx.) ÷ T',
+          colExp: 'e elevado a eso',
+          colShare: 'Probabilidad',
+          total: 'Total',
+          greedy: 'Temperatura 0: la puntuación más alta se lleva el 100 % (decodificación greedy).',
+        },
+      },
+      attention: {
+        name: 'Pesos de atención',
+        short: 'Compara una Query con cada Key, escala, aplica softmax y luego mezcla los Values con esos pesos.',
+        where: (c: MathCtx) => (
+          <>
+            En cada una de las {c.layers} capas, cada una de las {c.heads} <Term id="head">cabezas</Term> hace esto para
+            cada token con Queries y Keys de {c.headDim} números, así que divide entre √{c.headDim}. Este panel usa 2
+            números, así que √2.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              Puntuación = Query · Key ÷ √d. Dividir entre √d evita que las puntuaciones crezcan solo porque los vectores
+              tienen más números, lo que haría el softmax demasiado marcado.
+            </p>
+            <p>
+              La <Term id="causalMask">máscara causal</Term> descarta cada token posterior antes del softmax, así que un token
+              solo puede mirarse a sí mismo y a los anteriores. La salida es la media ponderada de los Values.
+            </p>
+          </>
+        ),
+        tips: [
+          'Gira la query hacia “cat”: su peso crece y la salida se acerca al value de cat.',
+          'Desactiva la máscara para dejar que “sat” mire “on”, que viene después. Al modelo nunca se le permite hacer esto.',
+          'Haz la query más larga: los pesos se vuelven más marcados, como con una temperatura más baja.',
+        ],
+        ui: {
+          planeAria: 'Una flecha de query arrastrable y cuatro flechas de key',
+          drag: 'Arrastra la punta de cualquier flecha, o selecciona una y usa las teclas de flecha.',
+          query: 'query',
+          mask: 'Máscara causal (sin mirar adelante)',
+          colToken: 'Token',
+          colScore: 'q · k',
+          colScaled: '÷ √2',
+          colWeight: 'Peso',
+          colValue: 'Value',
+          masked: 'oculto: viene después',
+          output: 'Salida = Σ peso × value',
+        },
+      },
+      rope: {
+        name: 'Posiciones rotatorias',
+        short: 'Gira cada par de números de una Query o una Key un ángulo que crece con la posición del token.',
+        where: (c: MathCtx) => (
+          <>
+            En cada capa, justo antes de que la atención compare Queries y Keys. Los {c.headDim} números de cada cabeza
+            forman {c.headDim / 2} pares, y cada uno gira a su propia velocidad.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              El par i gira posición ÷ 10000<sup>2i/d</sup> radianes. El primer par gira rápido (1 radián por posición), los
+              siguientes cada vez más despacio. La rotación nunca cambia la longitud de un par.
+            </p>
+            <p>
+              Como se giran tanto la Query como la Key, su producto escalar depende de lo lejos que están entre sí (m − n),
+              no de dónde se sitúan en el texto. Solo se giran las Queries y las Keys, nunca los Values ni los embeddings.
+            </p>
+          </>
+        ),
+        tips: [
+          'Pulsa “Mover ambas +5”: los ángulos cambian, pero el producto escalar sigue igual porque la distancia no cambió.',
+          'Mueve solo la key: el producto escalar cambia, así que la atención distingue lo cercano de lo lejano.',
+          'Elige el par más lento: las posiciones 0 a 31 apenas lo giran.',
+        ],
+        ui: {
+          planeAria: 'Flechas de query y key, antes y después de la rotación',
+          qPos: 'Posición de la query m',
+          kPos: 'Posición de la key n',
+          pair: 'Par',
+          speed: (r: string) => `${r} rad por posición`,
+          before: 'antes',
+          distance: 'Distancia m − n',
+          angle: (v: string) => `Rotación de ${v}`,
+          dot: 'q girada · k girada',
+          shift: 'Mover ambas +5',
+        },
+      },
+      rmsnorm: {
+        name: 'RMSNorm',
+        short: 'Divide un vector entre su tamaño cuadrático medio para que salga a una escala estable y luego aplica ganancias aprendidas.',
+        where: (c: MathCtx) => (
+          <>
+            Antes de cada paso de atención y de cada paso feed-forward, y una vez más antes de las puntuaciones finales:{' '}
+            {c.layers * 2 + 1} veces por token en este modelo.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              RMS (raíz cuadrática media) = la raíz cuadrada de la media de los cuadrados. Dividir entre ella hace que el RMS
+              de la salida sea de aproximadamente 1, sea cual sea el tamaño de la entrada. Un ε = 0,00001 diminuto evita
+              dividir entre cero.
+            </p>
+            <p>
+              Después, cada número se multiplica por su propia ganancia aprendida. LayerNorm, usado por GPT-2, además resta
+              primero la media.
+            </p>
+          </>
+        ),
+        tips: [
+          'Pulsa “×2 a todo”: la entrada se duplica, la salida no se mueve.',
+          'Haz un número mucho más grande: los demás encogen en la salida, porque comparten el mismo divisor.',
+          'Cambia la ganancia: permite al modelo elegir el tamaño final.',
+        ],
+        ui: {
+          input: 'Entrada x',
+          output: 'Salida',
+          meanSq: 'Media de los cuadrados',
+          rms: 'RMS',
+          gain: 'Ganancia g (aprendida; aquí un valor compartido)',
+          double: '×2 a todo',
+          shrink: '÷10 a todo',
+        },
+      },
+      sigmoid: {
+        name: 'Sigmoide',
+        short: 'Aplasta cualquier número al rango de 0 a 1: muy positivo → cerca de 1, muy negativo → cerca de 0, y 0 → exactamente 0,5.',
+        where: () => (
+          <>
+            Dentro de SiLU, en cada <Term id="ffn">paso feed-forward</Term>. El{' '}
+            <Term id="preference">ajuste por preferencias</Term> (DPO) usa su logaritmo, log σ, sobre la diferencia entre la
+            respuesta elegida y la rechazada.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              σ(x) = 1 ÷ (1 + e<sup>−x</sup>). Es simétrica: σ(−x) = 1 − σ(x). Con dos puntuaciones, el softmax le da a la
+              primera exactamente σ(primera − segunda).
+            </p>
+            <p>
+              log σ(x) siempre es negativo y se acerca a 0 a medida que x crece. El entrenamiento DPO aumenta la diferencia
+              para que este valor suba hacia 0.
+            </p>
+          </>
+        ),
+        tips: ['Desliza x a 0: exactamente 0,5.', 'Compara +4 y −4: unos 0,98 y 0,02, imágenes especulares.', 'Muestra log σ: la curva que sube DPO.'],
+        ui: {
+          showLog: 'Mostrar log σ(x), usado por DPO',
+          value: 'σ(x)',
+          logValue: 'log σ(x)',
+        },
+      },
+      silu: {
+        name: 'SiLU y SwiGLU',
+        short: 'SiLU(x) = x · σ(x) deja pasar los valores positivos y bloquea casi todos los negativos, con una curva suave. SwiGLU lo multiplica por un segundo valor.',
+        where: (c: MathCtx) => (
+          <>
+            En cada <Term id="ffn">paso feed-forward</Term>: los {c.d} números se convierten en {c.hidden} números “gate” y{' '}
+            {c.hidden} “up”, cada <Term id="neuron">neurona</Term> produce SiLU(gate) × up, y el resultado se vuelve a mezclar
+            hasta {c.d}.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              Sin una curva así, varias multiplicaciones de matrices apiladas se reducirían a una sola. Las funciones de
+              activación permiten a una red representar patrones curvos, del tipo “si… entonces…”.
+            </p>
+            <p>
+              ReLU (cortar los negativos a 0) era la opción clásica; GPT-2 usaba GELU; Llama y Mistral usan SiLU dentro de
+              SwiGLU. En SwiGLU, la compuerta (gate) decide cuánto de “up” pasa.
+            </p>
+          </>
+        ),
+        tips: [
+          'Desliza x a −1: SiLU da unos −0,27, una pequeña bajada por debajo de 0 que ReLU no tiene.',
+          'Pon la compuerta a −4: casi nada de “up” pasa, sea cual sea su valor.',
+          'Pon la compuerta a 3 e invierte el signo de up: la salida también se invierte.',
+        ],
+        ui: {
+          compare: 'Comparar con',
+          note: 'ReLU y GELU se muestran solo para comparar: este modelo usa SiLU.',
+          neuron: 'Una neurona SwiGLU',
+          gate: 'Gate',
+          up: 'Up',
+          out: 'SiLU(gate) × up',
+        },
+      },
+      crossEntropy: {
+        name: 'Pérdida de entropía cruzada',
+        short: 'La pérdida de un token es −log(la probabilidad que el modelo dio al siguiente trozo correcto). Seguro y acierta → 0. Seguro y falla → grande.',
+        where: (c: MathCtx) => (
+          <>
+            Es el número que el <Term id="training">entrenamiento</Term> empuja hacia abajo, promediado sobre cada token
+            predicho (solo los tokens de la respuesta en el ajuste de chat). Adivinar por igual entre los {c.vocab} trozos
+            da ln {c.vocab} ≈ {Math.log(c.vocab).toFixed(2)}.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              El logaritmo convierte las probabilidades en una puntuación que se suma: reducir la probabilidad a la mitad
+              siempre añade ln 2 ≈ 0,69, empieces donde empieces. Cerca del 100 % la pérdida apenas se mueve; cerca del 0 % se
+              dispara, así que los errores cometidos con seguridad son los que más cuestan.
+            </p>
+            <p>e elevado a la pérdida (perplejidad) se lee como “tan inseguro como elegir entre este número de trozos igual de probables”.</p>
+          </>
+        ),
+        tips: [
+          'Pon la probabilidad en 50 %: pérdida 0,69, como lanzar una moneda.',
+          'Arrastra hacia 0 %: la pérdida sigue subiendo sin límite.',
+          'Compara con la línea de adivinar al azar: un modelo entrenado debería quedar bastante por debajo.',
+        ],
+        ui: {
+          p: 'Probabilidad dada al trozo correcto',
+          loss: 'Pérdida',
+          ppl: 'Perplejidad (e^pérdida)',
+          random: (v: number) => `adivinar al azar entre ${v} trozos`,
+        },
+      },
+      gradient: {
+        name: 'Descenso de gradiente',
+        short: 'La pendiente indica hacia dónde sube la pérdida. Da un pequeño paso en sentido contrario, del tamaño que marca la tasa de aprendizaje.',
+        where: (c: MathCtx) => (
+          <>
+            El entrenamiento calcula la pendiente de los {c.params} parámetros a la vez con{' '}
+            <Term id="backprop">retropropagación</Term>, y luego el <Term id="optimizer">optimizador</Term> convierte las
+            pendientes en pasos. Aquí hay una sola perilla, así que puedes ver cada paso.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              La pendiente en w es lo rápido que cambia la pérdida cuando w se mueve un poquito. Nuevo w = w − η × pendiente,
+              donde η (eta) es la tasa de aprendizaje, así que una pendiente más empinada significa un paso más grande.
+            </p>
+            <p>
+              Con una tasa de aprendizaje demasiado pequeña, avanza a paso de tortuga. Con una demasiado grande, se pasa del
+              fondo y puede caer más lejos cada vez.
+            </p>
+          </>
+        ),
+        tips: [
+          'Da unos cuantos pasos con 0,1: los pasos se acortan a medida que la pendiente se aplana.',
+          'Prueba 0,9: se pasa y va en zigzag, pero aun así se asienta.',
+          'Prueba más de 1: cada paso cae más lejos y la pérdida se dispara.',
+        ],
+        ui: {
+          toy: 'Pérdida de juguete f(w) = (w − 2)² + 0,5, no la del modelo. La pendiente sale del código real de retropropagación del modelo.',
+          w: 'Perilla w',
+          loss: 'Pérdida f(w)',
+          slope: 'Pendiente f′(w)',
+          lr: 'Tasa de aprendizaje',
+          step: 'Paso',
+          run: '10 pasos',
+          next: 'Siguiente w',
+        },
+      },
+      schedule: {
+        name: 'Calendario de la tasa de aprendizaje',
+        short: 'Sube el tamaño del paso en línea recta durante el calentamiento y luego desciende siguiendo media onda coseno hasta el 10 % del pico.',
+        where: () => <>El Laboratorio de entrenamiento usa exactamente este calendario, con 30 pasos de calentamiento.</>,
+        how: () => (
+          <>
+            <p>
+              Al principio las perillas son aleatorias y las pendientes son ruidosas, así que los pasos pequeños son más
+              seguros (calentamiento). Cerca del final, los pasos pequeños ayudan a asentarse en un punto bajo en vez de rebotar
+              a su alrededor.
+            </p>
+            <p>
+              En la fórmula, t es el paso, t<sub>w</sub> el número de pasos de calentamiento, N el número total de pasos y η
+              la tasa de aprendizaje. La curva coseno baja despacio al principio, más rápido en el medio y de nuevo despacio
+              al final.
+            </p>
+          </>
+        ),
+        tips: [
+          'Pon el calentamiento a 0: el calendario empieza en el pico.',
+          'Desliza el paso más allá del calentamiento: ahí empieza el descenso coseno.',
+          'Mira el final: se detiene en el 10 % del pico, no en 0.',
+        ],
+        ui: {
+          warmup: 'Pasos de calentamiento',
+          total: 'Pasos totales',
+          step: 'Paso',
+          lr: 'Tasa de aprendizaje',
+          ofPeak: (p: string) => `${p} del pico`,
+        },
+      },
+      quantize: {
+        name: 'Cuantización',
+        short: 'Guarda cada peso como un número entero pequeño multiplicado por una escala compartida: menos bits, menos memoria, un poco de error de redondeo.',
+        where: () => (
+          <>
+            El capítulo Dentro de la caja <Term id="quantization">cuantiza</Term> así cada tabla del modelo real y muestra lo
+            que les pasa a sus predicciones.
+          </>
+        ),
+        how: () => (
+          <>
+            <p>
+              Con b bits, L = 2<sup>b − 1</sup> − 1 (127 con 8 bits, 7 con 4 bits, 1 con 2 bits), y la escala s es el mayor
+              |peso| ÷ L. Cada peso w se guarda como round(w ÷ s), un número entero entre −L y L, y se vuelve a leer como ese
+              número × s.
+            </p>
+            <p>Menos bits significa menos niveles, así que los errores de redondeo crecen.</p>
+          </>
+        ),
+        tips: [
+          'Cambia a 2 bits: cada peso salta a −escala, 0 o +escala.',
+          'Compara el error medio con 8 bits y con 4 bits.',
+          'El peso más grande siempre se guarda exacto: es el que fija la escala.',
+        ],
+        ui: {
+          source: (name: string) => `8 pesos reales del modelo base (${name}), tratados como una tabla diminuta`,
+          bits: 'Bits por peso',
+          lineAria: 'Cada peso y el valor al que se redondea',
+          colW: 'Peso',
+          colQ: 'Entero guardado',
+          colBack: 'Leído de vuelta',
+          colErr: 'Error',
+          scale: 'Escala',
+          avgErr: 'Error medio',
+          memory: 'Memoria',
+          smaller: (x: number) => `${x}× más pequeño que en 32 bits`,
+        },
+      },
+    },
+  },
+
   glossaryPage: {
     title: 'Glosario',
     lede: 'Cada palabra que se usa en esta app, primero en lenguaje sencillo y con el término que usan los ingenieros al lado. Te encontrarás estos términos en artículos sobre GPT, Claude, Gemini o Llama.',
@@ -1420,15 +1895,21 @@ export const es: Messages = {
       },
       attn: {
         title: (l: number) => `3. Atención (×${l} capas)`,
-        desc: (h: number, hd: number) => `RMSNorm, RoPE en Q/K, ${h} cabezas causales (dim ${hd}), caché KV + residual.`,
+        desc: (h: number, hd: number) => (
+          <><MathLink fn="rmsnorm">RMSNorm</MathLink>, <MathLink fn="rope">RoPE</MathLink> en Q/K, {h} cabezas causales (dim {hd}), caché KV + residual.</>
+        ),
       },
       ffn: {
         title: '4. Feed-Forward SwiGLU',
-        desc: (d: number, h: number) => `RMSNorm, MLP con compuerta (${d} → ${h} → ${d}) + residual.`,
+        desc: (d: number, h: number) => (
+          <><MathLink fn="rmsnorm">RMSNorm</MathLink>, <MathLink fn="silu">MLP con compuerta</MathLink> ({d} → {h} → {d}) + residual.</>
+        ),
       },
       out: {
         title: '5. Cabeza LM y muestreo',
-        desc: (v: number) => `RMSNorm final, puntúa los ${v} trozos, softmax + elección top-k/top-p.`,
+        desc: (v: number) => (
+          <><MathLink fn="rmsnorm">RMSNorm</MathLink> final, puntúa los {v} trozos, <MathLink fn="softmax">softmax</MathLink> + elección top-k/top-p.</>
+        ),
       },
     },
     specParams: 'Parámetros',
@@ -1440,12 +1921,12 @@ export const es: Messages = {
     openGithub: 'Abrir en GitHub',
     filesAria: 'Archivos fuente del modelo',
     files: {
-      model: 'Paso hacia adelante del transformer, caché KV, inicialización y serialización de pesos.',
-      tokenizer: 'Tokenizer BPE aprendido del corpus de ejemplo, con tokens especiales.',
-      autograd: 'Motor de diferenciación automática escrito a mano (Tensor + retropropagación).',
-      generate: 'Inferencia: prefill, decodificación con caché KV, temperatura, top-k y top-p.',
-      training: 'Optimizador AdamW, calendario coseno, pre-entrenamiento, SFT con máscara y DPO.',
-      labs: 'Cuantización simétrica por tensor simulada (32/8/4/2 bits) y similitud coseno de embeddings promediados para RAG.',
+      model: () => <>Paso hacia adelante del transformer, caché KV, inicialización y serialización de pesos.</>,
+      tokenizer: () => <>Tokenizer BPE aprendido del corpus de ejemplo, con tokens especiales.</>,
+      autograd: () => <>Motor de diferenciación automática escrito a mano (Tensor + retropropagación).</>,
+      generate: () => <>Inferencia: prefill, decodificación con caché KV, temperatura, top-k y top-p.</>,
+      training: () => <>Optimizador AdamW, <MathLink fn="schedule">calendario coseno</MathLink>, pre-entrenamiento, SFT con máscara y DPO.</>,
+      labs: () => <><MathLink fn="quantize">Cuantización simétrica</MathLink> por tensor simulada (32/8/4/2 bits) y <MathLink fn="dot">similitud coseno</MathLink> de embeddings promediados para RAG.</>,
     },
     limitsTitle: 'Qué es esta demo y qué no es',
     limits: [
