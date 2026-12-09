@@ -366,8 +366,7 @@ export const en = {
         Made by{' '}
         <a href="https://wassim.dev" target="_blank" rel="noopener noreferrer">
           Wassim Chegham
-        </a>{' '}
-        with the help of Opus 5.5 and Gemini Neon
+        </a>
       </>
     ),
     sourceCode: 'Source code on GitHub',
