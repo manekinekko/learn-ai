@@ -11,6 +11,7 @@ import { bpeSteps, showToken, SPACE, TOKENIZER, type Token } from '../../model/t
 import { CFG, type LoadedModel } from '../../store'
 import { STORY_WORDS } from '../../model/corpus'
 import { wheelOrder } from './Play'
+import { SoftmaxDiagram } from './SoftmaxDiagram'
 
 export type Phase = 'read' | 'attend' | 'think' | 'choose'
 
@@ -555,7 +556,7 @@ function SoftmaxStage({ lap, sampling, setSampling }: PanelProps) {
       </Card>
       <div className="viz">
         <TemperatureSlider sampling={sampling} setSampling={setSampling} />
-        <Bars items={ranked.map((r) => ({ key: r.i, label: showToken(word(r.i)), value: r.p }))} />
+        <SoftmaxDiagram logits={lap.logits} temperature={sampling.temperature} />
         <p className="muted small">{s.total(TOKENIZER.vocab.length, pct(ranked.reduce((a, r) => a + r.p, 0)))}</p>
       </div>
     </>

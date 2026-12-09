@@ -812,6 +812,54 @@ export const fr: Messages = {
       knob: 'Bouton de hasard',
       low: '0 · toujours le favori',
       high: '2 · débridé',
+      diagram: {
+        aria: 'Softmax, étape par étape, sur les vrais scores du modèle',
+        curveAria: 'Les cinq premiers morceaux placés sur la courbe de e puissance x',
+        xAxis: '(score − meilleur score) ÷ bouton',
+        yAxis: 'eˣ',
+        offChart: 'plus à gauche',
+        curveCaption: () => (
+          <>
+            Chaque morceau est posé sur la courbe <b>eˣ</b>, selon l’écart entre son score et celui du favori (après la
+            division par le bouton). Le favori tombe toujours à 0, hauteur 1. De petits écarts deviennent de grandes
+            différences de hauteur : c’est pour cela que les plus grands scores obtiennent une part <em>beaucoup</em>{' '}
+            plus grande. Survolez ou touchez un morceau pour suivre ses nombres.
+          </>
+        ),
+        tableAria: 'Étapes du softmax pour les cinq premiers morceaux',
+        colPiece: 'Morceau',
+        colScore: 'Score',
+        colScaled: '− meilleur, ÷ bouton',
+        colExp: 'eˣ',
+        colShare: 'Part',
+        others: (n: number) => `+ ${n} autres morceaux`,
+        total: 'Total',
+        worked: (v: {
+          piece: string
+          score: string
+          top: string
+          temp: string
+          scaled: string
+          exp: string
+          total: string
+          share: string
+        }) => (
+          <>
+            « {v.piece} » : (<span className="num">{v.score}</span> − <span className="num">{v.top}</span>) ÷{' '}
+            <span className="num">{v.temp}</span> = <span className="num">{v.scaled}</span>, puis e
+            <sup className="num">{v.scaled}</sup> = <span className="num">{v.exp}</span>, puis{' '}
+            <span className="num">{v.exp}</span> ÷ <span className="num">{v.total}</span> ={' '}
+            <b className="num">{v.share}</b>. Soustraire d’abord le meilleur score sert seulement à garder des nombres
+            petits ; les parts restent identiques.
+          </>
+        ),
+        greedy: (piece: string) => (
+          <>
+            Bouton à 0 : on ne peut pas diviser par zéro, donc le modèle saute le calcul et donne <b>100 %</b> au favori,
+            « {piece} ». Tous les autres morceaux ont 0 %.
+          </>
+        ),
+      },
     },
     sample: {
       title: 'Tourner la roue, choisir un morceau',

@@ -805,6 +805,54 @@ export const de: Messages = {
       knob: 'Zufallsregler',
       low: '0 · immer der Favorit',
       high: '2 · wild',
+      diagram: {
+        aria: 'Softmax Schritt für Schritt, mit den echten Punktzahlen des Modells',
+        curveAria: 'Die fünf besten Stücke auf der Kurve e hoch x',
+        xAxis: '(Punktzahl − beste) ÷ Regler',
+        yAxis: 'eˣ',
+        offChart: 'weiter links',
+        curveCaption: () => (
+          <>
+            Jedes Stück sitzt auf der Kurve <b>eˣ</b>, je nachdem, wie weit seine Punktzahl hinter der des Favoriten
+            liegt (nach dem Teilen durch den Regler). Der Favorit landet immer bei 0, Höhe 1. Kleine Abstände werden zu
+            großen Höhenunterschieden: Deshalb bekommen größere Punktzahlen einen <em>viel</em> größeren Anteil. Fahr
+            über ein Stück oder tippe es an, um seinen Zahlen zu folgen.
+          </>
+        ),
+        tableAria: 'Softmax-Schritte für die fünf besten Stücke',
+        colPiece: 'Stück',
+        colScore: 'Punkte',
+        colScaled: '− beste, ÷ Regler',
+        colExp: 'eˣ',
+        colShare: 'Anteil',
+        others: (n: number) => `+ ${n} weitere Stücke`,
+        total: 'Summe',
+        worked: (v: {
+          piece: string
+          score: string
+          top: string
+          temp: string
+          scaled: string
+          exp: string
+          total: string
+          share: string
+        }) => (
+          <>
+            „{v.piece}“: (<span className="num">{v.score}</span> − <span className="num">{v.top}</span>) ÷{' '}
+            <span className="num">{v.temp}</span> = <span className="num">{v.scaled}</span>, dann e
+            <sup className="num">{v.scaled}</sup> = <span className="num">{v.exp}</span>, dann{' '}
+            <span className="num">{v.exp}</span> ÷ <span className="num">{v.total}</span> ={' '}
+            <b className="num">{v.share}</b>. Die beste Punktzahl vorher abzuziehen hält die Zahlen nur klein; die
+            Anteile bleiben gleich.
+          </>
+        ),
+        greedy: (piece: string) => (
+          <>
+            Regler auf 0: Durch null kann man nicht teilen, also überspringt das Modell die Rechnung und gibt dem
+            Favoriten „{piece}“ <b>100 %</b>. Alle anderen Stücke bekommen 0 %.
+          </>
+        ),
+      },
     },
     sample: {
       title: 'Das Rad drehen, ein Stück wählen',
