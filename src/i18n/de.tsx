@@ -356,7 +356,7 @@ export const de: Messages = {
         <a href="https://wassim.dev" target="_blank" rel="noopener noreferrer">
           Wassim Chegham
         </a>{' '}
-        mit Hilfe von Opus 5.5 und Neon
+        mit Hilfe von Opus 5.5 und Gemini Neon
       </>
     ),
     sourceCode: 'Quellcode auf GitHub',
