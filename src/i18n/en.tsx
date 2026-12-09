@@ -337,7 +337,7 @@ export const en = {
 
   app: {
     skip: 'Skip to content',
-    brandAria: 'Learn AI with Wassim, home',
+    brandAria: 'Learn AI, home',
     brandName: 'Learn AI',
     chaptersAria: 'Chapters',
     chapters: {
@@ -349,7 +349,7 @@ export const en = {
       glossary: { label: 'Glossary', hint: 'all the words' },
     },
     /** `chapter` is the chapter label above. */
-    docTitle: (chapter: string) => `${chapter} · Learn AI with Wassim`,
+    docTitle: (chapter: string) => `${chapter} · Learn AI`,
     langAria: 'Language',
     /** `params` is the formatted parameter count, e.g. “9,552”. */
     footPitch: (params: string) => <>A real {params}-parameter language model, running in your browser. Built like open models such as Llama, just tiny: GPT-3 has about 18 million times more parameters.</>,
