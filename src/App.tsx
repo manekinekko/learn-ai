@@ -25,12 +25,12 @@ function BrandLockup({ nameClass }: { nameClass: string }) {
       <span className={nameClass} aria-hidden>
         Learn
       </span>
-      <svg viewBox="0 0 42 24" className="brand-tiles" aria-hidden>
+      <svg viewBox="0 0 40.5 24" className="brand-tiles" aria-hidden>
         <rect className="bm-tile" x="1.25" y="1.25" width="18" height="21.5" rx="4" />
         <path className="bm-glyph" d="M5.9 18 10.25 6.2 14.6 18M7.4 14.1h5.7" />
         <g className="bm-new">
-          <rect className="bm-tile bm-tile-new" x="22.75" y="1.25" width="18" height="21.5" rx="4" />
-          <path className="bm-glyph" d="M31.75 6.2V18" />
+          <rect className="bm-tile bm-tile-new" x="21.25" y="1.25" width="18" height="21.5" rx="4" />
+          <path className="bm-glyph" d="M30.25 6.2V18" />
         </g>
       </svg>
     </>
