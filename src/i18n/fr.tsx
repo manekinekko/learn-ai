@@ -1415,6 +1415,19 @@ export const fr: Messages = {
     learnMore: 'Pour aller plus loin',
     learnSection: 'Section',
     learnNote: 'Manuel gratuit en ligne, utilisé dans des centaines de cours universitaires. En anglais.',
+    map: {
+      title: 'Où sert chaque fonction',
+      aria: 'Carte des endroits où chaque fonction mathématique sert dans le modèle',
+      /** `n` is the number of layers. */
+      note: (n: number) => `Un tour dans le modèle, puis l’entraînement. Les étapes d’attention et de feed-forward se répètent dans chacune des ${n} couches.`,
+      rows: {
+        attend: 'Étape d’attention',
+        think: 'Étape feed-forward',
+        choose: 'Choix du morceau suivant',
+        train: 'Entraînement',
+        smaller: 'Réduire le modèle',
+      },
+    },
     groups: {
       vectors: 'Mélanger des nombres',
       attention: 'Attention',

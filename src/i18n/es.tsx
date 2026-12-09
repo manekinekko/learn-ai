@@ -1397,6 +1397,19 @@ export const es: Messages = {
     learnMore: 'Para saber más',
     learnSection: 'Sección',
     learnNote: 'Libro de texto gratuito en línea, usado en cientos de cursos universitarios. En inglés.',
+    map: {
+      title: 'Dónde actúa cada función',
+      aria: 'Mapa de dónde actúa cada función matemática en el modelo',
+      /** `n` is the number of layers. */
+      note: (n: number) => `Una vuelta por el modelo y luego el entrenamiento. Los pasos de atención y feed-forward se repiten en cada una de las ${n} capas.`,
+      rows: {
+        attend: 'Paso de atención',
+        think: 'Paso feed-forward',
+        choose: 'Elegir el siguiente trozo',
+        train: 'Entrenamiento',
+        smaller: 'Hacerlo más pequeño',
+      },
+    },
     groups: {
       vectors: 'Mezclar números',
       attention: 'Atención',

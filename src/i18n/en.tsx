@@ -1421,6 +1421,19 @@ export const en = {
     learnMore: 'Learn more',
     learnSection: 'Section',
     learnNote: 'Free online textbook, used in hundreds of university courses. In English.',
+    map: {
+      title: 'Where each function runs',
+      aria: 'Map of where each math function runs in the model',
+      /** `n` is the number of layers. */
+      note: (n: number) => `One lap through the model, then training. The attention and feed-forward steps repeat in each of the ${n} layers.`,
+      rows: {
+        attend: 'Attention step',
+        think: 'Feed-forward step',
+        choose: 'Choosing the next piece',
+        train: 'Training',
+        smaller: 'Making it smaller',
+      },
+    },
     groups: {
       vectors: 'Mixing numbers',
       attention: 'Attention',

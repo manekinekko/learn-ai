@@ -1390,6 +1390,19 @@ export const de: Messages = {
     learnMore: 'Mehr erfahren',
     learnSection: 'Abschnitt',
     learnNote: 'Kostenloses Online-Lehrbuch, in Hunderten Universitätskursen eingesetzt. Auf Englisch.',
+    map: {
+      title: 'Wo jede Funktion arbeitet',
+      aria: 'Karte: wo jede mathematische Funktion im Modell arbeitet',
+      /** `n` is the number of layers. */
+      note: (n: number) => `Eine Runde durch das Modell, dann das Training. Attention- und Feed-Forward-Schritt wiederholen sich in jeder der ${n} Schichten.`,
+      rows: {
+        attend: 'Attention-Schritt',
+        think: 'Feed-Forward-Schritt',
+        choose: 'Nächstes Stück wählen',
+        train: 'Training',
+        smaller: 'Verkleinern',
+      },
+    },
     groups: {
       vectors: 'Zahlen mischen',
       attention: 'Attention',

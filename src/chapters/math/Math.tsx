@@ -246,6 +246,41 @@ function DeepLink({ fn }: { fn: MathId }) {
   )
 }
 
+// Where each function runs, in pipeline order. Some appear in several steps: the model reuses a few functions.
+const MAP_ROWS: { id: 'attend' | 'think' | 'choose' | 'train' | 'smaller'; fns: MathId[] }[] = [
+  { id: 'attend', fns: ['rmsnorm', 'matmul', 'rope', 'dot', 'softmax', 'attention'] },
+  { id: 'think', fns: ['rmsnorm', 'matmul', 'sigmoid', 'silu'] },
+  { id: 'choose', fns: ['rmsnorm', 'matmul', 'softmax'] },
+  { id: 'train', fns: ['crossEntropy', 'gradient', 'schedule'] },
+  { id: 'smaller', fns: ['quantize'] },
+]
+
+function FunctionMap({ current }: { current: MathId }) {
+  const { t } = useI18n()
+  const m = t.math.map
+  return (
+    <nav className="m-map card" aria-label={m.aria}>
+      <h2>{m.title}</h2>
+      <ol>
+        {MAP_ROWS.map((row) => (
+          <li key={row.id} className={`m-map-row ${row.id}`}>
+            <span className="m-map-step">{m.rows[row.id]}</span>
+            <span className="m-map-fns">
+              {row.fns.map((id) => (
+                <a key={id} href={mathHref(id)} aria-current={id === current ? 'true' : undefined}>
+                  <span className="m-map-n">{MATH_IDS.indexOf(id) + 1}</span>
+                  {t.math.fns[id].name}
+                </a>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="small muted">{m.note(CFG.layers)}</p>
+    </nav>
+  )
+}
+
 export function MathPlayground() {
   const { lang, t } = useI18n()
   const tm = t.math
@@ -280,9 +315,14 @@ export function MathPlayground() {
 
   return (
     <div className="page math">
-      <h1 className="page-title">{tm.title}</h1>
-      <p className="lede">{tm.lede}</p>
-      <p className="m-honesty small">{tm.honesty()}</p>
+      <section className="m-hero">
+        <div className="m-hero-copy">
+          <h1 className="page-title">{tm.title}</h1>
+          <p className="lede">{tm.lede}</p>
+          <p className="m-honesty small">{tm.honesty()}</p>
+        </div>
+        <FunctionMap current={fn} />
+      </section>
 
       <div className="m-layout">
         <nav className="m-index" aria-label={tm.listAria}>
