@@ -1394,6 +1394,9 @@ export const es: Messages = {
     reset: 'Reiniciar',
     copyLink: 'Copiar enlace',
     copied: 'Enlace copiado',
+    learnMore: 'Para saber más',
+    learnSection: 'Sección',
+    learnNote: 'Libro de texto gratuito en línea, usado en cientos de cursos universitarios. En inglés.',
     groups: {
       vectors: 'Mezclar números',
       attention: 'Atención',

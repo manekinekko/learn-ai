@@ -1412,6 +1412,9 @@ export const fr: Messages = {
     reset: 'Réinitialiser',
     copyLink: 'Copier le lien',
     copied: 'Lien copié',
+    learnMore: 'Pour aller plus loin',
+    learnSection: 'Section',
+    learnNote: 'Manuel gratuit en ligne, utilisé dans des centaines de cours universitaires. En anglais.',
     groups: {
       vectors: 'Mélanger des nombres',
       attention: 'Attention',

@@ -1,7 +1,7 @@
-import { ArrowLeft, ArrowRight, Check, Code, Link } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, Code, ExternalLink, Link } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { fmtNum, useI18n } from '../../i18n'
-import { isMathId, MATH_CODE, MATH_GROUPS, MATH_IDS, MATH_TECH, mathHref, type MathCtx, type MathId } from '../../mathFns'
+import { isMathId, MATH_BOOK, MATH_CODE, MATH_GROUPS, MATH_IDS, MATH_LEARN, MATH_TECH, mathHref, type MathCtx, type MathId } from '../../mathFns'
 import { CFG, PARAM_COUNT } from '../../store'
 import { HEAD_DIM } from '../../model/inspect'
 import {
@@ -356,6 +356,22 @@ export function MathPlayground() {
               </ul>
             </section>
           </div>
+
+          <section className="m-learn" aria-labelledby="m-learn-title">
+            <BookOpen aria-hidden className="m-learn-icon" />
+            <div>
+              <h3 id="m-learn-title">{tm.learnMore}</h3>
+              <a href={MATH_LEARN[fn].url} target="_blank" rel="noopener noreferrer" className="m-learn-link">
+                <span>
+                  {tm.learnSection} {MATH_LEARN[fn].section} · {MATH_LEARN[fn].title}
+                </span>
+                <ExternalLink aria-hidden />
+              </a>
+              <p className="small muted">
+                <cite>{MATH_BOOK.title}</cite>, {MATH_BOOK.authors} ({MATH_BOOK.publisher}). {tm.learnNote}
+              </p>
+            </div>
+          </section>
 
           <nav className="m-pager" aria-label={tm.listAria}>
             {prev ? (

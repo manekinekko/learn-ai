@@ -1418,6 +1418,9 @@ export const en = {
     reset: 'Reset',
     copyLink: 'Copy link',
     copied: 'Link copied',
+    learnMore: 'Learn more',
+    learnSection: 'Section',
+    learnNote: 'Free online textbook, used in hundreds of university courses. In English.',
     groups: {
       vectors: 'Mixing numbers',
       attention: 'Attention',

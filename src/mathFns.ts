@@ -102,3 +102,35 @@ export interface MathCtx {
   headDim: number
   params: string // formatted parameter count
 }
+
+/**
+ * “Learn more” reading for every panel, all from one source so learners can keep going in one place:
+ * Dive into Deep Learning (Zhang, Lipton, Li & Smola; Cambridge University Press, 2023), free online.
+ * Section numbers and titles are the book's own (English); verified against d2l.ai in December 2026.
+ */
+export const MATH_BOOK = {
+  title: 'Dive into Deep Learning',
+  authors: 'Aston Zhang, Zachary C. Lipton, Mu Li & Alexander J. Smola',
+  publisher: 'Cambridge University Press',
+  url: 'https://d2l.ai/',
+}
+
+const D2L = 'https://d2l.ai/'
+export const MATH_LEARN: Record<MathId, { section: string; title: string; url: string }> = {
+  dot: { section: '1.3.3.1', title: 'Dot Products', url: `${D2L}chapter_preliminaries/linear-algebra.html#dot-products` },
+  matmul: { section: '1.3.3.2', title: 'Matrix–Vector Products', url: `${D2L}chapter_preliminaries/linear-algebra.html#matrixvector-products` },
+  softmax: { section: '3.1.1.3', title: 'The Softmax', url: `${D2L}chapter_linear-classification/softmax-regression.html#sec-softmax-operation` },
+  attention: { section: '10.2.1', title: 'Dot-Product Attention', url: `${D2L}chapter_attention/attention-scoring.html#dot-product-attention` },
+  rope: { section: '10.4.3', title: 'Rotary Position Embeddings', url: `${D2L}chapter_attention/positional-information.html#sec-pos-rope` },
+  rmsnorm: { section: '11.1.2.4', title: 'RMSNorm', url: `${D2L}chapter_transformers/transformer-block.html#sec-rmsnorm` },
+  sigmoid: { section: '4.1.4', title: 'Activation Functions', url: `${D2L}chapter_multilayer-perceptrons/mlp.html#sec-activation-functions` },
+  silu: {
+    section: '11.1.3',
+    title: 'The Feed-Forward Network: From GELU to SwiGLU',
+    url: `${D2L}chapter_transformers/transformer-block.html#the-feed-forward-network-from-gelu-to-swiglu`,
+  },
+  crossEntropy: { section: '3.1.2', title: 'The Cross-Entropy Loss', url: `${D2L}chapter_linear-classification/softmax-regression.html#sec-softmax-regression-loss-func` },
+  gradient: { section: '1.4.2.3', title: 'The Gradient and Steepest Descent', url: `${D2L}chapter_preliminaries/calculus.html#the-gradient-and-steepest-descent` },
+  schedule: { section: '9.7.3', title: 'Learning-Rate Warmup', url: `${D2L}chapter_optimization/lr-scheduler.html#sec-scheduler-warmup` },
+  quantize: { section: '27.7.2', title: 'Local Serving (quantization)', url: `${D2L}chapter_appendix-tools-for-deep-learning/model-serving.html#sec-model-serving-local` },
+}

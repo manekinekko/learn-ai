@@ -1387,6 +1387,9 @@ export const de: Messages = {
     reset: 'Zurücksetzen',
     copyLink: 'Link kopieren',
     copied: 'Link kopiert',
+    learnMore: 'Mehr erfahren',
+    learnSection: 'Abschnitt',
+    learnNote: 'Kostenloses Online-Lehrbuch, in Hunderten Universitätskursen eingesetzt. Auf Englisch.',
     groups: {
       vectors: 'Zahlen mischen',
       attention: 'Attention',
