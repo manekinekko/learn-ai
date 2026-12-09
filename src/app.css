@@ -154,14 +154,14 @@
 .site-foot {
   border-top: var(--keyline);
   background: var(--paper);
-  padding: var(--s6) var(--s5) var(--s4);
+  padding: var(--s5) var(--s5) var(--s4);
 }
 .foot-inner {
   max-width: 1320px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.9fr);
-  gap: var(--s5) var(--s6);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 0.8fr);
+  gap: var(--s4) var(--s6);
 }
 .foot-brand {
   display: grid;
@@ -231,6 +231,13 @@
   display: grid;
   gap: var(--s2);
 }
+/* two columns of four, so the list is no taller than the brand column */
+.foot-chapters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: var(--s5);
+}
 .foot-chapters a,
 .foot-links a {
   display: inline-flex;
@@ -275,7 +282,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--s2) var(--s4);
-  padding-top: var(--s4);
+  padding-top: var(--s3);
   border-top: 2px dashed var(--board-line);
   font-size: 13px;
   color: var(--ink-2);
@@ -446,6 +453,11 @@
     opacity 160ms,
     transform 160ms var(--ease-out),
     background 160ms;
+}
+.suggest-fix.away {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
 }
 .suggest-fix:hover,
 .suggest-fix:focus-visible {

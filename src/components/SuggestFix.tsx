@@ -38,11 +38,20 @@ export function SuggestFix() {
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
+  // step aside while the footer is on screen: it has its own “Report a mistake” link
+  const [away, setAway] = useState(false)
+  useEffect(() => {
+    const foot = document.querySelector('.site-foot')
+    if (!foot) return
+    const io = new IntersectionObserver(([e]) => setAway(e.isIntersecting))
+    io.observe(foot)
+    return () => io.disconnect()
+  }, [])
   const map = lines[lang] ?? {}
   const line = map[sectionFor(hash)] ?? map[sectionFor(hash).split('.')[0]]
   const href = `${REPO_URL}/edit/main/src/i18n/${lang}.tsx${line ? `#L${line}` : ''}`
   return (
-    <a className="suggest-fix" href={href} target="_blank" rel="noopener noreferrer" title={t.app.fix.title}>
+    <a className={`suggest-fix${away ? ' away' : ''}`} href={href} aria-hidden={away || undefined} tabIndex={away ? -1 : undefined} target="_blank" rel="noopener noreferrer" title={t.app.fix.title}>
       <Pencil aria-hidden />
       <span className="suggest-fix-label">{t.app.fix.label}</span>
     </a>

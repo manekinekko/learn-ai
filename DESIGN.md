@@ -343,6 +343,7 @@ The Code page's source viewer is the one dark surface: an ink panel with a 2px k
 - **Chapters column:** a 19px display heading, then every chapter with its numbered keyline badge (the current page's badge inks in) plus the Code page with a code-icon badge.
 - **Project column:** source code, "Report a mistake" (opens the GitHub issue-template chooser) and the MIT license, each with a drawn lucide icon.
 - **Suggest a fix:** a quiet fixed pill in the bottom-right corner (paper, 2px ink keyline, 13px bold ink-2 label with a pencil icon, 80% opacity, Lift shadow). Hover or focus turns it choose-soft at full opacity and lifts it 2px; under 560px it shows the icon only. It opens the current page's text on GitHub in the reader's fork.
+- **Chapters column:** two columns of four links (number badge + label), so the footer stays about as tall as the brand column.
 - **Bottom row:** under a dashed board-line rule, the 13px credits line ("Made by Wassim Chegham", the name linking to wassim.dev) and the build hash (mono) linking to that commit.
 
 ### Board Square (signature)
