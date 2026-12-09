@@ -32,14 +32,14 @@
   flex: none;
   font-size: 24px;
 }
-/* “AI” as two tiles: as tall as ~1.2× the cap height, bottoms on the text baseline */
+/* “AI” as two tiles, a bit taller than the word, bottoms on the text baseline */
 .brand-tiles {
-  height: 0.86em;
+  height: 1.3em;
   width: auto;
   aspect-ratio: 42 / 24;
   flex: none;
   overflow: visible;
-  margin-bottom: -0.06em;
+  margin-bottom: -0.1em;
 }
 .bm-tile {
   fill: var(--paper);
@@ -57,17 +57,19 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* At rest both tiles sit on the line; on hover or focus the new one hops and tilts, like a piece just placed. */
+/* The new tile sits slightly tilted, like a piece just placed; on hover or focus it hops and tilts further. */
 .bm-new {
   transform-box: fill-box;
   transform-origin: 50% 100%;
+  transform: rotate(8deg);
+  filter: drop-shadow(0 2px 0 rgba(20, 32, 27, 0.18));
   transition: transform 220ms var(--ease-out);
 }
 .brand:hover .bm-new,
 .brand:focus-visible .bm-new,
 .foot-logo:hover .bm-new,
 .foot-logo:focus-visible .bm-new {
-  transform: translateY(-2px) rotate(10deg);
+  transform: translateY(-2px) rotate(12deg);
 }
 .brand-name {
   font-family: var(--display);
