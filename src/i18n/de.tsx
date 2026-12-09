@@ -352,10 +352,11 @@ export const de: Messages = {
     footBuild: 'Build',
     footMeta: () => (
       <>
-        Gemacht von Opus 5.5, Gemini Neon und{' '}
+        Gemacht von{' '}
         <a href="https://wassim.dev" target="_blank" rel="noopener noreferrer">
           Wassim Chegham
-        </a>
+        </a>{' '}
+        mit Hilfe von Opus 5.5 und Neon
       </>
     ),
     sourceCode: 'Quellcode auf GitHub',

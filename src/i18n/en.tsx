@@ -363,10 +363,11 @@ export const en = {
     footBuild: 'Build',
     footMeta: () => (
       <>
-        Made by Opus 5.5, Gemini Neon and{' '}
+        Made by{' '}
         <a href="https://wassim.dev" target="_blank" rel="noopener noreferrer">
           Wassim Chegham
-        </a>
+        </a>{' '}
+        with the help of Opus 5.5 and Neon
       </>
     ),
     sourceCode: 'Source code on GitHub',

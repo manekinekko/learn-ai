@@ -342,7 +342,7 @@ The Code page's source viewer is the one dark surface: an ink panel with a 2px k
 - **Brand column:** the same logo lockup at 22px, a one-line honest pitch (15px ink-2, max 48ch), and a choose-soft tile link, "What's live, what isn't, and our sources →", to the Code page. The link turns full yellow on hover and its arrow nudges right.
 - **Chapters column:** a 19px display heading, then every chapter with its numbered keyline badge (the current page's badge inks in) plus the Code page with a code-icon badge.
 - **Project column:** source code, "Report a mistake" (opens the GitHub issue-template chooser) and the MIT license, each with a drawn lucide icon.
-- **Bottom row:** under a dashed board-line rule, the 13px credits line (Wassim Chegham links to wassim.dev) and the build hash (mono) linking to that commit.
+- **Bottom row:** under a dashed board-line rule, the 13px credits line ("Made by Wassim Chegham with the help of Opus 5.5 and Neon", the name linking to wassim.dev) and the build hash (mono) linking to that commit.
 
 ### Board Square (signature)
 A paper card with a 14px phase band across the top (ink rule beneath), a 38px numeral, a bold plain name and a small technical name. Visited squares turn paper-wash with an ink-3 numeral and a stamped tick; the current square takes its phase's soft tint, rises 3px to Lift High and gets a 3px ink outline. Square 1 carries the board's own small "START" print in its band. Printed ink arrows connect neighbours.
