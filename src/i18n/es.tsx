@@ -808,6 +808,54 @@ export const es: Messages = {
       knob: 'Control de aleatoriedad',
       low: '0 · siempre el favorito',
       high: '2 · desatado',
+      diagram: {
+        aria: 'Softmax, paso a paso, con las puntuaciones reales del modelo',
+        curveAria: 'Los cinco primeros trozos colocados sobre la curva de e elevado a x',
+        xAxis: '(puntuación − la mejor) ÷ control',
+        yAxis: 'eˣ',
+        offChart: 'más a la izquierda',
+        curveCaption: () => (
+          <>
+            Cada trozo se coloca sobre la curva <b>eˣ</b>, según cuánto se queda su puntuación por detrás de la del
+            favorito (después de dividir por el control). El favorito siempre cae en 0, altura 1. Las diferencias
+            pequeñas se convierten en grandes diferencias de altura: por eso las puntuaciones más altas se llevan una
+            parte <em>mucho</em> mayor. Pasa el ratón o toca un trozo para seguir sus números.
+          </>
+        ),
+        tableAria: 'Pasos del softmax para los cinco primeros trozos',
+        colPiece: 'Trozo',
+        colScore: 'Puntuación',
+        colScaled: '− mejor, ÷ control',
+        colExp: 'eˣ',
+        colShare: 'Parte',
+        others: (n: number) => `+ ${n} trozos más`,
+        total: 'Total',
+        worked: (v: {
+          piece: string
+          score: string
+          top: string
+          temp: string
+          scaled: string
+          exp: string
+          total: string
+          share: string
+        }) => (
+          <>
+            “{v.piece}”: (<span className="num">{v.score}</span> − <span className="num">{v.top}</span>) ÷{' '}
+            <span className="num">{v.temp}</span> = <span className="num">{v.scaled}</span>, luego e
+            <sup className="num">{v.scaled}</sup> = <span className="num">{v.exp}</span>, luego{' '}
+            <span className="num">{v.exp}</span> ÷ <span className="num">{v.total}</span> ={' '}
+            <b className="num">{v.share}</b>. Restar primero la mejor puntuación solo mantiene los números pequeños; las
+            partes salen iguales.
+          </>
+        ),
+        greedy: (piece: string) => (
+          <>
+            Control en 0: no se puede dividir entre cero, así que el modelo se salta el cálculo y da <b>100 %</b> al
+            favorito, “{piece}”. Todos los demás trozos reciben 0 %.
+          </>
+        ),
+      },
     },
     sample: {
       title: 'Girar la ruleta y elegir un trozo',

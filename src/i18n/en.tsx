@@ -830,6 +830,55 @@ export const en = {
       knob: 'Randomness knob',
       low: '0 · always the favourite',
       high: '2 · wild',
+      diagram: {
+        aria: 'Softmax, step by step, on the model’s real scores',
+        curveAria: 'The top five pieces placed on the curve of e to the power x',
+        xAxis: '(score − top score) ÷ knob',
+        yAxis: 'eˣ',
+        offChart: 'further left',
+        curveCaption: () => (
+          <>
+            Each piece sits on the curve <b>eˣ</b>, placed by how far its score is behind the favourite (after the
+            knob’s division). The favourite always lands at 0, height 1. Small gaps become big differences in height:
+            that is why bigger scores get a <em>much</em> bigger share. Hover or tap a piece to follow its numbers.
+          </>
+        ),
+        tableAria: 'Softmax steps for the top five pieces',
+        colPiece: 'Piece',
+        colScore: 'Score',
+        colScaled: '− top, ÷ knob',
+        colExp: 'eˣ',
+        colShare: 'Share',
+        /** `n` is the number of pieces not shown. */
+        others: (n: number) => `+ ${n} other pieces`,
+        total: 'Total',
+        worked: (v: {
+          piece: string
+          score: string
+          top: string
+          temp: string
+          scaled: string
+          exp: string
+          total: string
+          share: string
+        }) => (
+          <>
+            “{v.piece}”: (<span className="num">{v.score}</span> − <span className="num">{v.top}</span>) ÷{' '}
+            <span className="num">{v.temp}</span> = <span className="num">{v.scaled}</span>, then e
+            <sup className="num">{v.scaled}</sup> = <span className="num">{v.exp}</span>, then{' '}
+            <span className="num">{v.exp}</span> ÷ <span className="num">{v.total}</span> ={' '}
+            <b className="num">{v.share}</b>. Subtracting the top score first only keeps the numbers small; the shares
+            come out the same.
+          </>
+        ),
+        /** `piece` is the favourite. */
+        greedy: (piece: string) => (
+          <>
+            Knob at 0: there is nothing to divide by, so the model skips the maths and gives the favourite, “{piece}”,{' '}
+            <b>100%</b>. Every other piece gets 0%.
+          </>
+        ),
+      },
     },
     sample: {
       title: 'Spin the wheel, pick one piece',
