@@ -41,7 +41,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
     plain: 'Wörterbuch der Stücke',
     tech: 'Vocabulary',
     short: 'Die feste Liste aller Tokens, die das Modell kennt. Jedes hat eine ID-Nummer.',
-    real: 'Unseres hat 136 Tokens. GPT-2: 50.257. Llama 3: 128.256. Gemma: 256.000.',
+    real: 'Unseres hat 136 Tokens. GPT-2 (2019): 50.257. Qwen3 (2025): 151.669. DeepSeek-V4 (2026): 129.280.',
   },
   specialToken: {
     plain: 'Regieanweisungen',
@@ -54,7 +54,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'Embedding',
     short: 'Eine Liste gelernter Zahlen, die für jedes Token gespeichert ist. Tokens, die ähnlich verwendet werden, bekommen meist ähnliche Zahlen, also landet „cat“ oft nahe bei „dog“. Spätere Schichten mischen Kontext hinzu, sodass dasselbe Wort in verschiedenen Sätzen verschiedene Zahlen tragen kann.',
     analogy: 'Wie Koordinaten auf einer Karte, die zeigt, wie Wörter verwendet werden: nah heißt oft ähnlich. Nur ein Vergleich: Es gibt viel mehr als 2 Richtungen.',
-    real: 'Unseres nutzt 16 Zahlen pro Token; GPT-3 nutzte 12.288.',
+    real: 'Unseres nutzt 16 Zahlen pro Token; DeepSeek-V4-Pro (2026) nutzt 7.168.',
   },
   vector: {
     plain: 'Zahlenliste',
@@ -66,7 +66,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
     tech: 'Parameters / weights',
     short: 'Die Zahlen im Modell, die das Training anpasst. Alles, was das Modell im Training gelernt hat, steckt in ihnen. Zum Laufen braucht es außerdem seinen Code und seinen Tokenizer, und ein Prompt kann neue Informationen liefern, ohne sie zu verändern.',
     analogy: 'Tausende winzige Drehregler. Das Training dreht jeden ein kleines Stück, bis die Vermutungen gut werden.',
-    real: 'Unseres hat 9.552. GPT-3 hat 175 Milliarden. Das größte Llama 3 hat 405 Milliarden. Die meisten Spitzenlabore veröffentlichen ihre Größen nicht.',
+    real: 'Unseres hat 9.552. GPT-3 (2020) hatte 175 Milliarden. DeepSeek-V4-Pro (2026), eines der größten offenen Modelle, hat 1,6 Billionen, von denen pro Token 49 Milliarden genutzt werden. Die meisten Spitzenlabore veröffentlichen ihre Größen nicht.',
   },
   position: {
     plain: 'Wortreihenfolge-Signal',
@@ -91,7 +91,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
     plain: 'Parallele Hingucker',
     tech: 'Attention heads (multi-head)',
     short: 'Attention läuft mehrmals nebeneinander, und jeder „Head“ kann sich auf etwas anderes konzentrieren (z. B. auf das Subjekt oder auf das vorige Wort).',
-    real: 'Unseres: 2 Heads pro Schicht. GPT-3: 96 Heads pro Schicht. Viele neuere Modelle lassen mehrere Heads Keys und Values teilen, um Speicher zu sparen (Grouped-Query Attention).',
+    real: 'Unseres: 2 Heads pro Schicht. DeepSeek-V4-Pro (2026): 128 Heads pro Schicht. Viele neuere Modelle lassen mehrere Heads Keys und Values teilen, um Speicher zu sparen (Grouped-Query Attention).',
   },
   causalMask: {
     plain: 'Kein Vorausspähen',
@@ -113,14 +113,14 @@ const glossary: Record<TermId, GlossaryEntry> = {
     plain: 'Denkschritt',
     tech: 'Feed-forward network (SwiGLU MLP)',
     short: 'Nach dem Umschauen läuft jedes Token für sich durch ein kleines Netz aus „Neuronen“. Forschungsergebnisse deuten darauf hin, dass hier viel gelerntes Wissen gespeichert ist.',
-    real: 'SwiGLU (eine Version mit Tor) wird von Llama, Mistral und PaLM genutzt; Gemma nutzt den nahen Verwandten GeGLU. In großen dichten (dense) Modellen steckt in diesem Teil typischerweise etwa zwei Drittel der Parameter jeder Schicht.',
+    real: 'SwiGLU (eine Version mit Tor) wird von Llama, Mistral, Qwen3 und DeepSeek-V4 genutzt; Gemma nutzt den nahen Verwandten GeGLU. In großen dichten (dense) Modellen steckt in diesem Teil typischerweise etwa zwei Drittel der Parameter jeder Schicht.',
   },
   moe: {
     plain: 'Team aus Spezialisten',
     tech: 'Mixture of Experts (MoE)',
     short: 'Statt eines großen Denkschritts hält jede Schicht mehrere „Experten“-Teilnetze bereit, und ein Router schickt jedes Token nur durch wenige davon. Attention und andere gemeinsame Teile laufen trotzdem für jedes Token.',
     analogy: 'Ein Krankenhaus mit vielen Abteilungen: Jeder Patient besucht nur ein paar davon. Anders als echte Ärztinnen haben die Experten aber meist keine sauberen, für Menschen verständlichen Fachgebiete.',
-    real: 'Genutzt von Modellen wie Mixtral, DeepSeek-V3 (671 Milliarden insgesamt, davon etwa 37 Milliarden pro Token) und Gemini 1.5, damit sie viele Parameter haben können und pro Token trotzdem weniger rechnen.',
+    real: 'Genutzt von Modellen wie Mixtral, Qwen3 (235 Milliarden insgesamt, davon 22 Milliarden pro Token) und DeepSeek-V4-Pro (1,6 Billionen insgesamt, davon 49 Milliarden pro Token), damit sie viele Parameter haben können und pro Token trotzdem weniger rechnen.',
   },
   neuron: {
     plain: 'Mustererkenner',
@@ -131,7 +131,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
     plain: 'Stockwerk des Gebäudes',
     tech: 'Layer / transformer block',
     short: 'Ein Attention-Schritt, gefolgt von einem Feed-forward-Schritt. Modelle stapeln viele Schichten gleicher Bauart, aber jede hat ihre eigenen Regler und verfeinert das Ergebnis der vorigen.',
-    real: 'Unseres: 2 Schichten. GPT-3: 96. Llama 3 405B: 126.',
+    real: 'Unseres: 2 Schichten. GPT-3 (2020): 96. Qwen3-235B (2025): 94. DeepSeek-V4-Pro (2026): 61.',
   },
   logits: {
     plain: 'Rohe Punktzahlen',
@@ -188,7 +188,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
     plain: 'Größe des Kurzzeitgedächtnisses',
     tech: 'Context window',
     short: 'Die maximale Anzahl an Tokens, die das Modell auf einmal betrachten kann. Alles darüber hinaus ist schlicht nicht sichtbar.',
-    real: 'Unseres: 32 Tokens. Llama 3.1: 128.000. Gemini 1.5: 1.000.000 oder mehr.',
+    real: 'Unseres: 32 Tokens. Qwen3 (2025): 128.000. DeepSeek-V4 (2026): etwa 1.000.000.',
   },
   stopToken: {
     plain: '„Fertig“-Signal',
@@ -246,7 +246,7 @@ const glossary: Record<TermId, GlossaryEntry> = {
     plain: 'Alles lesen',
     tech: 'Pre-training',
     short: 'Meist die erste Stufe: das nächste Token in einem riesigen Berg gewöhnlicher Texte vorhersagen. Das Modell nimmt Sprachmuster und viele Fakten auf (nicht immer korrekt), aber nicht, wie man sich als Assistent verhält.',
-    real: 'Llama 3 wurde zum Beispiel mit über 15 Billionen Tokens vortrainiert.',
+    real: 'DeepSeek-V4-Pro (2026) wurde zum Beispiel mit 33 Billionen Tokens vortrainiert.',
   },
   baseModel: {
     plain: 'Roher Textfortsetzer',
@@ -343,7 +343,7 @@ export const de: Messages = {
     },
     docTitle: (chapter: string) => `${chapter} · Learn AI`,
     langAria: 'Sprache',
-    footPitch: (params: string) => <>Ein echtes Sprachmodell mit {params} Parametern, das in deinem Browser läuft. Gebaut wie offene Modelle, etwa Llama, nur winzig: GPT-3 hat rund 18 Millionen Mal mehr Parameter.</>,
+    footPitch: (params: string) => <>Ein echtes Sprachmodell mit {params} Parametern, das in deinem Browser läuft. Gebaut wie offene Modelle, etwa Llama, nur winzig: DeepSeek-V4-Pro, eines der größten offenen Modelle von 2026, hat rund 170 Millionen Mal mehr Parameter.</>,
     footCode: 'Was live ist, was nicht, und unsere Quellen',
     footChapters: 'Kapitel',
     footProject: 'Projekt',
@@ -502,8 +502,7 @@ export const de: Messages = {
     scaleOutro: () => (
       <>
         GPT-4 und neuer, Claude und Gemini veröffentlichen ihre Größe nicht, daher ist jede Zahl, die du dazu liest, eine
-        Schätzung von außen. Offene Modelle geben ein Gefühl für die Größenordnung: Das größte Llama 3 hat 405 Milliarden
-        Regler. Die Grundidee ist die, mit der du hier spielen kannst:{' '}
+        Schätzung von außen. Offene Modelle geben ein Gefühl für die Größenordnung: DeepSeek-V4-Pro (2026) hat 1,6 Billionen Regler, von denen pro Stück 49 Milliarden genutzt werden. Die Grundidee ist die, mit der du hier spielen kannst:{' '}
         <Term id="token" tech={false}>
           Stücke
         </Term>{' '}
@@ -609,7 +608,7 @@ export const de: Messages = {
     },
     tokens: {
       title: 'Den Text in Stücke schneiden',
-      real: 'Subword-Tokenizer (oft BPE-artig) mit viel größeren Wörterbüchern (GPT-2: 50.257 Stücke; Llama 3: 128.256). Byte-Level-Tokenizer können jede Sprache, Emoji oder Code kodieren.',
+      real: 'Subword-Tokenizer (oft BPE-artig) mit viel größeren Wörterbüchern (GPT-2: 50.257 Stücke; DeepSeek-V4: 129.280). Byte-Level-Tokenizer können jede Sprache, Emoji oder Code kodieren.',
       body: () => (
         <>
           <p>
@@ -641,7 +640,7 @@ export const de: Messages = {
     },
     embed: {
       title: 'Jedes Stück gegen seine Bedeutungszahlen tauschen',
-      real: (d: number) => `dasselbe Nachschlagen, aber mit Tausenden Zahlen pro Stück (GPT-3: 12.288). Unseres nutzt ${d}.`,
+      real: (d: number) => `dasselbe Nachschlagen, aber mit Tausenden Zahlen pro Stück (DeepSeek-V4-Pro: 7.168). Unseres nutzt ${d}.`,
       body: (d: number) => (
         <>
           <p>
@@ -665,7 +664,7 @@ export const de: Messages = {
     },
     attention: {
       title: 'Auf die wichtigen Stücke zurückblicken',
-      real: 'dieselben Schritte, mit viel mehr parallelen Hinguckern und Stockwerken (GPT-3: je 96). Viele neuere Modelle lassen Hingucker Keys und Values teilen, um Speicher zu sparen.',
+      real: 'dieselben Schritte, mit viel mehr parallelen Hinguckern und Stockwerken (DeepSeek-V4-Pro: 128 Hingucker auf jedem seiner 61 Stockwerke). Viele neuere Modelle lassen Hingucker Keys und Values teilen, um Speicher zu sparen.',
       body: () => (
         <>
           <p>
@@ -722,7 +721,7 @@ export const de: Messages = {
     },
     ffn: {
       title: 'Darüber nachdenken',
-      real: 'in großen dichten (dense) Modellen stecken in diesem Schritt typischerweise etwa zwei Drittel der Regler jedes Stockwerks. GPT-3 hat 49.152 Neuronen pro Stockwerk; unseres hat 32.',
+      real: 'in großen dichten (dense) Modellen stecken in diesem Schritt typischerweise etwa zwei Drittel der Regler jedes Stockwerks. GPT-3 (2020) hat 49.152 Neuronen pro Stockwerk; unseres hat 32.',
       body: (hidden: number) => (
         <>
           <p>
@@ -747,7 +746,7 @@ export const de: Messages = {
     },
     layers: {
       title: 'Auf jedem Stockwerk wiederholen',
-      real: 'GPT-3 stapelt 96 Stockwerke; Llama 3 405B hat 126. Jedes Stockwerk hat eigene Regler.',
+      real: 'GPT-3 (2020) stapelt 96 Stockwerke; DeepSeek-V4-Pro (2026) hat 61. Jedes Stockwerk hat eigene Regler.',
       body: (layers: number) => (
         <>
           <p>
@@ -775,7 +774,7 @@ export const de: Messages = {
     },
     logits: {
       title: 'Jedes mögliche nächste Stück bewerten',
-      real: 'dasselbe, aber für jedes Stück eines viel größeren Wörterbuchs (Llama 3: 128.256), bei jedem Schritt.',
+      real: 'dasselbe, aber für jedes Stück eines viel größeren Wörterbuchs (DeepSeek-V4: 129.280), bei jedem Schritt.',
       body: (vocab: number) => (
         <>
           <p>
@@ -979,7 +978,7 @@ export const de: Messages = {
         title: 'Von allem viel mehr',
         body: (stories: number) => (
           <>
-            Billionen Trainingsstücke (Llama 3: über 15 Billionen) statt {stories} Sätzen, viel mehr{' '}
+            Billionen Trainingsstücke (DeepSeek-V4-Pro: 33 Billionen) statt {stories} Sätzen, viel mehr{' '}
             <Term id="layer">Stockwerke</Term> und ein <Term id="context">Kurzzeitgedächtnis</Term> von 128.000 Stücken
             oder mehr, genug für ein langes Buch.
           </>
@@ -989,7 +988,7 @@ export const de: Messages = {
         title: 'Nur die nötigen Experten wecken',
         body: () => (
           <>
-            Manche Modelle, etwa Mixtral, DeepSeek-V3 und Gemini 1.5, nutzen ein <Term id="moe">Team aus Spezialisten</Term>:
+            Manche Modelle, etwa Mixtral, Qwen3 und DeepSeek-V4, nutzen ein <Term id="moe">Team aus Spezialisten</Term>:
             Ein Router schickt jedes Stück pro Stockwerk nur durch wenige Experten-Teilnetze, sodass bei jedem Stück nur ein
             Teil der Regler arbeitet. Das spart Rechenaufwand pro Stück.
           </>
@@ -1078,8 +1077,7 @@ export const de: Messages = {
       ),
       preReal: () => (
         <>
-          <b>In echt:</b> Llama 3 hat zum Beispiel über 15 Billionen Stücke aus Webseiten, Code und mehr gelesen, auf bis
-          zu 16.000 GPUs.
+          <b>In echt:</b> DeepSeek-V4-Pro (2026) hat zum Beispiel 33 Billionen Textstücke gelesen.
         </>
       ),
       sftTerm: 'Lernen, ein Assistent zu sein',

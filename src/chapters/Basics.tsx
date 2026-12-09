@@ -286,6 +286,8 @@ const SCALE = [
   { id: 'ours', params: PARAM_COUNT },
   { id: 'GPT-2 XL (2019)', params: 1.5e9 },
   { id: 'GPT-3 (2020)', params: 175e9 },
+  // total parameters of a mixture-of-experts model (49B used per token): arXiv 2606.19348
+  { id: 'DeepSeek-V4-Pro (2026)', params: 1.6e12 },
 ]
 
 function ScaleChart() {

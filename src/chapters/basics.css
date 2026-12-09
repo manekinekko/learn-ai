@@ -277,7 +277,8 @@
 }
 .scale-bars li {
   display: grid;
-  grid-template-columns: minmax(120px, 180px) 1fr minmax(110px, auto);
+  /* fixed number column so every track has the same length (same scale) */
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr) 10rem;
   gap: var(--s3);
   align-items: center;
 }
