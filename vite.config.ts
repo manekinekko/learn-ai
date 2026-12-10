@@ -59,9 +59,9 @@ function i18nLines(): Plugin {
   }
 }
 
-// `base: './'` makes the build work from any sub-path (e.g. GitHub Pages).
+// Absolute asset URLs: pages live at nested paths such as /math/softmax.
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react(), i18nLines()],
   worker: { format: 'es' },
   define: {

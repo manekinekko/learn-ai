@@ -45,9 +45,9 @@ Open **https://learn-ai.wassim.dev**. No sign-up, no install, nothing sent to a 
 | **3 · Chat models** | How chat assistants are made: the chat template and special tokens, a base model vs. a chat-tuned model answering the same prompt, system prompts, a common three-stage training recipe (pre-training → SFT with loss masking → preference tuning), and **live DPO** where your clicks change the model. Four labs: **hallucinations**, **context window** overflow, **RAG** (embedding search on the real weights) and **tool calling** (a scripted walkthrough of the agent loop). Ends with what big assistants add (MoE, reasoning, tools, multimodal, safety). |
 | **4 · Training lab** | Train a model from random weights in a Web Worker: loss curve, warm-up + cosine learning-rate schedule, predictions improving, and the embedding map organising itself. Then play with your model on the board. |
 | **5 · Inside the box** | Every one of the model's 9,552 parameters, drawn as heatmaps, grouped by role, plus live **quantization** (32/8/4/2-bit, simulated) with a prediction probe. |
-| **6 · Math playground** | The math an LLM is built from, one interactive panel per function: dot product & cosine similarity, matrix multiplication, softmax & temperature, scaled dot-product attention, RoPE, RMSNorm, sigmoid, SiLU/SwiGLU, cross-entropy, gradient descent, the warm-up + cosine schedule and quantization. Every panel runs the model's own `src/model/` code on numbers you choose. Math terms elsewhere in the app link here on hover (`#math/<function>`). |
+| **6 · Math playground** | The math an LLM is built from, one interactive panel per function: dot product & cosine similarity, matrix multiplication, softmax & temperature, scaled dot-product attention, RoPE, RMSNorm, sigmoid, SiLU/SwiGLU, cross-entropy, gradient descent, the warm-up + cosine schedule and quantization. Every panel runs the model's own `src/model/` code on numbers you choose. Math terms elsewhere in the app link here on hover (`/math/<function>`). |
 | **7 · Glossary** | Every term, plain name first, technical name beside it, with "in real LLMs" notes citing published models. |
-| **Code** (`#code`, linked from Basics) | The model's architecture at a glance, a syntax-highlighted viewer of the real `src/model/` source, what this demo is (and isn't), and the primary sources behind every real-world figure. |
+| **Code** (`/code`, linked from Basics) | The model's architecture at a glance, a syntax-highlighted viewer of the real `src/model/` source, what this demo is (and isn't), and the primary sources behind every real-world figure. |
 
 ## The model is real
 
@@ -61,7 +61,7 @@ Open **https://learn-ai.wassim.dev**. No sign-up, no install, nothing sent to a 
 
 The toy dataset (40 short sentences about pets, plus 32 chat-formatted Q&A) lives in `src/model/corpus.ts`. It is deliberately tiny and synthetic, and labelled as such in the app.
 
-This is a teaching model, not a replica of any commercial system. Big models differ in size, data, training recipes, modalities and serving, and proprietary ones don't publish all their details. The `#code` page lists what is live, what isn't, and the papers behind every real-world figure quoted in the app.
+This is a teaching model, not a replica of any commercial system. Big models differ in size, data, training recipes, modalities and serving, and proprietary ones don't publish all their details. The `/code` page lists what is live, what isn't, and the papers behind every real-world figure quoted in the app.
 
 ## Run it
 

@@ -9,11 +9,11 @@ Guidelines and lessons learned for anyone (human or AI) working on this reposito
 - Product context: `PRODUCT.md`
 - Design system: `DESIGN.md` and `.impeccable/design.json`
 - Model engine (no ML libraries): `src/model/` (`model`, `tokenizer`, `autograd`, `generate`, `training`, `labs`, `corpus`, `pretrained/*.json`)
-- Seven chapters + a code page: `src/chapters/` (`Basics`, `play/`, `Chat` + `ChatLabs`, `Train`, `Inside`, `math/`, `Glossary`, `Code`). Hash routes: `#basics`, `#play`, `#chat`, `#train`, `#inside`, `#math` (deep links `#math/<id>`), `#glossary`, `#code` (not in the nav; linked from the Basics hero).
+- Seven chapters + a code page: `src/chapters/` (`Basics`, `play/`, `Chat` + `ChatLabs`, `Train`, `Inside`, `math/`, `Glossary`, `Code`). URL routes (History API, `src/routes.ts`): `/` (Basics), `/play`, `/chat`, `/train`, `/inside`, `/math` (deep links `/math/<id>`), `/glossary`, `/code` (not in the nav; linked from the Basics hero). Use plain `<a href="/…">` links (a global click handler turns them into client-side navigations) or `navigate()`/`goTo()`; old `#chapter` links are redirected on load.
 - Math playground: the function registry (ids, groups, English `tech` names, code references, glossary-term → function map `TERM_MATH`) lives in `src/mathFns.ts`; texts in `t.math` (i18n); panels in `src/chapters/math/panels.tsx` call the real functions from `src/model/`. A `<Term>` whose id is in `TERM_MATH` opens on hover and links to its panel; wrap bare mentions of a math function in running text with `<MathLink fn="…">` (from `src/components/Term.tsx`). Every panel's "Learn more" link points to one source, *Dive into Deep Learning* (`MATH_BOOK` / `MATH_LEARN` in `src/mathFns.ts`); keep new panels on that same book and verify the section anchor exists.
 - Translations: `src/i18n/` (`en.tsx`, `fr.tsx`, `es.tsx`, `de.tsx`); language persisted in `localStorage` key `learn-ai-lang`.
 - "Suggest a fix" button (`src/components/SuggestFix.tsx`): opens GitHub's web editor on `src/i18n/<lang>.tsx` at the current page's section; GitHub forks the repo for non-collaborators and offers a pull request. Line numbers come from the `virtual:i18n-lines` Vite plugin in `vite.config.ts` (top-level sections, `glossary`, `math.fns.<id>`), so keep those keys at their current indentation. Route → section mapping lives in `sectionFor()`.
-- Sources for every real-world figure: the `SOURCES` list in `src/chapters/Code.tsx`, rendered on `#code`.
+- Sources for every real-world figure: the `SOURCES` list in `src/chapters/Code.tsx`, rendered on `/code`.
 
 ### What is live vs. not
 
@@ -27,7 +27,7 @@ Guidelines and lessons learned for anyone (human or AI) working on this reposito
 2. **Plain language first, technical term visible.** Use `<Term id="…" />` so every concept shows its everyday name beside the English technical term chip, with a popover explanation.
 3. **Stay technically accurate without jargon bloat.**
    - Distinguish assistant *apps* (ChatGPT, Claude, Gemini, Copilot) from the *LLMs* powering them.
-   - Never claim the toy model uses "the same recipe" as GPT, Claude or Gemini: their details are largely undisclosed. Compare with published open models (Llama, Gemma, Mistral…) and cite specific figures from primary sources (listed on the `#code` page).
+   - Never claim the toy model uses "the same recipe" as GPT, Claude or Gemini: their details are largely undisclosed. Compare with published open models (Llama, Gemma, Mistral…) and cite specific figures from primary sources (listed on the `/code` page).
    - Be precise where mechanics matter (e.g., RoPE rotates Query and Key vectors, not token embeddings; softmax normalizes chances but does not cause hallucinations; preference tuning mainly shapes style, helpfulness and safety but can also change stated facts; RLHF and DPO are different methods).
    - Avoid universal claims ("every", "always", "exactly the same") unless they are literally true; prefer "in this demo", "commonly", or a named example.
    - Keep explanations beginner-friendly; skip low-level optimizations unless they strengthen the core mental model.
@@ -76,6 +76,7 @@ npm run deploy    # build + wrangler deploy (manual; normally Cloudflare's Git i
 ## Deployment
 
 - **Cloudflare Workers Static Assets**, not Pages. `wrangler.toml` serves `./dist` and maps the `learn-ai.wassim.dev` custom domain. The top-level `routes = [...]` must stay **before** the `[assets]` table, or TOML scopes it inside `[assets]`.
+- **Per-page HTML for SEO:** `npm run build` ends with `scripts/seo.ts`, which writes `dist/<route>.html` (served at `/<route>`) with each page's title, description, canonical and Open Graph tags from `pageMeta()` in `src/routes.ts`, plus `sitemap.xml` and `robots.txt`. Vite uses `base: '/'` so assets resolve from nested paths. `wrangler.toml` sets `not_found_handling = "single-page-application"`; the app redirects unknown or alias paths to their canonical URL. When adding a page, add it to `src/routes.ts`.
 - **Cloudflare's Git integration** builds and deploys every push to `main` (`npm run build` then `npx wrangler deploy`). There is no deploy workflow in GitHub Actions.
 - **`.github/workflows/ci.yml`** runs `npm test` + `npm run build` on pushes and PRs. On `main` its `production` job records a GitHub deployment (environment `production`, URL `https://learn-ai.wassim.dev`). It must not `curl` the site: Bot Fight Mode on `wassim.dev` returns 403 challenges to GitHub's datacenter IPs, which previously marked deployments as failed.
 - `scripts/cloudflare-setup.sh` (`npm run cf:setup`) is a leftover from the old Pages setup and isn't used by the current deployment.

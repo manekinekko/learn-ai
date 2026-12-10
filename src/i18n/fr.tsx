@@ -377,7 +377,7 @@ export const fr: Messages = {
         <Term id="llm">programmes qui prédisent du texte</Term>. Retirez la fenêtre de discussion et il reste un talent
         central : à partir d’un texte, deviner ce qui vient ensuite.
         <span className="lede-cta">
-          Essayez. <a href="#code">C’est un vrai modèle, qui tourne dans votre navigateur</a>.
+          Essayez. <a href="/code">C’est un vrai modèle, qui tourne dans votre navigateur</a>.
         </span>
       </>
     ),

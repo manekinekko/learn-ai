@@ -376,7 +376,7 @@ export const de: Messages = {
         ChatGPT, Claude, Gemini und Copilot sind Apps, die auf <Term id="llm">Textvorhersage-Programmen</Term> aufbauen.
         Nimm das Chatfenster weg, und es bleibt eine zentrale Fähigkeit: Zu einem Text raten, was als Nächstes kommt.
         <span className="lede-cta">
-          Probier es aus. <a href="#code">Das ist ein echtes Modell, das in deinem Browser läuft</a>.
+          Probier es aus. <a href="/code">Das ist ein echtes Modell, das in deinem Browser läuft</a>.
         </span>
       </>
     ),

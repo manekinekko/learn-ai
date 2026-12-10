@@ -14,6 +14,10 @@ import './index.css'
 import App from './App.tsx'
 import { I18nProvider } from './i18n'
 import { ModelProvider } from './store.tsx'
+import { interceptLinks, normalizeUrl } from './routes'
+
+normalizeUrl()
+interceptLinks()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

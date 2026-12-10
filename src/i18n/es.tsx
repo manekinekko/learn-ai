@@ -377,7 +377,7 @@ export const es: Messages = {
         ChatGPT, Claude, Gemini y Copilot son apps construidas sobre <Term id="llm">programas que predicen texto</Term>.
         Quita la ventana de chat y queda una habilidad central: dado un texto, adivinar qué viene después.
         <span className="lede-cta">
-          Pruébalo. <a href="#code">Es un modelo real, ejecutándose en tu navegador</a>.
+          Pruébalo. <a href="/code">Es un modelo real, ejecutándose en tu navegador</a>.
         </span>
       </>
     ),

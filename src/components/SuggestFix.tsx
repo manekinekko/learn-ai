@@ -3,10 +3,11 @@ import { useEffect, useState } from 'react'
 import lines from 'virtual:i18n-lines'
 import { useI18n } from '../i18n'
 import { REPO_URL } from '../repo'
+import { parsePath, resolveMathId, usePathname } from '../routes'
 
 /** Which dictionary section holds the text of each route. */
-function sectionFor(hash: string): string {
-  const [page, sub] = hash.replace(/^#/, '').split('/')
+function sectionFor(path: string): string {
+  const { chapter: page, sub } = parsePath(path)
   switch (page) {
     case 'play':
       return 'stages'
@@ -18,8 +19,10 @@ function sectionFor(hash: string): string {
       return 'glossary'
     case 'code':
       return 'codePage'
-    case 'math':
-      return sub ? `math.fns.${sub}` : 'math'
+    case 'math': {
+      const fn = sub && resolveMathId(sub)
+      return fn ? `math.fns.${fn}` : 'math'
+    }
     default:
       return 'basics'
   }
@@ -32,12 +35,7 @@ function sectionFor(hash: string): string {
  */
 export function SuggestFix() {
   const { lang, t } = useI18n()
-  const [hash, setHash] = useState(window.location.hash)
-  useEffect(() => {
-    const on = () => setHash(window.location.hash)
-    window.addEventListener('hashchange', on)
-    return () => window.removeEventListener('hashchange', on)
-  }, [])
+  const path = usePathname()
   // step aside while the footer is on screen: it has its own “Report a mistake” link
   const [away, setAway] = useState(false)
   useEffect(() => {
@@ -48,7 +46,7 @@ export function SuggestFix() {
     return () => io.disconnect()
   }, [])
   const map = lines[lang] ?? {}
-  const line = map[sectionFor(hash)] ?? map[sectionFor(hash).split('.')[0]]
+  const line = map[sectionFor(path)] ?? map[sectionFor(path).split('.')[0]]
   const href = `${REPO_URL}/edit/main/src/i18n/${lang}.tsx${line ? `#L${line}` : ''}`
   return (
     <a className={`suggest-fix${away ? ' away' : ''}`} href={href} aria-hidden={away || undefined} tabIndex={away ? -1 : undefined} target="_blank" rel="noopener noreferrer" title={t.app.fix.title}>
