@@ -1,5 +1,5 @@
 import { ArrowRight, Code, MessageSquareWarning, Scale } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Basics } from './chapters/Basics'
 import { ChatChapter } from './chapters/Chat'
 import { CodeChapter } from './chapters/Code'
@@ -13,6 +13,7 @@ import { fmtNum, LANGS, useI18n } from './i18n'
 import { SuggestFix } from './components/SuggestFix'
 import { REPO_URL } from './repo'
 import { PARAM_COUNT } from './store'
+import { applyPageMeta, CHAPTER_IDS, chapterPath, navigate, parsePath, resolveMathId, usePathname, type ChapterId } from './routes'
 
 
 /**
@@ -38,33 +39,25 @@ function BrandLockup({ nameClass }: { nameClass: string }) {
   )
 }
 
-const CHAPTERS = [{ id: 'basics' }, { id: 'play' }, { id: 'chat' }, { id: 'train' }, { id: 'inside' }, { id: 'math' }, { id: 'glossary' }] as const
-export type ChapterId = (typeof CHAPTERS)[number]['id'] | 'code'
-
-const fromHash = (): ChapterId => {
-  // sub-routes like #math/softmax belong to their chapter
-  const h = window.location.hash.slice(1).split('/')[0]
-  if (h === 'code') return 'code'
-  return (CHAPTERS.find((c) => c.id === h)?.id ?? 'basics') as ChapterId
-}
+const CHAPTERS = CHAPTER_IDS.map((id) => ({ id, href: chapterPath(id) }))
+export type { ChapterId }
 
 export function goTo(id: ChapterId) {
-  window.location.hash = id
+  navigate(chapterPath(id))
   window.scrollTo({ top: 0 })
 }
 
 export default function App() {
   const { lang, setLang, t } = useI18n()
-  const [chapter, setChapter] = useState<ChapterId>(fromHash)
-  useEffect(() => {
-    const on = () => setChapter(fromHash())
-    window.addEventListener('hashchange', on)
-    return () => window.removeEventListener('hashchange', on)
-  }, [])
+  const path = usePathname()
+  const { chapter: route, sub } = parsePath(path)
+  const chapter: ChapterId = route ?? 'basics'
+  const mathFn = chapter === 'math' && sub ? resolveMathId(sub) : null
   useEffect(() => {
     const label = chapter === 'code' ? t.codePage.navTitle : t.app.chapters[chapter].label
-    document.title = t.app.docTitle(label)
-  }, [chapter, t])
+    document.title = t.app.docTitle(mathFn ? `${t.math.fns[mathFn].name} · ${label}` : label)
+  }, [chapter, mathFn, t])
+  useEffect(() => applyPageMeta(path), [path])
 
   // Expose the header's real height so the board can fit exactly one screen.
   const head = useRef<HTMLElement>(null)
@@ -82,12 +75,12 @@ export default function App() {
         {t.app.skip}
       </a>
       <header className="site-head" ref={head}>
-        <a href="#basics" className="brand" aria-label={t.app.brandAria}>
+        <a href="/" className="brand" aria-label={t.app.brandAria}>
           <BrandLockup nameClass="brand-name" />
         </a>
         <nav className="chapters" aria-label={t.app.chaptersAria}>
           {CHAPTERS.map((c, i) => (
-            <a key={c.id} href={`#${c.id}`} aria-current={chapter === c.id ? 'page' : undefined} onClick={() => window.scrollTo({ top: 0 })}>
+            <a key={c.id} href={c.href} aria-current={chapter === c.id ? 'page' : undefined} onClick={() => window.scrollTo({ top: 0 })}>
               <span className="ch-num">{i + 1}</span>
               <span className="ch-text">
                 <span className="ch-label">{t.app.chapters[c.id].label}</span>
@@ -118,11 +111,11 @@ export default function App() {
       <footer className="site-foot">
         <div className="foot-inner">
           <div className="foot-brand">
-            <a href="#basics" className="foot-logo" aria-label={t.app.brandAria} onClick={() => window.scrollTo({ top: 0 })}>
+            <a href="/" className="foot-logo" aria-label={t.app.brandAria} onClick={() => window.scrollTo({ top: 0 })}>
               <BrandLockup nameClass="foot-name" />
             </a>
             <p className="foot-pitch">{t.app.footPitch(fmtNum(PARAM_COUNT, lang))}</p>
-            <a href="#code" className="foot-cta" onClick={() => window.scrollTo({ top: 0 })}>
+            <a href="/code" className="foot-cta" onClick={() => window.scrollTo({ top: 0 })}>
               {t.app.footCode} <ArrowRight aria-hidden />
             </a>
           </div>
@@ -131,14 +124,14 @@ export default function App() {
             <ol className="foot-chapters">
               {CHAPTERS.map((c, i) => (
                 <li key={c.id}>
-                  <a href={`#${c.id}`} aria-current={chapter === c.id ? 'page' : undefined} onClick={() => window.scrollTo({ top: 0 })}>
+                  <a href={c.href} aria-current={chapter === c.id ? 'page' : undefined} onClick={() => window.scrollTo({ top: 0 })}>
                     <span className="ch-num">{i + 1}</span>
                     {t.app.chapters[c.id].label}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#code" aria-current={chapter === 'code' ? 'page' : undefined} onClick={() => window.scrollTo({ top: 0 })}>
+                <a href="/code" aria-current={chapter === 'code' ? 'page' : undefined} onClick={() => window.scrollTo({ top: 0 })}>
                   <span className="ch-num">
                     <Code aria-hidden />
                   </span>

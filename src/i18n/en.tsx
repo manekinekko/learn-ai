@@ -387,7 +387,7 @@ export const en = {
         ChatGPT, Claude, Gemini and Copilot are apps built on <Term id="llm">text-predicting programs</Term>. Strip away
         the chat window and one core skill remains: given some text, guess what comes next.
         <span className="lede-cta">
-          Try it. <a href="#code">This is a real model, running in your browser</a>.
+          Try it. <a href="/code">This is a real model, running in your browser</a>.
         </span>
       </>
     ),

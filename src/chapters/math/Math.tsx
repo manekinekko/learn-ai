@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, BookOpen, Check, Code, ExternalLink, Link } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { fmtNum, useI18n } from '../../i18n'
-import { isMathId, MATH_BOOK, MATH_CODE, MATH_GROUPS, MATH_IDS, MATH_LEARN, MATH_TECH, mathHref, type MathCtx, type MathId } from '../../mathFns'
+import { MATH_BOOK, MATH_CODE, MATH_GROUPS, MATH_IDS, MATH_LEARN, MATH_TECH, mathHref, type MathCtx, type MathId } from '../../mathFns'
 import { CFG, PARAM_COUNT } from '../../store'
 import { HEAD_DIM } from '../../model/inspect'
 import {
@@ -19,25 +19,14 @@ import {
   SoftmaxPanel,
 } from './panels'
 import { REPO_URL } from '../../repo'
+import { parsePath, resolveMathId, SITE_URL, usePathname } from '../../routes'
 import './math.css'
 
 
-/** `#math/<id>`; also accepts any letter case and dashes (e.g. #math/cross-entropy). */
-const fromHash = (): MathId => {
-  const raw = decodeURIComponent(window.location.hash.slice(1).split('/')[1] ?? '')
-  if (isMathId(raw)) return raw
-  const key = raw.replace(/[-_\s]/g, '').toLowerCase()
-  return MATH_IDS.find((id) => id.toLowerCase() === key) ?? MATH_IDS[0]
-}
-
+/** `/math/<id>`; aliases like `/math/cross-entropy` are resolved by `resolveMathId`. */
 function useMathFn(): MathId {
-  const [fn, setFn] = useState(fromHash)
-  useEffect(() => {
-    const on = () => setFn(fromHash())
-    window.addEventListener('hashchange', on)
-    return () => window.removeEventListener('hashchange', on)
-  }, [])
-  return fn
+  const { sub } = parsePath(usePathname())
+  return resolveMathId(sub) ?? MATH_IDS[0]
 }
 
 // ---- formula typesetting (plain HTML, no math library)
@@ -215,13 +204,13 @@ const PANELS: Record<MathId, () => ReactNode> = {
   quantize: QuantizePanel,
 }
 
-/** Copies the shareable URL that opens this function directly (#math/<id>). */
+/** Copies the shareable URL that opens this function directly (/math/<id>). */
 function DeepLink({ fn }: { fn: MathId }) {
   const { t } = useI18n()
   const [copied, setCopied] = useState<MathId | null>(null)
   const timer = useRef(0)
   useEffect(() => () => window.clearTimeout(timer.current), [])
-  const url = `${window.location.origin}${window.location.pathname}${mathHref(fn)}`
+  const url = `${SITE_URL}${mathHref(fn)}`
   const done = copied === fn
   return (
     <a

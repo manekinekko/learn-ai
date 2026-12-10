@@ -90,7 +90,7 @@ export const TERM_MATH: Partial<Record<TermId, MathId>> = {
   quantization: 'quantize',
 }
 
-export const mathHref = (id: MathId) => `#math/${id}`
+export const mathHref = (id: MathId) => `/math/${id}`
 
 /** Real model figures passed to the explanations (so they never drift from CONFIG). */
 export interface MathCtx {

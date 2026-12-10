@@ -7,3 +7,6 @@ routes = [
 
 [assets]
 directory = "./dist"
+# Pre-rendered pages (dist/play.html → /play); any other path falls back to index.html
+# and the app redirects it to its canonical URL.
+not_found_handling = "single-page-application"
